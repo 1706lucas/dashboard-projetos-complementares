@@ -101,13 +101,34 @@ function achaCabecalho(rows) {
   return 0;
 }
 const colClasse = H => (H || []).findIndex(h => /^classes?\s+datas?\s+marco/i.test(String(h || "").trim()));
+// R36: sem a coluna Classe Datas Marco, o marco é reconhecido pelo nome.
+// Marco = tarefa-mãe (sem Parent) no padrão "📌 SIG | DISC | Nome". Marco Axial = nomes do catálogo abaixo; o resto é Marco Task.
+// Conferido com a base de 01/11/2026: 123 de 123 axiais reconhecidos; 9 de 1.002 marcos task saíram como axial.
+export const AXIAL_CATALOGO = [
+  ["ARQ|COM", /^estudo preliminar$/],
+  ["COM|INC", /^anteprojeto$/],
+  ["COM|INC", /^(projeto |revisao )?pre ?executivo( [12])?$/],
+  ["ARQ|COM|INC", /^(projeto |revisao )?executivo( [12])?$/],
+  ["INC", /^lancamento comercial$/],
+  ["ENG", /^inicio de obra$/]
+];
+export function inferClasse(nome, temMae) {
+  if (temMae) return null;
+  const p = String(nome || "").replace(/^[^A-Za-z0-9]+/, "").split("|").map(x => x.trim());
+  if (p.length < 3 || !/^[A-Z0-9]{2,4}$/.test(p[0])) return null;
+  const disc = p[1].toUpperCase(), n = norm(p.slice(2).join(" ")).replace(/\s+/g, " ").trim();
+  return AXIAL_CATALOGO.some(c => c[0].split("|").indexOf(disc) >= 0 && c[1].test(n)) ? "Marco Axial" : "Marco Task";
+}
+// classe de uma linha: a coluna, quando existe; senão, a regra por nome
+const classeFn = (H, C) => { const cl = colClasse(H), par = H.indexOf("Parent ID"), name = H.indexOf("Task Name");
+  return r => cl >= 0 ? (r[cl] || null) : inferClasse(r[name], par >= 0 && !!r[par]); };
 export function detectKind(wb) {
   const first = wb[Object.keys(wb)[0]] || [];
   const H0 = (first[achaCabecalho(first)] || []).map(String);
   if (H0.indexOf("Classe de Restrição (drop down)") >= 0) return "pendencias";
   const H = (first[0] || []).map(String);
   if (H.indexOf("Lists") >= 0 && H.some(h => /Impacto do Risco|Data final PE/.test(h))) return "indicadores";
-  if (colClasse(H) >= 0 || (H.indexOf("Milestone") >= 0 && H.indexOf("Task Name") >= 0)) return "cronograma";
+  if (colClasse(H) >= 0 || (H.indexOf("Task Name") >= 0 && (H.indexOf("Milestone") >= 0 || (H.indexOf("Parent ID") >= 0 && H.indexOf("Status") >= 0)))) return "cronograma";
   if (Object.keys(wb).some(k => /contratado/i.test(k)) || Object.keys(wb).some(k => /^NF$/i.test(k))) return "saidas";
   if (Object.keys(wb).some(k => /^geral$/i.test(k)) && Object.keys(wb).some(k => /OR[ÇC]AMENTOS/i.test(k))) return "saidasGadens";
   if (Object.keys(wb).some(k => (wb[k][0] || []).join("|").toUpperCase().indexOf("NOME OBRA") >= 0)) return "siglas";
@@ -191,13 +212,13 @@ const isCompl = t => String(t || "").split(",").some(x => /^\s*(eng\s*-\s*)?comp
 export function snapshotCompl(wb) {
   const t = wb[Object.keys(wb)[0]], H = t[0], i = n => H.indexOf(n);
   const C = { id: i("Task ID"), name: i("Task Name"), st: i("Status"), sd: i("Start Date"), dd: i("Due Date"), tg: i("tags"), cl: colClasse(H), sg: i("Obra Sigla") };
-  const nm = r => (r[C.name] || "").replace(/^\s*\ud83d\udccc\s*/, "").trim();
+  const nm = r => (r[C.name] || "").replace(/^\s*\ud83d\udccc\s*/, "").trim(), cls = classeFn(H, C);
   const MARCO = ["Marco Axial", "Marco Task"];
   const out = {};
   t.slice(1).forEach(r => {
     const id = r[C.id];
     if (!id || !isCompl(r[C.tg])) return;
-    out[id] = { nome: nm(r), status: r[C.st], start: ser(r[C.sd]), due: ser(r[C.dd]), classe: r[C.cl], sigla: C.sg >= 0 && r[C.sg] ? String(r[C.sg]).toUpperCase() : undefined };
+    out[id] = { nome: nm(r), status: r[C.st], start: ser(r[C.sd]), due: ser(r[C.dd]), classe: cls(r), sigla: C.sg >= 0 && r[C.sg] ? String(r[C.sg]).toUpperCase() : undefined };
   });
   return out;
 }
@@ -255,10 +276,10 @@ export function mapCronograma(wb, obras, hoje) {
   const t = wb[Object.keys(wb)[0]], H = t[0], i = n => H.indexOf(n);
   const C = { name: i("Task Name"), st: i("Status"), sd: i("Start Date"), dd: i("Due Date"),
     tg: i("tags"), list: i("Lists"), cl: colClasse(H), id: i("Task ID"), par: i("Parent ID"), as: i("Assignee"), pr: i("Priority"), sg: i("Obra Sigla") };
-  if (C.cl < 0) throw new Error("export sem a coluna Classe Datas Marco — refaça pela visão ATUALIZAÇÃO DE DATAS do ClickUp");
+  const cls = classeFn(H, C);
   const nm = r => (r[C.name] || "").replace(/^\s*📌\s*/, "").trim();
   const rows = t.slice(1), pre = r => (C.sg >= 0 && r[C.sg] ? String(r[C.sg]) : nm(r).slice(0, 3)).toUpperCase();
-  const comClasse = rows.filter(r => r[C.cl]).length;
+  const comClasse = C.cl >= 0 ? rows.filter(r => r[C.cl]).length : 0;
   const soMarcos = rows.length > 0 && comClasse / rows.length > 0.8;
   return obras.map(o0 => {
     const o = Object.assign({}, o0);
@@ -275,21 +296,21 @@ export function mapCronograma(wb, obras, hoje) {
         .sort((a, b) => b.n - a.n);
     }
     o.soMarcos = soMarcos;
-    o.axial = mine.filter(r => r[C.cl] === "Marco Axial").map(r => ({
+    o.axial = mine.filter(r => cls(r) === "Marco Axial").map(r => ({
       label: clean(nm(r).split("|").slice(1).join(" · ")) || clean(nm(r).replace(/^[A-Z0-9]{2,4}\s*[-|]\s*/, "")), status: r[C.st], kind: kindOf(r[C.st]),
       start: ser(r[C.sd]), end: ser(r[C.dd])
     })).sort((a, b) => String(a.end || a.start).localeCompare(String(b.end || b.start)));
-    o.gantt = mine.filter(r => r[C.cl] === "Marco Task").map(r => ({
+    o.gantt = mine.filter(r => cls(r) === "Marco Task").map(r => ({
       label: clean(nm(r).split("|").slice(1).join(" · ")) || clean(nm(r).replace(/^[A-Z0-9]{2,4}\s*[-|]\s*/, "")), grupo: clean((nm(r).split("|")[1] || "")),
       status: r[C.st], kind: kindOf(r[C.st]), start: ser(r[C.sd]), end: ser(r[C.dd]), tag: r[C.tg] || ""
     })).filter(g => g.start && g.end).sort((a, b) => a.start.localeCompare(b.start));
     o.lista = (mine.map(r => r[C.list]).filter(Boolean)[0]) || o.lista || "";
     o.temDados = mine.length > 0 || (soMarcos && !!o0.temDados);
-    const pe = mine.find(r => r[C.cl] === "Marco Axial" && /pré-execu/i.test(nm(r)));
+    const pe = mine.find(r => cls(r) === "Marco Axial" && /pré-execu/i.test(nm(r)));
     o.dataPE = pe ? ser(pe[C.dd]) : null;
     // fases (marcos axiais)
     const fmap = {};
-    mine.filter(r => r[C.cl] === "Marco Axial").forEach(r => {
+    mine.filter(r => cls(r) === "Marco Axial").forEach(r => {
       const f = faseDe(nm(r).split("|").slice(1).join(" ")); if (!f) return;
       const s = ser(r[C.sd]), d = ser(r[C.dd]); if (!s && !d) return;
       const cur = fmap[f] || (fmap[f] = { start: null, end: null, status: r[C.st] });
@@ -311,7 +332,7 @@ export function mapCronograma(wb, obras, hoje) {
     const pef = o.fasesLinha.find(f => f.fase === "Pré-executivo");
     o.pe = pef ? { start: pef.start, end: pef.end, dias: pef.dias } : null;
     o.pePlus = !!(pef && pef.start && pef.start <= hoje);
-    o.inicioObra = mine.some(r => r[C.cl] === "Marco Axial" && norm(nm(r)).indexOf("inicio de obra") >= 0);
+    o.inicioObra = mine.some(r => cls(r) === "Marco Axial" && norm(nm(r)).indexOf("inicio de obra") >= 0);
     // follow-up: complementares em aberto (vencidas, iniciando ou vencendo em 30 dias) e processos legais
     const lim = new Date(Date.parse(hoje) + 30 * 864e5).toISOString().slice(0, 10);
     const aberta = s => !/CONCLU|COMPLETE|CANCEL/i.test(String(s || ""));
@@ -323,7 +344,7 @@ export function mapCronograma(wb, obras, hoje) {
     })).filter(t => (t.d && t.d <= lim) || (t.s && t.s <= hoje));
     o.tarefasCompl = mine.filter(r => isCompl(r[C.tg])).map(r => ({
       n: nm(r), url: url(C.id >= 0 ? r[C.id] : null), s: ser(r[C.sd]), d: ser(r[C.dd]), status: r[C.st], ass: ass(r),
-      pri: C.pr >= 0 ? r[C.pr] || null : null, mae: !(C.par >= 0 && r[C.par]), cl: C.cl >= 0 ? r[C.cl] || null : null }));
+      pri: C.pr >= 0 ? r[C.pr] || null : null, mae: !(C.par >= 0 && r[C.par]), cl: cls(r) }));
     const filhos = {};
     if (C.par >= 0) mine.forEach(r => { const p = r[C.par]; if (p) (filhos[p] = filhos[p] || []).push(r); });
     o.legais = mine.filter(r => !(C.par >= 0 && r[C.par]) && /\|\s*LEG\s*\|/i.test(nm(r))).map(r => {
