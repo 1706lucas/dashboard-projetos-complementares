@@ -177,7 +177,9 @@ async function lerTodas(lista) {
 
 try {
   const wb = paraPlanilha(await lerTodas(VIEWS.cronograma));
-  if (X.detectKind(wb) !== "cronograma") throw new Error("a visualização não traz a coluna Classe Datas Marco");
+  if (X.detectKind(wb) !== "cronograma") throw new Error("as listas do cronograma não trouxeram tarefas reconhecíveis");
+  const semClasse = !wb.Tasks[0].some(h => /^classes?\s+datas?\s+marco/i.test(String(h || "")));
+  if (semClasse) log.push("cronograma: coluna Classe Datas Marco ausente no ClickUp — marcos identificados pelo nome (📌 SIG | DISC | Nome)");
   // obras cadastradas no Mapa das fontes que ainda não existem na base
   VIEWS.cronograma.filter(f => f.sigla).forEach(f => {
     const sg = String(f.sigla).toUpperCase(), o = d.obras.find(x => x.sigla === sg);
@@ -199,7 +201,7 @@ try {
   const alt7 = X.alteracoesJanela(hist, d.obras, hoje, 7); if (alt7) d.alteracoes7 = alt7;
   await fechar("data/historico.json.enc", hist.filter(h => h.quando >= dias(hoje, -14)));
   log.push("cronograma: " + (wb.Tasks.length - 1) + " tarefas"); ok++;
-  d.cronoLido = { quando: new Date().toISOString(), tarefas: wb.Tasks.length - 1, obras: d.obras.filter(o => o.lidoEm === hoje).length };
+  d.cronoLido = { quando: new Date().toISOString(), tarefas: wb.Tasks.length - 1, obras: d.obras.filter(o => o.lidoEm === hoje).length, marcos: semClasse ? "nome" : "coluna" };
   delete d.cronoErro;
 } catch (e) {
   log.push("cronograma NÃO atualizado: " + e.message);
