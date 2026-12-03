@@ -507,115 +507,62 @@ button:active{transform:scale(.98)}
         <section style="display:flex;flex-direction:column;gap:22px">
           <sc-if value="{{ prazosCons }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:22px">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;align-items:stretch">
-                <sc-for list="{{ pz2Pies }}" as="c" hint-placeholder-count="2">
-                  <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-                      <div><h3 style="font-size:15px">{{ c.titulo }}</h3><p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">{{ c.sub }}</p></div>
-                      <span style="font-family:var(--font-heading);font-weight:600;font-size:28px;line-height:1">{{ c.total }}</span>
-                    </div>
-                    <div style="{{ c.filtrosStyle }}"><sc-for list="{{ c.filtros }}" as="f"><div style="position:relative"><button onClick="{{ f.tog }}" style="{{ f.btnStyle }}">{{ f.label }} ▾</button><sc-if value="{{ f.aberto }}"><div style="position:absolute;z-index:30;top:38px;left:0;min-width:260px;max-width:340px;background:var(--card);border:1px solid var(--slate-200);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:6px;display:flex;flex-direction:column;gap:2px"><div style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:2px"><sc-for list="{{ f.opts }}" as="o"><button onClick="{{ o.go }}" style="{{ o.style }}"><span style="{{ o.box }}">{{ o.mark }}</span><span style="flex:1;text-align:left">{{ o.t }}</span><span class="mono" style="font-size:10.5px;color:var(--slate-400)">{{ o.n }}</span></button></sc-for></div><div style="display:flex;justify-content:space-between;gap:6px;padding:6px 4px 2px;border-top:1px solid var(--slate-100)"><button onClick="{{ f.limpar }}" class="btn" style="padding:5px 10px;font-size:12px">Limpar</button><button onClick="{{ f.tog }}" class="btn" style="padding:5px 12px;font-size:12px;background:var(--blue-600);color:#fff;border-color:var(--blue-600)">OK</button></div></div></sc-if></div></sc-for><button onClick="{{ c.limpar }}" style="{{ c.limparStyle }}">Limpar filtros</button></div>
-                    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
-                      <svg viewBox="0 0 200 200" style="width:170px;height:170px;flex-shrink:0">
-                        <sc-for list="{{ c.slices }}" as="f"><path d="{{ f.d }}" fill="{{ f.color }}" stroke="var(--card)" stroke-width="2" style="{{ f.style }}" onClick="{{ f.go }}"><title>{{ f.title }}</title></path></sc-for>
-                        <circle cx="100" cy="100" r="46" fill="var(--card)"></circle>
-                      </svg>
-                      <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:8px">
-                        <sc-for list="{{ c.slices }}" as="f">
-                          <button onClick="{{ f.go }}" style="{{ f.legStyle }}"><span style="{{ f.dot }}"></span><span style="flex:1;text-align:left">{{ f.label }}</span><span class="mono" style="font-weight:600">{{ f.n }}</span><span class="mono" style="color:var(--slate-400);width:38px;text-align:right">{{ f.pct }}</span></button>
-                        </sc-for>
-                        <span style="font-size:11.5px;color:var(--slate-400)">Clique numa fatia para ver as tarefas</span>
-                      </div>
-                    </div>
-                  </div>
+              <!-- R37: Prazos em 3 faixas · Agora / Próximos 14 dias / Andamento axial -->
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">1. Agora</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">{{ pz3Fonte }}</span></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+                <sc-for list="{{ pz3Kpis }}" as="k" hint-placeholder-count="5">
+                  <button onClick="{{ k.go }}" title="Clique para ver as atividades" style="{{ k.style }}"><span style="font-size:12px;font-weight:600;color:var(--slate-600)">{{ k.label }}</span><b style="{{ k.vStyle }}">{{ k.valor }}</b><small style="font-size:11px;color:var(--slate-500)">{{ k.sub }}</small></button>
                 </sc-for>
               </div>
-              <sc-if value="{{ pz2SelTem }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start">
+                <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:6px">
+                  <h3 style="font-size:15px">Críticas por obra</h3><p style="margin:0 0 6px;font-size:12px;color:var(--slate-400)">Pareto · clique numa obra para filtrar a lista ao lado</p>
+                  <sc-for list="{{ pz3Barras }}" as="b" hint-placeholder-count="8">
+                    <button onClick="{{ b.go }}" style="{{ b.rowStyle }}"><span style="font-size:12.5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b class="mono" style="color:var(--blue-600)">{{ b.sigla }}</b> {{ b.nome }}</span><span style="display:flex;height:14px;background:var(--slate-100);border-radius:99px;overflow:hidden"><i style="{{ b.aStyle }}"></i><i style="{{ b.sStyle }}"></i></span><em style="font-style:normal;font-weight:800;text-align:right;font-size:12.5px">{{ b.total }}</em></button>
+                  </sc-for>
+                  <div style="display:flex;gap:14px;font-size:11.5px;color:var(--slate-500);margin-top:6px"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#FF4747"></span>atrasada</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#F5A524"></span>sem início</span></div>
+                  <p style="{{ pz3VazioStyle }}">{{ pz3VazioTxt }}</p>
+                </div>
                 <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="font-size:15px">{{ pz2SelTitulo }}</h3><button onClick="{{ pz2SelFechar }}" class="btn">Fechar</button></div>
-                  <div style="display:flex;flex-direction:column;gap:7px;max-height:420px;overflow-y:auto">
-                    <sc-for list="{{ pz2SelItens }}" as="t" hint-placeholder-count="4">
-                      <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:var(--slate-50)">
-                        <span class="mono" style="font-size:11px;font-weight:700;color:var(--blue-600);width:34px;flex-shrink:0">{{ t.siglaReal }}</span>
-                        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><a href="{{ t.url }}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:600;text-decoration:none;color:var(--color-text)">{{ t.n }}</a><span style="font-size:11px;color:var(--slate-400)">{{ t.resp }}</span></div>
-                        <span style="{{ t.tagStyle }}">{{ t.tag }}</span>
-                        <span class="mono" style="font-size:10.5px;color:var(--slate-500);white-space:nowrap">{{ t.info }}</span>
-                      </div>
-                    </sc-for>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><h3 style="font-size:15px">{{ pz3TopTitulo }}</h3><p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">Atrasadas pelo maior atraso, depois sem início pelo maior tempo sem iniciar</p></div><button onClick="{{ pz3VerTodas }}" class="btn" style="font-size:12px">Ver todas ({{ pz3NTodas }})</button></div>
+                  <div style="{{ pz3Q.filtrosStyle }}"><sc-for list="{{ pz3Q.filtros }}" as="f"><div style="position:relative"><button onClick="{{ f.tog }}" style="{{ f.btnStyle }}">{{ f.label }} ▾</button><sc-if value="{{ f.aberto }}"><div style="position:absolute;z-index:30;top:38px;left:0;min-width:260px;max-width:340px;background:var(--card);border:1px solid var(--slate-200);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:6px;display:flex;flex-direction:column;gap:2px"><div style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:2px"><sc-for list="{{ f.opts }}" as="o"><button onClick="{{ o.go }}" style="{{ o.style }}"><span style="{{ o.box }}">{{ o.mark }}</span><span style="flex:1;text-align:left">{{ o.t }}</span><span class="mono" style="font-size:10.5px;color:var(--slate-400)">{{ o.n }}</span></button></sc-for></div><div style="display:flex;justify-content:space-between;gap:6px;padding:6px 4px 2px;border-top:1px solid var(--slate-100)"><button onClick="{{ f.limpar }}" class="btn" style="padding:5px 10px;font-size:12px">Limpar</button><button onClick="{{ f.tog }}" class="btn" style="padding:5px 12px;font-size:12px;background:var(--blue-600);color:#fff;border-color:var(--blue-600)">OK</button></div></div></sc-if></div></sc-for><button onClick="{{ pz3Q.limpar }}" style="{{ pz3Q.limparStyle }}">Limpar filtros</button></div>
+                  <table class="table" style="font-size:12.5px"><thead><tr><th style="width:52px">Obra</th><th>Atividade</th><th style="width:110px">Situação</th><th style="width:150px">Status ClickUp</th></tr></thead><tbody>
+                    <sc-for list="{{ pz3Top }}" as="r" hint-placeholder-count="10"><tr><td class="mono" style="font-weight:700;color:var(--blue-600)">{{ r.sigla }}</td><td><a href="{{ r.url }}" target="_blank" rel="noopener" style="color:var(--color-text);text-decoration:none;font-weight:600">{{ r.n }}</a><span style="display:block;font-size:11px;color:var(--slate-400)">{{ r.det }}</span></td><td><span style="{{ r.tagStyle }}">{{ r.tag }}</span></td><td><span style="font-size:10.5px;font-weight:700;color:var(--slate-600);background:var(--slate-100);padding:3px 8px;border-radius:6px;white-space:nowrap">{{ r.status }}</span></td></tr></sc-for>
+                  </tbody></table>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="font-size:17px">2. Próximos 14 dias</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">fonte: cronograma · tarefas no prazo e marcos axiais (as críticas não se repetem)</span></div>
+              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px">
+                <div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;overflow-x:auto">
+                  <sc-for list="{{ pz3Dias }}" as="d" hint-placeholder-count="14"><button onClick="{{ d.go }}" style="{{ d.style }}"><span style="font-size:10.5px;color:var(--slate-400);display:block">{{ d.sem }}</span><b style="font-size:12px">{{ d.data }}</b><span style="{{ d.cntStyle }}">{{ d.n }}</span></button></sc-for>
+                </div>
+                <div style="display:flex;gap:14px;font-size:11.5px;color:var(--slate-500)"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#2F80ED"></span>Gadens</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#FF9100"></span>Make It</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#2F80ED 50%,#FF9100 50%)"></span>as duas</span></div>
+                <div style="border-top:1px solid var(--slate-100);padding-top:10px;display:flex;flex-direction:column;gap:2px">
+                  <h4 style="margin:0 0 6px;font-size:13px">{{ pz3DiaTitulo }}</h4>
+                  <sc-for list="{{ pz3DiaItens }}" as="t" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:52px minmax(0,1fr) 110px 160px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--slate-100);font-size:12.5px"><span class="mono" style="font-weight:700;color:var(--blue-600)">{{ t.sigla }}</span><a href="{{ t.url }}" target="_blank" rel="noopener" style="color:var(--color-text);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.n }}</a><span style="{{ t.tipoStyle }}">{{ t.tipo }}</span><span style="font-size:10.5px;font-weight:700;color:var(--slate-600);background:var(--slate-100);padding:3px 8px;border-radius:6px;white-space:nowrap;justify-self:start">{{ t.status }}</span></div></sc-for>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="font-size:17px">3. Andamento axial</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">fonte: marcos axiais do cronograma · clique na obra para abrir</span></div>
+              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);overflow-x:auto">
+                <table class="table" style="font-size:12.5px;min-width:860px"><thead><tr><th>Empreendimento</th><sc-for list="{{ pz3Fases }}" as="f"><th style="text-align:center;width:72px">{{ f }}</th></sc-for><th style="width:170px">% complementares</th><th style="width:190px">Próximo marco</th></tr></thead><tbody>
+                  <sc-for list="{{ pz3Axial }}" as="o" hint-placeholder-count="8"><tr><td><button onClick="{{ o.go }}" style="border:0;background:transparent;padding:0;cursor:pointer;font:inherit;color:var(--color-text);text-align:left"><b class="mono" style="color:var(--blue-600)">{{ o.sigla }}</b> {{ o.nome }} <span style="{{ o.buStyle }}">{{ o.bu }}</span></button></td><sc-for list="{{ o.cells }}" as="c"><td style="text-align:center"><span title="{{ c.title }}" style="{{ c.style }}"></span></td></sc-for><td><span style="display:inline-block;width:90px;height:8px;background:var(--slate-100);border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:6px"><span style="{{ o.pctStyle }}"></span></span><small class="mono">{{ o.pct }}</small></td><td style="{{ o.proxStyle }}">{{ o.prox }}</td></tr></sc-for>
+                </tbody></table>
+                <div style="display:flex;gap:14px;font-size:11.5px;color:var(--slate-500);margin-top:10px;flex-wrap:wrap"><sc-for list="{{ pz3Leg }}" as="l"><span style="display:inline-flex;align-items:center;gap:6px"><span style="{{ l.style }}"></span>{{ l.t }}</span></sc-for></div>
+              </div>
+
+              <sc-if value="{{ pz3ModalAberto }}" hint-placeholder-val="{{ false }}">
+                <div onClick="{{ pz3Fechar }}" style="position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;z-index:60;overflow-y:auto">
+                  <div onClick="{{ stop }}" style="width:100%;max-width:980px;background:var(--card);border-radius:20px;box-shadow:0 18px 50px rgba(15,23,42,.25);padding:24px 26px;display:flex;flex-direction:column;gap:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div><span style="font-size:12px;color:var(--slate-400)">{{ pz3M.fonte }}</span><h2 style="font-size:21px;margin:6px 0 2px">{{ pz3M.titulo }}</h2><span style="font-size:12.5px;color:var(--slate-500)">{{ pz3M.sub }}</span></div><button class="btn" onClick="{{ pz3Fechar }}">Fechar</button></div>
+                    <div style="display:flex;flex-direction:column;max-height:64vh;overflow-y:auto">
+                      <sc-for list="{{ pz3M.itens }}" as="t" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:28px 52px minmax(0,1fr) 130px 150px;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--slate-100);font-size:12.5px"><span class="mono" style="color:var(--slate-400);font-size:11px">{{ t.pos }}</span><span class="mono" style="font-weight:700;color:var(--blue-600)">{{ t.sigla }}</span><span style="min-width:0"><a href="{{ t.url }}" target="_blank" rel="noopener" style="color:var(--blue-700);font-weight:600;text-decoration:underline;text-underline-offset:2px">{{ t.n }} ↗</a><span style="display:block;font-size:11px;color:var(--slate-400)">{{ t.det }}</span></span><span style="{{ t.tagStyle }}">{{ t.tag }}</span><span style="font-size:10.5px;font-weight:700;color:var(--slate-600);background:var(--slate-100);padding:3px 8px;border-radius:6px;white-space:nowrap;justify-self:start">{{ t.status }}</span></div></sc-for>
+                      <p style="{{ pz3M.vazioStyle }}">Nada para mostrar.</p>
+                    </div>
                   </div>
                 </div>
               </sc-if>
-
-              <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:18px;align-items:start">
-                <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px">
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-                    <div><h3 style="font-size:15px">Atividades críticas</h3><p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">{{ pz2CritSub }}</p></div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pz2CritResumo }}" as="x"><span style="{{ x.style }}">{{ x.t }}</span></sc-for></div>
-                  </div>
-                  <div style="{{ pz2CritTabStyle }}">
-                    <table class="table" style="font-size:12.5px">
-                      <thead><tr><th style="width:48px">Obra</th><th>Atividade</th><th style="width:130px">Status · prazo</th><th style="width:150px">Motivo</th></tr></thead>
-                      <tbody>
-                        <sc-for list="{{ pz2Crit }}" as="r" hint-placeholder-count="6">
-                          <tr><td class="mono" style="font-weight:700;color:var(--blue-600)">{{ r.sigla }}</td><td><a href="{{ r.url }}" target="_blank" rel="noopener" style="color:var(--color-text);text-decoration:none;font-weight:600;display:block">{{ r.n }}</a><span style="font-size:11px;color:var(--slate-400)">{{ r.resp }}</span></td><td style="font-size:11.5px"><span style="display:block">{{ r.status }}</span><span class="mono" style="color:var(--slate-500)">{{ r.prazo }}</span></td><td><span style="{{ r.motStyle }}">{{ r.mot }}</span></td></tr>
-                        </sc-for>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p style="{{ pz2CritVazioStyle }}">Nenhuma atividade crítica no filtro.</p>
-                </div>
-
-                <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                    <h3 style="font-size:15px">Marcos axiais</h3>
-                    <div style="display:flex;align-items:center;gap:4px">
-                      <button onClick="{{ miniAnt }}" class="btn" style="padding:4px 9px" title="Mês anterior">‹</button>
-                      <span style="min-width:118px;text-align:center;font-weight:600;font-size:13px">{{ miniTitulo }}</span>
-                      <button onClick="{{ miniProx }}" class="btn" style="padding:4px 9px" title="Próximo mês">›</button>
-                    </div>
-                  </div>
-                  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">
-                    <sc-for list="{{ miniSemana }}" as="w"><span style="font-size:10.5px;color:var(--slate-400);padding:2px 0">{{ w }}</span></sc-for>
-                    <sc-for list="{{ miniDias }}" as="c" hint-placeholder-count="35"><button onClick="{{ c.go }}" title="{{ c.title }}" style="{{ c.style }}">{{ c.num }}</button></sc-for>
-                  </div>
-                  <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--slate-500)">
-                    <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#2F80ED"></span>Gadens</span>
-                    <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#FF9100"></span>Make It</span>
-                    <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#2F80ED 50%,#FF9100 50%)"></span>As duas</span>
-                  </div>
-                  <div style="{{ miniListaStyle }}">
-                    <span style="font-size:12px;font-weight:600">{{ miniDiaTitulo }}</span>
-                    <sc-for list="{{ miniLista }}" as="e" hint-placeholder-count="2">
-                      <div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:var(--slate-50);border-left:3px solid {{ e.cor }}">
-                        <span style="font-size:12.5px;font-weight:600"><span class="mono" style="margin-right:6px">{{ e.sigla }}</span>{{ e.marco }}</span>
-                        <span style="font-size:11.5px;color:var(--slate-500)">{{ e.obra }} · {{ e.bu }} · {{ e.st }}</span>
-                      </div>
-                    </sc-for>
-                  </div>
-                  <span style="{{ miniDicaStyle }}">Clique num dia destacado para ver o descritivo.</span>
-                </div>
-              </div>
-
-              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow)">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-                  <div><h3 style="font-size:15px">Gantt das atividades dos quadros</h3><p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">{{ pz2GanttSub }}</p></div>
-                  <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--slate-500)"><sc-for list="{{ pz2GanttLeg }}" as="l"><span style="display:inline-flex;align-items:center;gap:5px"><span style="{{ l.dot }}"></span>{{ l.t }}</span></sc-for></div>
-                </div>
-                <div style="overflow-x:auto">
-                  <div style="min-width:900px">
-                    <div style="display:flex;margin-left:300px;border-bottom:1px solid var(--slate-200)"><sc-for list="{{ pz2GanttMeses }}" as="m"><span style="{{ m.style }}">{{ m.t }}</span></sc-for></div>
-                    <div style="position:relative;max-height:520px;overflow-y:auto">
-                      <sc-for list="{{ pz2Gantt }}" as="g" hint-placeholder-count="8">
-                        <div style="display:flex;align-items:center;height:30px;border-bottom:1px solid var(--slate-100)">
-                          <a href="{{ g.url }}" target="_blank" rel="noopener" title="{{ g.title }}" style="width:300px;flex-shrink:0;display:flex;gap:6px;align-items:center;font-size:12px;text-decoration:none;color:var(--color-text);padding-right:10px;overflow:hidden"><span class="mono" style="font-weight:700;color:var(--blue-600);flex-shrink:0">{{ g.sigla }}</span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.n }}</span></a>
-                          <div style="position:relative;flex:1;height:100%"><span style="{{ g.hojeStyle }}"></span><span title="{{ g.title }}" style="{{ g.barStyle }}"></span></div>
-                        </div>
-                      </sc-for>
-                    </div>
-                  </div>
-                </div>
-                <p style="{{ pz2GanttVazioStyle }}">Nenhuma atividade com datas nos quadros.</p>
-              </div>
 
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px;align-items:start">
                 <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:22px 24px;box-shadow:var(--card-shadow)">
@@ -4147,13 +4094,14 @@ class Component extends DCLogic {
     const resumo = Object.keys(porSt).sort((x, y) => porSt[y] - porSt[x]).map(st => { const c = COR(st); return pill(porSt[st] + " " + st.toLowerCase(), c[0], c[1]); })
       .concat(ativo ? [pill("filtrado: " + itens.length + " de " + todos.length, "var(--blue-50)", "var(--blue-700)")] : [])
       .concat(((cards[0] && cards[0].resumo) || []).filter(x => /^⚠/.test(x.t)));
-    { const ci = this.cronoInfo(this.dados());
-      resumo.unshift(ci.velha ? pill("⚠ ClickUp lido em " + ci.txt + (ci.falha ? " · última leitura FALHOU" : " · dado antigo"), "#FEE2E2", "#991B1B")
-        : pill("✓ ClickUp lido em " + ci.txt, "#D1FAE5", "#065F46")); }
+    { const C = (this.dados() || {}).criticas, q = C && C.quando ? Date.parse(C.quando) : NaN, h = isNaN(q) ? null : (Date.now() - q) / 36e5;
+      const txt = isNaN(q) ? "" : new Date(q).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      resumo.unshift(!C ? pill("⚠ listas do ClickUp ainda não lidas", "#FEE2E2", "#991B1B") : h == null || h > 26 ? pill("⚠ listas do ClickUp lidas em " + txt + " · dado antigo", "#FEE2E2", "#991B1B")
+        : pill("✓ listas do ClickUp lidas em " + txt + (C.parcial ? " · uma lista falhou" : ""), C.parcial ? "#FEF3C7" : "#D1FAE5", C.parcial ? "#92400E" : "#065F46")); }
     const atr = itens.filter(t => /EM ATRASO/.test(stDe(t))).length;
-    return [{ titulo: "Atividades de curto prazo, atrasadas e em andamento", sub: (this.criticasDe([]) ? "Atividades críticas da lista do ClickUp (atrasadas e sem início), em progresso e a iniciar em até 15 dias" : "Em atraso, em aberto com prazo correndo ou vencido, em progresso e a iniciar em até 15 dias") + " · status como está no ClickUp",
+    return [{ titulo: "Atividades de curto prazo, atrasadas e em andamento", sub: "Fonte única: listas de atividades críticas do ClickUp (Make It e Gadens) · atrasadas e sem início · status como está no ClickUp",
       n: String(itens.length), nStyle: "font-family:var(--font-heading);font-weight:900;font-size:26px;line-height:1;color:" + (atr ? "#B91C1C" : "var(--slate-700)"),
-      resumo, itens, todos, vazio: !itens.length, vazioTxt: ativo ? "Nenhuma tarefa para os filtros escolhidos." : "Nenhuma atividade de curto prazo, atrasada ou em andamento.",
+      resumo, itens, todos, vazio: !itens.length, vazioTxt: ativo ? "Nenhuma tarefa para os filtros escolhidos." : this.criticasDe([]) ? "Nenhuma atividade crítica nas listas do ClickUp." : "As listas de atividades críticas do ClickUp ainda não foram lidas pelo robô. Rode o robô (Actions → Run workflow).",
       filtros, filtrosStyle: todos.length ? "display:flex;gap:6px;flex-wrap:wrap;align-items:center" : "display:none",
       limpar: () => set({ st: [], an: [], ob: [] }), limparStyle: ativo ? "cursor:pointer;border:0;background:transparent;color:var(--color-accent);font-family:var(--font-body);font-size:12px;font-weight:600;padding:4px 6px" : "display:none" }];
   }
@@ -4189,7 +4137,7 @@ class Component extends DCLogic {
     const datas = t => [t.s ? "início " + this.br(t.s) : "", t.d ? "prazo " + this.br(t.d) : "sem prazo"].filter(Boolean).join(" · ");
     const item = (t, tag, bg, fg, cat) => ({ cat, raw: t, siglaReal: t.sigla, sigla: multi ? t.sigla : "", n: nome(t), url: t.url || "#", resp: (t.ass || []).join(", ") || "sem responsável",
       tag, tagStyle: tg(bg, fg), info: (velha[t.sigla] ? "⚠ dado antigo (" + velha[t.sigla] + ") · " : "") + "ClickUp: " + stTxt(t) + " · " + datas(t) });
-    const avisoV = nVelha.length ? [pill("⚠ " + nVelha.length + " obra(s) sem leitura do ClickUp: " + nVelha.map(k => k + " (" + velha[k] + ")").join(", ") + " — confira o link no Cadastro de Obras", "#FEE2E2", "#7F1D1D")] : [];
+    const avisoV = nVelha.length && false ? [pill("⚠ " + nVelha.length + " obra(s) sem leitura do ClickUp: " + nVelha.map(k => k + " (" + velha[k] + ")").join(", ") + " — confira o link no Cadastro de Obras", "#FEE2E2", "#7F1D1D")] : [];
     const ord = (a, b) => String(a.d || a.s || "9").localeCompare(String(b.d || b.s || "9"));
     const curto = [], medio = [];
     let nAtraso = 0, nAberto = 0, nProg = 0, nIni = 0;
@@ -4200,6 +4148,7 @@ class Component extends DCLogic {
         else { nAberto++; const it = item(t, "Sem início" + (t.d ? " · prazo " + this.br(t.d) : " · sem prazo"), "#FFEDD5", "#9A3412", "aberto"); it.crit = "sem"; curto.push([t, it]); } });
       const fk = Object.keys(CR.fora); if (fk.length) avisoV.push(pill("⚠ " + fk.reduce((a, k) => a + CR.fora[k], 0) + " atividade(s) crítica(s) de obras fora do cadastro: " + fk.join(", "), "var(--slate-100)", "var(--slate-600)"));
     }
+    subs.length = 0; // R35b: fonte única = listas de atividades críticas do ClickUp (nada do cronograma entra no quadro)
     subs.forEach(t => {
       if (CR) { // com a lista: daqui só entra o médio prazo (em progresso e a iniciar)
         if (jaCrit[t.url]) return; const st0 = N(t);
@@ -4258,11 +4207,12 @@ class Component extends DCLogic {
     const entregas = minhas.filter(t => t.d && t.d >= hoje && t.d <= em15).sort((a, b) => a.d.localeCompare(b.d));
     const h7 = new Date(Date.parse(hoje) - 7 * 864e5).toISOString().slice(0, 10);
     const naoIniciada = t => /EM ABERTO|TO DO|SEM IN[IÍ]CIO/i.test(t.status);
-    const criticas = minhas.map(t => {
-      if (t.d && t.d < h7) return Object.assign({ tipo: "Atrasada", diasRef: Math.round((Date.parse(hoje) - Date.parse(t.d)) / 864e5) }, t);
-      if (naoIniciada(t) && t.s && t.s <= hoje) return Object.assign({ tipo: "Sem início · prazo correndo", diasRef: Math.round((Date.parse(hoje) - Date.parse(t.s)) / 864e5) }, t);
-      return null;
-    }).filter(Boolean).sort((a, b) => (a.tipo === "Atrasada" ? 0 : 1) - (b.tipo === "Atrasada" ? 0 : 1) || b.diasRef - a.diasRef);
+    // R35b: fonte única = listas de atividades críticas do ClickUp
+    const CRf = this.criticasDe(obras), nomeOb = {}; obras.forEach(o => { nomeOb[o.sigla] = o.nome; });
+    const criticas = (CRf ? CRf.itens : []).map(t => {
+      const atr = /EM ATRASO/i.test(t.status) || (t.d && t.d < hoje), dr = t.d ? Math.max(0, Math.round((Date.parse(hoje) - Date.parse(t.d)) / 864e5)) : 0;
+      return Object.assign({ obra: nomeOb[t.sigla] }, t, { n: String(t.n || "").replace(/^[A-Z0-9]{2,4}\s*[-|]\s*/, ""), tipo: atr ? "Atrasada" : "Sem início", diasRef: dr });
+    }).sort((a, b) => (a.tipo === "Atrasada" ? 0 : 1) - (b.tipo === "Atrasada" ? 0 : 1) || b.diasRef - a.diasRef);
     const ids = {}; criticas.forEach(t => { ids[t.url] = 1; });
     const andamento = minhas.filter(t => !ids[t.url] && !naoIniciada(t) && t.kind === "prog").sort((a, b) => String(a.d || "9").localeCompare(String(b.d || "9")));
     const axial = obras.map(o => ({ o, marcos: o.axial || [] }));
@@ -4363,9 +4313,9 @@ class Component extends DCLogic {
       fuAxial, fuAxialVazio: !fuAxial.length, fuResumo,
       fuNAtrasadas: String(atrasadas), fuNSemInicio: String(D.criticas.length - atrasadas),
       fuCriticas: D.criticas.map(t => t.tipo === "Atrasada" ? linhaT(t, "Atrasada", "#FEE2E2", "#991B1B", "+" + t.diasRef + " d · prazo " + this.br(t.d))
-        : linhaT(t, "Sem início", "#FFEDD5", "#9A3412", "início " + this.br(t.s) + (t.d ? " · prazo " + this.br(t.d) : ""))),
+        : linhaT(t, "Sem início", "#FFEDD5", "#9A3412", (t.s ? "início " + this.br(t.s) : "sem início") + (t.d ? " · prazo " + this.br(t.d) : " · sem prazo"))),
       fuCriticasVazio: !D.criticas.length,
-      fuCriticasSub: atrasadas + " atrasada(s) há mais de 7 dias · " + (D.criticas.length - atrasadas) + " sem início com o prazo correndo",
+      fuCriticasSub: "Listas do ClickUp · " + atrasadas + " atrasada(s) · " + (D.criticas.length - atrasadas) + " sem início",
       fuAndamento: D.andamento.map(t => { const fora = /FORA DO PRAZO|ATRASO/i.test(t.status) || (t.d && t.d < D.hoje);
         return linhaT(t, fora ? "Fora do prazo" : "No prazo", fora ? "#FEF3C7" : "#D1FAE5", fora ? "#92400E" : "#065F46", t.d ? "prazo " + this.br(t.d) : "sem prazo"); }),
       fuAndamentoVazio: !D.andamento.length,
@@ -4391,7 +4341,7 @@ class Component extends DCLogic {
     const ctx = { titulo: "Reunião Follow-up · Projetos Complementares", geradoEm: new Date().toLocaleDateString("pt-BR"),
       analistas: nomes.map(n => { const D = this.fuDados(n, (this.state.fu || {}).obra || "");
         return { nome: n, obras: D.obras.map(o => o.sigla + " · " + o.nome),
-          kpis: [[D.criticas.filter(t => t.tipo === "Atrasada").length, "atrasadas > 7 dias"], [D.criticas.filter(t => t.tipo !== "Atrasada").length, "sem início, prazo correndo"],
+          kpis: [[D.criticas.filter(t => t.tipo === "Atrasada").length, "atrasadas"], [D.criticas.filter(t => t.tipo !== "Atrasada").length, "sem início"],
             [D.andamento.length, "em andamento"], [D.riscos.filter(r => r.aberto && (r.s || 0) > 12).length, "riscos em aberto > 12"]],
           axial: D.axial.map(x => ({ obra: x.o.sigla + " · " + x.o.nome,
             pins: x.marcos.map((a, i) => ["Marco " + (i + 1), a.label, this.mesAno(a.end || a.start), this.statusKind(a.status, a.kind)]) })),
@@ -4568,7 +4518,101 @@ class Component extends DCLogic {
       calVazioStyle: ev.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)",
       calMesAnt: () => ir(0, -1), calMesProx: () => ir(0, 1), calAnoAnt: () => ir(-1, 0), calAnoProx: () => ir(1, 0), calHoje: () => this.setState({ calMes: hoje.slice(0, 7) }) };
   }
-  pz2Vazio() { return { pz2Pies: [], pz2SelTem: false, pz2SelItens: [], pz2SelTitulo: "", pz2SelFechar: () => {}, pz2Crit: [], pz2CritSub: "", pz2CritResumo: [], pz2CritTabStyle: "display:none", pz2CritVazioStyle: "display:none",
+  // R37: Prazos (visão Todos) em 3 faixas
+  pz3Vazio() { return { pz3Fonte: "", pz3Kpis: [], pz3Barras: [], pz3VazioStyle: "display:none", pz3VazioTxt: "", pz3TopTitulo: "", pz3VerTodas: () => {}, pz3NTodas: "0", pz3Q: { filtros: [], filtrosStyle: "display:none", limpar: () => {}, limparStyle: "display:none" }, pz3Top: [],
+    pz3Dias: [], pz3DiaTitulo: "", pz3DiaItens: [], pz3Fases: [], pz3Axial: [], pz3Leg: [], pz3ModalAberto: false, pz3M: { itens: [] }, pz3Fechar: () => {} }; }
+  pz3Vals(list) {
+    const hoje = this.fuHoje(), d = this.dados(), C = d && d.criticas, dif = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+    const cards = this.quadroFiltros(this.prazosLista(list), "pz"), c0 = cards[0];
+    const pill = (bg, fg) => "display:inline-block;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;background:" + bg + ";color:" + fg;
+    const nomes = {}; list.forEach(o => { nomes[o.sigla] = o.nome; });
+    // atividades críticas (com os filtros de status/analista/obra do quadro)
+    const crit = c0.itens.filter(i => i.crit).map(i => { const t = i.raw, atr = i.crit === "atr";
+      const dAtr = atr && t.d ? Math.max(0, dif(hoje, t.d)) : 0, dSem = !atr && t.s && t.s <= hoje ? dif(hoje, t.s) : null;
+      return { i, t, atr, dAtr, dSem, sigla: i.siglaReal, n: i.n, url: i.url, status: String(t.status || "—").toUpperCase(),
+        tag: atr ? (t.d ? "+" + dAtr + " d atraso" : "em atraso") : dSem != null ? dSem + " d sem início" : t.d ? "sem início · " + this.br(t.d) : "sem início",
+        tagStyle: atr ? pill("#FEE2E2", "#B42318") : pill("#FFF4E5", "#B54708"),
+        det: [t.s ? "início " + this.br(t.s) : "", t.d ? "prazo " + this.br(t.d) : "sem prazo", (t.ass || []).join(", ")].filter(Boolean).join(" · ") }; });
+    const ordena = arr => arr.slice().sort((a, b) => (b.atr - a.atr) || (a.atr ? b.dAtr - a.dAtr : ((b.dSem == null ? -1 : b.dSem) - (a.dSem == null ? -1 : a.dSem)) || String(a.t.d || "9").localeCompare(String(b.t.d || "9"))));
+    const todas = ordena(crit), atrs = todas.filter(x => x.atr), sems = todas.filter(x => !x.atr);
+    const med = atrs.length ? Math.round(atrs.reduce((a, x) => a + x.dAtr, 0) / atrs.length) : 0, pior = atrs[0];
+    const comCrit = {}; todas.forEach(x => { comCrit[x.sigla] = 1; });
+    const ativas = list.filter(o => o.temDados), semCrit = ativas.filter(o => !comCrit[o.sigla]);
+    const em7 = sems.filter(x => x.t.d && x.t.d >= hoje && dif(x.t.d, hoje) <= 7).length;
+    const quando = C && C.quando ? new Date(C.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : null;
+    const fonte = "fonte: listas de atividades críticas do ClickUp" + (quando ? " · lidas " + quando : " · ainda não lidas");
+    const abre = (titulo, sub, arr) => () => this.setState({ pz3Modal: { titulo, sub, fonte, itens: arr } });
+    const linkObra = o => { const l = (o.cad && o.cad.clickup) || ((this.mfLista().find(f => f.sigla === o.sigla) || {}).link) || ""; return /^https?:/.test(l) ? l : "#"; };
+    const kpi = (label, valor, sub, bg, cor, arr, tit, s2) => ({ label, valor: String(valor), sub, go: abre(tit, s2, arr),
+      style: "text-align:left;border:0;cursor:pointer;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:" + bg + ";transition:transform .15s,box-shadow .15s;font-family:var(--font-body)",
+      vStyle: "font-family:var(--font-heading);font-size:30px;font-weight:900;line-height:1.1;color:" + cor });
+    const pz3Kpis = [
+      kpi("Atividades críticas", todas.length, Object.keys(comCrit).length + " obra(s)", "#EEF4FF", "var(--color-text)", todas, "Atividades críticas", todas.length + " atividade(s) · atrasadas primeiro, pelo maior atraso; depois sem início, pelo maior tempo sem iniciar"),
+      kpi("Atrasadas", atrs.length, pior ? "maior: " + pior.dAtr + " d (" + pior.sigla + ")" : "nenhuma", "#FFECEC", "#D92D20", atrs, "Atrasadas", atrs.length + " atividade(s) · ordenadas pelo maior atraso"),
+      kpi("Sem início", sems.length, em7 + " com prazo em 7 dias", "#FFF4E5", "#B54708", sems, "Sem início", sems.length + " atividade(s) · ordenadas pelo maior tempo sem iniciar (desde a data de início)"),
+      kpi("Atraso médio", med + " d", atrs.length + " atrasada(s)", "#F4EFFF", "#6941C6", atrs, "Atraso médio: " + med + " dias", "Atrasadas, pelo maior atraso"),
+      kpi("Obras sem crítica", semCrit.length, "de " + ativas.length + " ativas", "#E9F8EF", "#067647", semCrit.map(o => ({ sigla: o.sigla, n: o.nome, url: linkObra(o), tag: "sem crítica", tagStyle: pill("#E9F8EF", "#067647"), status: o.bu || "", det: Math.round(o.pct || 0) + "% complementares" })), "Obras sem atividade crítica", semCrit.length + " de " + ativas.length + " obras ativas")
+    ];
+    pz3Kpis.forEach(k => { const g = k.go; k.go = () => { g(); }; });
+    // barras por obra
+    const por = {}; todas.forEach(x => { const p = por[x.sigla] || (por[x.sigla] = { a: 0, s: 0 }); if (x.atr) p.a++; else p.s++; });
+    const obSel = this.state.pz3Ob || "";
+    const ks = Object.keys(por).sort((a, b) => (por[b].a + por[b].s) - (por[a].a + por[a].s) || por[b].a - por[a].a).slice(0, 14);
+    const mx = Math.max(1, ...ks.map(k => por[k].a + por[k].s));
+    const pz3Barras = ks.map(k => ({ sigla: k, nome: nomes[k] || "", total: String(por[k].a + por[k].s), go: () => this.setState({ pz3Ob: obSel === k ? "" : k }),
+      rowStyle: "display:grid;grid-template-columns:150px minmax(0,1fr) 30px;align-items:center;gap:10px;width:100%;padding:5px 6px;border-radius:9px;cursor:pointer;font-family:var(--font-body);color:var(--color-text);border:1px solid " + (obSel === k ? "var(--slate-300)" : "transparent") + ";background:" + (obSel === k ? "var(--slate-50)" : "transparent") + ";opacity:" + (obSel && obSel !== k ? ".5" : "1"),
+      aStyle: "display:block;height:100%;background:#FF4747;width:" + (por[k].a / mx * 100) + "%", sStyle: "display:block;height:100%;background:#F5A524;width:" + (por[k].s / mx * 100) + "%" }));
+    const base = obSel ? todas.filter(x => x.sigla === obSel) : todas;
+    const fmt = (x, i) => Object.assign({ pos: String(i + 1) }, x);
+    // próximos 14 dias (cronograma, sem repetir as críticas)
+    const jaCrit = {}; ((C && C.itens) || []).forEach(t => { jaCrit[t.url] = 1; });
+    const fimJ = new Date(Date.parse(hoje) + 13 * 864e5).toISOString().slice(0, 10), DIAS = [];
+    const ignora = s0 => /CONCLU|COMPLETE|CANCEL|TRATADO/i.test(String(s0 || "").normalize("NFD").replace(/[̀-ͯ]/g, ""));
+    list.forEach(o => { const ts = o.tarefasCompl || [], sub = ts.some(t => t.mae === false);
+      ts.forEach(t => { if ((sub && t.mae !== false) || ignora(t.status) || jaCrit[t.url] || !t.d || t.d < hoje || t.d > fimJ) return;
+        DIAS.push({ dt: t.d, sigla: o.sigla, bu: o.bu, n: String(t.n || "").replace(/^[A-Z0-9]{2,4}\s*[-|]\s*/, ""), url: t.url || "#", status: String(t.status || "").toUpperCase(), tipo: "entrega" }); });
+      (o.axial || []).forEach(a => { const dt = a.end || a.start; if (!dt || dt < hoje || dt > fimJ || this.statusKind(a.status, a.kind) === "done") return;
+        DIAS.push({ dt, sigla: o.sigla, bu: o.bu, n: a.label || "Marco axial", url: "#", status: String(a.status || "").toUpperCase(), tipo: "marco axial" }); }); });
+    const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], diaSel0 = this.state.pz3Dia;
+    const dias = []; for (let k = 0; k < 14; k++) dias.push(new Date(Date.parse(hoje) + k * 864e5).toISOString().slice(0, 10));
+    const diaSel = dias.indexOf(diaSel0) >= 0 ? diaSel0 : (dias.find(x => DIAS.some(e => e.dt === x)) || hoje);
+    const pz3Dias = dias.map(iso => { const es = DIAS.filter(e => e.dt === iso), g = es.some(e => /gadens/i.test(e.bu || "")), m = es.some(e => !/gadens/i.test(e.bu || "")), wd = new Date(iso + "T12:00:00Z").getUTCDay();
+      return { sem: SEM[wd], data: this.br(iso).slice(0, 5), n: es.length ? String(es.length) : "–", go: () => this.setState({ pz3Dia: iso }),
+        style: "border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font-family:var(--font-body);color:var(--color-text);background:" + (iso === diaSel ? "var(--card)" : "var(--slate-50)") + ";border:" + (iso === diaSel ? "2px solid var(--color-text)" : "1px solid transparent") + ";opacity:" + (wd === 0 || wd === 6 ? ".55" : "1"),
+        cntStyle: "margin:6px auto 2px;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;background:" + (g && m ? "linear-gradient(135deg,#2F80ED 50%,#FF9100 50%)" : g ? "#2F80ED" : m ? "#FF9100" : "var(--slate-200)") }; });
+    const doDia = DIAS.filter(e => e.dt === diaSel).sort((a, b) => (a.tipo === "marco axial" ? 0 : 1) - (b.tipo === "marco axial" ? 0 : 1) || a.sigla.localeCompare(b.sigla));
+    const wdS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][new Date(diaSel + "T12:00:00Z").getUTCDay()];
+    // andamento axial
+    const FASES = [["EP", /estudo preliminar/], ["AP", /anteprojeto/], ["PE", /pre ?executivo/], ["EX", /(^|[^e] )executivo|projeto executivo|revisao executivo|^executivo/], ["Lanç.", /lancamento/], ["Início obra", /inicio de obra/]];
+    const COR = { done: "#4CC97A", prog: "#2F80ED", late: "#FF4747", todo: "transparent" }, NOME = { done: "concluído", prog: "em andamento", late: "atrasado", todo: "previsto", none: "sem marco" };
+    const celSt = k => "display:inline-block;width:22px;height:22px;border-radius:7px;vertical-align:middle;" + (k === "none" ? "background:transparent;border:1px solid var(--slate-100)" : k === "todo" ? "background:var(--card);border:2px dashed var(--slate-300)" : k === "prog" ? "background:#2F80ED;box-shadow:inset 0 0 0 5px #DCE8FF" : "background:" + COR[k]);
+    const kindAx = a => { let k = this.statusKind(a.status, a.kind); if (k === "cancel") return null; if (k !== "done" && (a.end || a.start) && (a.end || a.start) < hoje) k = "late"; return k; };
+    const pz3Axial = list.filter(o => o.temDados).map(o => {
+      const ax = (o.axial || []).map(a => ({ a, n: this.norm(String(a.label || "").split("·").slice(1).join(" ") || a.label), k: kindAx(a) })).filter(x => x.k);
+      const cells = FASES.map(f => { const ms = ax.filter(x => f[0] === "EX" ? /executivo/.test(x.n) && !/pre ?executivo/.test(x.n) : f[1].test(x.n));
+        const k = !ms.length ? "none" : ms.some(x => x.k === "late") ? "late" : ms.every(x => x.k === "done") ? "done" : ms.some(x => x.k === "prog" || x.k === "done") ? "prog" : "todo";
+        return { style: celSt(k), title: f[0] + ": " + NOME[k] + (ms.length ? " · " + ms.map(x => x.a.label + " (" + this.br(x.a.end || x.a.start) + ")").join(" / ") : "") }; });
+      const prox = ax.filter(x => x.k !== "done").sort((a, b) => String(a.a.end || a.a.start || "9").localeCompare(String(b.a.end || b.a.start || "9")))[0];
+      const pd = prox ? (prox.a.end || prox.a.start) : null, atr = pd && pd < hoje;
+      const nomeP = prox ? String(prox.a.label || "").split("·").slice(1).join(" ").trim() || prox.a.label : "";
+      const ehG = /gadens/i.test(o.bu || "");
+      return { sigla: o.sigla, nome: o.nome, bu: ehG ? "Gadens" : "Make It", buStyle: "font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:99px;margin-left:4px;background:" + (ehG ? "#E6F0FD;color:#1D5FBF" : "#FFF1E0;color:#B45F00"),
+        cells, pct: Math.round(o.pct || 0) + "%", pctStyle: "display:block;height:100%;background:#A78BEA;width:" + Math.max(0, Math.min(100, o.pct || 0)) + "%",
+        prox: !prox ? "—" : nomeP + " · " + (atr ? "atrasado " + dif(hoje, pd) + " d" : this.br(pd)), proxStyle: atr ? "color:#D92D20;font-weight:700" : "",
+        ord: atr ? -dif(hoje, pd) : pd ? dif(pd, hoje) : 9999, go: () => this.setState({ sigla: o.sigla }) };
+    }).sort((a, b) => a.ord - b.ord);
+    const M = this.state.pz3Modal;
+    return { pz3Fonte: fonte, pz3Kpis, pz3Barras, pz3VazioStyle: todas.length ? "display:none" : "margin:6px 0 0;font-size:12.5px;color:var(--slate-400)",
+      pz3VazioTxt: C ? "Nenhuma atividade crítica no filtro." : "As listas de atividades críticas ainda não foram lidas pelo robô.",
+      pz3TopTitulo: (obSel ? "Mais atrasadas · " + obSel : "Top 10 mais atrasadas"), pz3VerTodas: abre(obSel ? "Atividades críticas · " + obSel : "Atividades críticas", base.length + " atividade(s) · atrasadas pelo maior atraso, depois sem início pelo maior tempo sem iniciar", base),
+      pz3NTodas: String(base.length), pz3Q: { filtros: c0.filtros, filtrosStyle: c0.filtrosStyle, limpar: () => { c0.limpar(); this.setState({ pz3Ob: "" }); }, limparStyle: c0.limparStyle },
+      pz3Top: base.slice(0, 10),
+      pz3Dias, pz3DiaTitulo: wdS + ", " + this.br(diaSel).slice(0, 5) + " · " + doDia.length + " entrega(s)/marco(s)", pz3DiaItens: doDia.map(e => Object.assign({}, e, { tipoStyle: e.tipo === "marco axial" ? pill("#F4EFFF", "#6941C6") : pill("#EEF4FF", "#175CD3") })),
+      pz3Fases: FASES.map(f => f[0]), pz3Axial, pz3Leg: [["done", "concluído"], ["prog", "em andamento"], ["late", "atrasado"], ["todo", "previsto"], ["none", "sem marco"]].map(x => ({ t: x[1], style: celSt(x[0]).replace("22px;height:22px;border-radius:7px", "14px;height:14px;border-radius:4px") })),
+      pz3ModalAberto: !!M, pz3M: M ? { titulo: M.titulo, sub: M.sub, fonte: M.fonte, itens: M.itens.map(fmt), vazioStyle: M.itens.length ? "display:none" : "margin:10px 0;color:var(--slate-400)" } : { itens: [] },
+      pz3Fechar: () => this.setState({ pz3Modal: null }) };
+  }
+  pz2Vazio() { return { pz2Pies: [], pz2SelTem: false, pz2SelItens: [], pz2SelTitulo: "", pz2SelFechar: () => {}, pz2Crit: [], pz2CritSub: "", pz2CritResumo: [], pz2CritTabStyle: "display:none", pz2CritVazioStyle: "display:none", pz2CritVazioTxt: "",
     pz2Gantt: [], pz2GanttMeses: [], pz2GanttLeg: [], pz2GanttSub: "", pz2GanttVazioStyle: "display:none", miniDias: [], miniSemana: [], miniTitulo: "", miniAnt: () => {}, miniProx: () => {},
     miniLista: [], miniListaStyle: "display:none", miniDiaTitulo: "", miniDicaStyle: "display:none" }; }
   // Prazos · visão "Todos": pizzas dos quadros, atividades críticas, Gantt dos quadros e minicalendário de marcos axiais
@@ -4596,7 +4640,7 @@ class Component extends DCLogic {
     const N = t => String(t.status || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
     const semIni = t => /SEM INICIO|EM ABERTO|TO DO|NAO INICIAD/.test(N(t));
     const dias = x => Math.round((Date.parse(hoje) - Date.parse(x)) / 864e5);
-    const temLista = !!this.criticasDe([]);
+    const temLista = true; // R35b: só a lista do ClickUp
     const crit = []; todos.forEach(i => { const t = i.raw;
       const atr = temLista ? i.crit === "atr" : t.d && dias(t.d) > 5, sem = temLista ? i.crit === "sem" : semIni(t) && ((t.s && t.s <= hoje) || (t.d && t.d < hoje));
       if (!atr && !sem) return;
@@ -4639,8 +4683,8 @@ class Component extends DCLogic {
     return { pz2Pies, pz2SelTem: !!selItens.length || !!sel, pz2SelItens: selItens,
       pz2SelTitulo: sel ? "Status " + sel.k + " (" + selItens.length + ")" : "", pz2SelFechar: () => this.setState({ pz2Sel: null }),
       pz2Crit: crit, pz2CritResumo: [pc(crit.length + " crítica(s)", "var(--slate-100)", "var(--slate-600)"), pc(nAtr + (temLista ? " atrasada(s)" : " com mais de 5 dias de atraso"), "#FEE2E2", "#991B1B"), pc((crit.length - nAtr) + (temLista ? " sem início" : " sem início com prazo correndo"), "#FFEDD5", "#9A3412")],
-      pz2CritSub: temLista ? "Lista do ClickUp: tarefas atrasadas e sem início" + (this.dados().criticas.quando ? " · lida em " + new Date(this.dados().criticas.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "") : "Mais de 5 dias de atraso, ou sem início com o prazo já correndo ou vencido",
-      pz2CritTabStyle: crit.length ? "max-height:460px;overflow:auto" : "display:none", pz2CritVazioStyle: crit.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)",
+      pz2CritSub: "Fonte única: listas do ClickUp · atrasadas e sem início" + (this.dados().criticas && this.dados().criticas.quando ? " · lidas em " + new Date(this.dados().criticas.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : " · ainda não lidas"),
+      pz2CritTabStyle: crit.length ? "max-height:460px;overflow:auto" : "display:none", pz2CritVazioStyle: crit.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)", pz2CritVazioTxt: this.dados().criticas ? "Nenhuma atividade crítica no filtro." : "As listas de atividades críticas ainda não foram lidas pelo robô.",
       pz2Gantt, pz2GanttMeses: meses, pz2GanttSub: gi.length + " atividade(s) do quadro (com os filtros aplicados) · linha vermelha = hoje · clique para abrir no ClickUp",
       pz2GanttLeg: Object.keys(COR).map(k => ({ t: COR[k][1], dot: "width:10px;height:10px;border-radius:3px;background:" + COR[k][0] })), pz2GanttVazioStyle: gi.length ? "display:none" : "margin:8px 0 0;font-size:12.5px;color:var(--slate-400)",
       miniDias, miniSemana: ["S", "T", "Q", "Q", "S", "S", "D"], miniTitulo: MNL[m - 1] + " " + y, miniAnt: () => ir(-1), miniProx: () => ir(1),
@@ -5332,7 +5376,7 @@ class Component extends DCLogic {
         return { baseVelha: velha, baseVelhaAdm: velha && !!(this.state.sessao && this.state.sessao.perfil === "admin"),
           baseVelhaTxt: ci.falha ? "O robô rodou, mas NÃO conseguiu ler o cronograma do ClickUp (" + ci.falha + "). Status e prazos são da leitura de " + (quando || "data desconhecida") + "."
             : "Dados do ClickUp desatualizados: última leitura do cronograma em " + (quando || "data desconhecida") + (h != null ? " (" + Math.floor(h / 24) + " dia(s))" : "") + ". Status e prazos podem não refletir o ClickUp." }; })(),
-      versao: "v1.9",
+      versao: "v3.7 · R37",
       logo: React.createElement("img", { src: "data/logo-gadens.png", alt: "Grupo Gadens",
         style: { width: "40px", height: "auto", flexShrink: 0, display: "block" } }),
       isGeral: page === "Geral", isPrazos: page === "Prazos", isIndicadores: page === "Indicadores",
@@ -5357,7 +5401,7 @@ class Component extends DCLogic {
       qualRadar: { grid: [], axes: [], textos: null, series: [], vazio: false }, curvaTextosY: null, curvaTextosX: null,
       qualCrit: [], qualLimpar: () => {}, qualLimparStyle: "display:none", qualRanking: [], qualSemRanking: false, qualRadarSub: "",
       modalChartsStyle: "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px", fasesLinha: [], semFases: false, vidaResumo: "—", modalPill: "Indicador", benchCharts: [],
-      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v1.9",
+      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v3.7 · R37",
       prazosAviso: "", prazosAvisoStyle: "display:none", prazosCons: false, prazosObra: true, prazosSemObra: false, prazosGantt: true, buAtual: "Todos",
       semFasesStatus: false, prazosNulo: "", prazosNuloStyle: "display:none",
       atrasos: [], atrasoResumo: "—", atrasoTabelaStyle: "display:none", atrasoVazio: "", atrasoVazioStyle: "display:none",
@@ -5890,7 +5934,7 @@ class Component extends DCLogic {
       prazosObra: !(this.state.bu === "Todos" && !this.state.sigla) && !!this.state.sigla,
       prazosSemObra: this.state.bu !== "Todos" && !this.state.sigla,
       prazosGantt: !!this.state.sigla,
-      ...(this.state.bu === "Todos" && !this.state.sigla ? this.pz2Vals(list) : this.pz2Vazio()),
+      ...(this.state.bu === "Todos" && !this.state.sigla ? this.pz3Vals(list) : this.pz3Vazio()),
       buAtual: this.state.bu,
       semFasesStatus: fases.length === 0,
       prazosNulo: o && o.totalCompl === 0 ? "Esta obra ainda não tem tarefas com a tag eng - complementares no cronograma." : "",
