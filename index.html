@@ -549,7 +549,7 @@ button:active{transform:scale(.98)}
               <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:18px;align-items:start">
                 <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-                    <div><h3 style="font-size:15px">Atividades críticas</h3><p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">Mais de 5 dias de atraso, ou sem início com o prazo já correndo ou vencido</p></div>
+                    <div><h3 style="font-size:15px">Atividades críticas</h3><p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">{{ pz2CritSub }}</p></div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ pz2CritResumo }}" as="x"><span style="{{ x.style }}">{{ x.t }}</span></sc-for></div>
                   </div>
                   <div style="{{ pz2CritTabStyle }}">
@@ -3342,6 +3342,8 @@ class Component extends DCLogic {
     { tipo: "indicadores", nome: "Estouro de obra por conta de projetos", link: "https://app.clickup.com/9013344143/v/li/901327896274" },
     { tipo: "indicadores", nome: "Economia de orçamento por conta de projetos", link: "https://app.clickup.com/9013344143/v/li/901327896284" },
     { tipo: "indicadores", nome: "Qualidade de entrega", link: "https://app.clickup.com/9013344143/v/li/901319437903" },
+    { tipo: "criticas", nome: "Atividades críticas · Make It", bu: "Make It", link: "https://app.clickup.com/9013344143/v/gr/8cktdwf-110913" },
+    { tipo: "criticas", nome: "Atividades críticas · Gadens", bu: "Gadens Inc", link: "https://app.clickup.com/9013344143/v/gr/8cktdwf-110933" },
     { tipo: "pendencias", nome: "Pendências de gestão", link: "https://sharing.clickup.com/9013344143/gr/h/8cktdwf-98893/f6f7e1cf61f7996" },
     { tipo: "cronograma", nome: "Lume", sigla: "LUM", bu: "Make It", link: "https://app.clickup.com/9013344143/v/li/901305541456" },
     { tipo: "cronograma", nome: "Essence", sigla: "ESS", bu: "Make It", link: "https://app.clickup.com/9013344143/v/li/901305651702" },
@@ -3368,7 +3370,8 @@ class Component extends DCLogic {
   MF_TIPOS = {
     cronograma: ["#A78BEA", "Geral, Prazos, Reunião Diretoria (linha axial), Follow-up, Gestão de Analistas"],
     indicadores: ["#6C7CF5", "Indicadores, Riscos de Engenharia, Desvio de LB de PE, Follow-up (riscos)"],
-    pendencias: ["#FF4747", "Reunião Diretoria (restrições)"]
+    pendencias: ["#FF4747", "Reunião Diretoria (restrições)"],
+    criticas: ["#F97316", "Atividades críticas (Prazos) e quadro de curto prazo (Geral e Prazos)"]
   };
   mfView(link) {
     const s = String(link || ""), li = s.match(/\/v\/li\/(\d+)/), fo = s.match(/\/v\/f\/(\d+)/), m = s.match(/(8[a-z0-9]{5,}-\d{3,})/i);
@@ -3380,6 +3383,7 @@ class Component extends DCLogic {
     const GERAIS = ["8cktdwf-90873", "8cktdwf-104773"];
     c = Object.assign({}, c, { fontes: c.fontes.filter(f => GERAIS.indexOf(this.mfView(f.link) || f.view) < 0) });
     let out = c.fontes.some(f => f.sigla) ? c.fontes : c.fontes.concat(pad.filter(p => p.sigla && !c.fontes.some(f => this.mfView(f.link) === p.view)));
+    pad.filter(p => p.tipo === "criticas").forEach(p => { if (!out.some(f => this.mfView(f.link) === p.view)) out = out.concat([p]); });
     if (!out.some(f => f.tipo === "indicadores" && /^li:/.test(this.mfView(f.link)))) out = out.concat(pad.filter(p => p.tipo === "indicadores" && /^li:/.test(p.view) && !out.some(f => this.mfView(f.link) === p.view)));
     return out;
   }
@@ -4147,11 +4151,20 @@ class Component extends DCLogic {
       resumo.unshift(ci.velha ? pill("⚠ ClickUp lido em " + ci.txt + (ci.falha ? " · última leitura FALHOU" : " · dado antigo"), "#FEE2E2", "#991B1B")
         : pill("✓ ClickUp lido em " + ci.txt, "#D1FAE5", "#065F46")); }
     const atr = itens.filter(t => /EM ATRASO/.test(stDe(t))).length;
-    return [{ titulo: "Atividades de curto prazo, atrasadas e em andamento", sub: "Em atraso, em aberto com prazo correndo ou vencido, em progresso e a iniciar em até 15 dias · status como está no ClickUp",
+    return [{ titulo: "Atividades de curto prazo, atrasadas e em andamento", sub: (this.criticasDe([]) ? "Atividades críticas da lista do ClickUp (atrasadas e sem início), em progresso e a iniciar em até 15 dias" : "Em atraso, em aberto com prazo correndo ou vencido, em progresso e a iniciar em até 15 dias") + " · status como está no ClickUp",
       n: String(itens.length), nStyle: "font-family:var(--font-heading);font-weight:900;font-size:26px;line-height:1;color:" + (atr ? "#B91C1C" : "var(--slate-700)"),
       resumo, itens, todos, vazio: !itens.length, vazioTxt: ativo ? "Nenhuma tarefa para os filtros escolhidos." : "Nenhuma atividade de curto prazo, atrasada ou em andamento.",
       filtros, filtrosStyle: todos.length ? "display:flex;gap:6px;flex-wrap:wrap;align-items:center" : "display:none",
       limpar: () => set({ st: [], an: [], ob: [] }), limparStyle: ativo ? "cursor:pointer;border:0;background:transparent;color:var(--color-accent);font-family:var(--font-body);font-size:12px;font-weight:600;padding:4px 6px" : "display:none" }];
+  }
+  // R35: atividades críticas vêm das listas do ClickUp (atrasadas + sem início), lidas pelo robô
+  criticasDe(obras) {
+    const d = this.dados(), C = d && d.criticas;
+    if (!C || !Array.isArray(C.itens)) return null;
+    const sig = {}; obras.forEach(o => { sig[o.sigla] = 1; });
+    const dentro = C.itens.filter(t => t.sigla && sig[t.sigla]).map(t => Object.assign({}, t, { n: String(t.n || "").replace(/^📌\s*/, "") }));
+    const fora = {}; if (obras.length > 1) C.itens.filter(t => !(t.sigla && sig[t.sigla])).forEach(t => { const k = t.sigla || "sem sigla"; fora[k] = (fora[k] || 0) + 1; });
+    return { itens: dentro, fora, quando: C.quando };
   }
   prazosLista(obras) {
     const hoje = this.fuHoje(), dia = n => new Date(Date.parse(hoje) + n * 864e5).toISOString().slice(0, 10);
@@ -4180,7 +4193,22 @@ class Component extends DCLogic {
     const ord = (a, b) => String(a.d || a.s || "9").localeCompare(String(b.d || b.s || "9"));
     const curto = [], medio = [];
     let nAtraso = 0, nAberto = 0, nProg = 0, nIni = 0;
+    const CR = this.criticasDe(obras), jaCrit = {};
+    if (CR) { // curto prazo = exatamente a lista de atividades críticas do ClickUp
+      CR.itens.forEach(t => { jaCrit[t.url] = 1; const st = N(t), atr = /EM ATRASO/.test(st) || (t.d && t.d < hoje);
+        if (atr) { nAtraso++; const it = item(t, "Em atraso" + (t.d && t.d < hoje ? " +" + (-dif(t.d)) + " d" : ""), "#FEE2E2", "#991B1B", "atraso"); it.crit = "atr"; curto.push([t, it]); }
+        else { nAberto++; const it = item(t, "Sem início" + (t.d ? " · prazo " + this.br(t.d) : " · sem prazo"), "#FFEDD5", "#9A3412", "aberto"); it.crit = "sem"; curto.push([t, it]); } });
+      const fk = Object.keys(CR.fora); if (fk.length) avisoV.push(pill("⚠ " + fk.reduce((a, k) => a + CR.fora[k], 0) + " atividade(s) crítica(s) de obras fora do cadastro: " + fk.join(", "), "var(--slate-100)", "var(--slate-600)"));
+    }
     subs.forEach(t => {
+      if (CR) { // com a lista: daqui só entra o médio prazo (em progresso e a iniciar)
+        if (jaCrit[t.url]) return; const st0 = N(t);
+        if (/PROGRESSO/.test(st0)) { nProg++; medio.push([t, item(t, /FORA DO PRAZO/.test(st0) ? "Em progresso · fora do prazo" : "Em progresso", "#FEF3C7", "#92400E", "prog")]); return; }
+        if (/EM ATRASO/.test(st0) || (t.d && t.d < hoje) || (t.s && t.s <= hoje)) return; // já é tratado pela lista do ClickUp
+        if (t.s && t.s <= d15) { nIni++; medio.push([t, item(t, "Inicia em " + dif(t.s) + " d", "#DBEAFE", "#1E40AF", "ini")]); return; }
+        if (!t.s && t.d && t.d <= d15) { nIni++; medio.push([t, item(t, "Sem início · vence em " + dif(t.d) + " d", "#DBEAFE", "#1E40AF", "ini")]); }
+        return;
+      }
       const st = N(t);
       if (/EM ATRASO/.test(st)) { nAtraso++; curto.push([t, item(t, "Em atraso" + (t.d && t.d < hoje ? " +" + (-dif(t.d)) + " d" : ""), "#FEE2E2", "#991B1B", "atraso")]); return; }
       if (/PROGRESSO/.test(st)) { nProg++; medio.push([t, item(t, /FORA DO PRAZO/.test(st) ? "Em progresso · fora do prazo" : "Em progresso", "#FEF3C7", "#92400E", "prog")]); return; }
@@ -4540,7 +4568,7 @@ class Component extends DCLogic {
       calVazioStyle: ev.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)",
       calMesAnt: () => ir(0, -1), calMesProx: () => ir(0, 1), calAnoAnt: () => ir(-1, 0), calAnoProx: () => ir(1, 0), calHoje: () => this.setState({ calMes: hoje.slice(0, 7) }) };
   }
-  pz2Vazio() { return { pz2Pies: [], pz2SelTem: false, pz2SelItens: [], pz2SelTitulo: "", pz2SelFechar: () => {}, pz2Crit: [], pz2CritResumo: [], pz2CritTabStyle: "display:none", pz2CritVazioStyle: "display:none",
+  pz2Vazio() { return { pz2Pies: [], pz2SelTem: false, pz2SelItens: [], pz2SelTitulo: "", pz2SelFechar: () => {}, pz2Crit: [], pz2CritSub: "", pz2CritResumo: [], pz2CritTabStyle: "display:none", pz2CritVazioStyle: "display:none",
     pz2Gantt: [], pz2GanttMeses: [], pz2GanttLeg: [], pz2GanttSub: "", pz2GanttVazioStyle: "display:none", miniDias: [], miniSemana: [], miniTitulo: "", miniAnt: () => {}, miniProx: () => {},
     miniLista: [], miniListaStyle: "display:none", miniDiaTitulo: "", miniDicaStyle: "display:none" }; }
   // Prazos · visão "Todos": pizzas dos quadros, atividades críticas, Gantt dos quadros e minicalendário de marcos axiais
@@ -4568,10 +4596,12 @@ class Component extends DCLogic {
     const N = t => String(t.status || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
     const semIni = t => /SEM INICIO|EM ABERTO|TO DO|NAO INICIAD/.test(N(t));
     const dias = x => Math.round((Date.parse(hoje) - Date.parse(x)) / 864e5);
-    const crit = []; todos.forEach(i => { const t = i.raw; const atr = t.d && dias(t.d) > 5, sem = semIni(t) && ((t.s && t.s <= hoje) || (t.d && t.d < hoje));
+    const temLista = !!this.criticasDe([]);
+    const crit = []; todos.forEach(i => { const t = i.raw;
+      const atr = temLista ? i.crit === "atr" : t.d && dias(t.d) > 5, sem = temLista ? i.crit === "sem" : semIni(t) && ((t.s && t.s <= hoje) || (t.d && t.d < hoje));
       if (!atr && !sem) return;
       crit.push({ sigla: i.siglaReal, n: i.n, url: i.url, resp: i.resp, status: String(t.status || "—").toUpperCase(), prazo: t.d ? this.br(t.d) : "sem prazo", ord: t.d || t.s || "9",
-        mot: atr ? "+" + dias(t.d) + " d de atraso" + (sem ? " · sem início" : "") : "Sem início · prazo " + (t.d && t.d < hoje ? "vencido" : "correndo"),
+        mot: atr ? (t.d ? "+" + Math.max(0, dias(t.d)) + " d de atraso" : "Em atraso") + (sem ? " · sem início" : "") : temLista ? "Sem início" + (t.d ? " · prazo " + this.br(t.d) : "") : "Sem início · prazo " + (t.d && t.d < hoje ? "vencido" : "correndo"),
         motStyle: "display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:normal;line-height:1.35;background:" + (atr ? "#FEE2E2;color:#991B1B" : "#FFEDD5;color:#9A3412") }); });
     crit.sort((a, b) => a.ord.localeCompare(b.ord));
     const pc = (t, bg, fg) => ({ t, style: "font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:" + bg + ";color:" + fg });
@@ -4608,7 +4638,8 @@ class Component extends DCLogic {
     const doDia = ev.filter(e => e.dt === diaSel);
     return { pz2Pies, pz2SelTem: !!selItens.length || !!sel, pz2SelItens: selItens,
       pz2SelTitulo: sel ? "Status " + sel.k + " (" + selItens.length + ")" : "", pz2SelFechar: () => this.setState({ pz2Sel: null }),
-      pz2Crit: crit, pz2CritResumo: [pc(crit.length + " crítica(s)", "var(--slate-100)", "var(--slate-600)"), pc(nAtr + " com mais de 5 dias de atraso", "#FEE2E2", "#991B1B"), pc((crit.length - nAtr) + " sem início com prazo correndo", "#FFEDD5", "#9A3412")],
+      pz2Crit: crit, pz2CritResumo: [pc(crit.length + " crítica(s)", "var(--slate-100)", "var(--slate-600)"), pc(nAtr + (temLista ? " atrasada(s)" : " com mais de 5 dias de atraso"), "#FEE2E2", "#991B1B"), pc((crit.length - nAtr) + (temLista ? " sem início" : " sem início com prazo correndo"), "#FFEDD5", "#9A3412")],
+      pz2CritSub: temLista ? "Lista do ClickUp: tarefas atrasadas e sem início" + (this.dados().criticas.quando ? " · lida em " + new Date(this.dados().criticas.quando).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "") : "Mais de 5 dias de atraso, ou sem início com o prazo já correndo ou vencido",
       pz2CritTabStyle: crit.length ? "max-height:460px;overflow:auto" : "display:none", pz2CritVazioStyle: crit.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)",
       pz2Gantt, pz2GanttMeses: meses, pz2GanttSub: gi.length + " atividade(s) do quadro (com os filtros aplicados) · linha vermelha = hoje · clique para abrir no ClickUp",
       pz2GanttLeg: Object.keys(COR).map(k => ({ t: COR[k][1], dot: "width:10px;height:10px;border-radius:3px;background:" + COR[k][0] })), pz2GanttVazioStyle: gi.length ? "display:none" : "margin:8px 0 0;font-size:12.5px;color:var(--slate-400)",
