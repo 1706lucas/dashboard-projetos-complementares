@@ -6,6 +6,11 @@ const TOKEN = process.env.CLICKUP_TOKEN, KEY_B64 = process.env.DASH_KEY;
 if (!TOKEN || !KEY_B64) { console.error("Faltam os segredos CLICKUP_TOKEN e/ou DASH_KEY."); process.exit(1); }
 
 // Fontes padrão. O mapa salvo no dashboard (Base de dados → Mapa das fontes) tem prioridade.
+// Atividades críticas (listas montadas no ClickUp: atrasadas + sem início). Entram mesmo que o Mapa das fontes não as tenha.
+const CRIT_PADRAO = [
+  { tipo: "criticas", nome: "Atividades críticas · Make It", bu: "Make It", view: "8cktdwf-110913" },
+  { tipo: "criticas", nome: "Atividades críticas · Gadens", bu: "Gadens Inc", view: "8cktdwf-110933" }
+];
 const PADRAO = [
   { tipo: "indicadores", nome: "Indicadores de engenharia (Linha de Base)", view: "8cktdwf-91333" },
   { tipo: "indicadores", nome: "Riscos por empreendimento", view: "li:901327399298" },
@@ -215,6 +220,27 @@ try {
   d.pendencias = { arquivo: "ClickUp (automático)", quando: hoje, itens: its };
   log.push("pendências: " + its.length); ok++;
 } catch (e) { log.push("pendências NÃO atualizadas: " + e.message); }
+
+// Atividades críticas: lê cada lista separadamente (a unidade de negócio vem da fonte)
+try {
+  let VC = FONTES.filter(f => f.tipo === "criticas");
+  CRIT_PADRAO.forEach(p => { if (!VC.some(f => f.view === p.view)) VC.push(p); });
+  // lista do ClickUp -> sigla da obra (pelos links das obras); senão, pelas 3 letras do início do nome
+  const porLista = {}; FONTES.filter(f => f.tipo === "cronograma" && f.sigla && /^li:/.test(f.view || "")).forEach(f => { porLista[f.view.slice(3)] = String(f.sigla).toUpperCase(); });
+  const siglaDe = t => { const m = String(t.name || "").replace(/^\W+/, "").match(/^([A-Z0-9]{3})\s*[-|]/); return m ? m[1] : (t.list && porLista[t.list.id]) || null; };
+  const ms = v => v == null || v === "" ? null : new Date(Number(v) - 3 * 3600e3).toISOString().slice(0, 10);
+  const itens = [], vistos = {}; let falhas = 0;
+  for (const f of VC) {
+    let ts; try { ts = await ler(f); } catch (e) { falhas++; continue; }
+    ts.forEach(t => { if (vistos[t.id]) return; vistos[t.id] = 1;
+      itens.push({ id: t.id, n: t.name, url: t.url, status: String((t.status && t.status.status) || "").toUpperCase(), s: ms(t.start_date), d: ms(t.due_date),
+        sigla: siglaDe(t), bu: f.bu || null, lista: t.list && t.list.name, mae: !t.parent, ass: (t.assignees || []).map(a => a.username) }); });
+  }
+  if (falhas === VC.length) throw new Error("nenhuma lista de atividades críticas respondeu");
+  d.criticas = { quando: new Date().toISOString(), itens, parcial: falhas > 0 };
+  log.push("atividades críticas: " + itens.length + (falhas ? " (" + falhas + " lista(s) falharam)" : ""));
+  if (falhas) alertas.push("atividades críticas: " + falhas + " lista(s) do ClickUp não responderam");
+} catch (e) { log.push("atividades críticas NÃO atualizadas: " + e.message); alertas.push("atividades críticas NÃO atualizadas: " + String(e.message).slice(0, 160)); }
 
 // Mantém o Supabase ativo: o plano gratuito pausa o projeto após 7 dias sem uso.
 if (CFG && CFG.url && CFG.anon) {
