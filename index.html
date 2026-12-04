@@ -203,6 +203,52 @@ button:active{transform:scale(.98)}
       <sc-if value="{{ isGeral }}" hint-placeholder-val="{{ false }}">
         <section style="display:flex;flex-direction:column;gap:22px">
 
+        <!-- R40: Geral · prazos + custos (urgente agora e andamento geral) -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+            <sc-for list="{{ ge2Kpis }}" as="k" hint-placeholder-count="6"><button onClick="{{ k.go }}" style="{{ k.style }}"><span style="font-size:11.5px;font-weight:600;color:var(--slate-600)">{{ k.label }}</span><b style="{{ k.vStyle }}">{{ k.valor }}</b><small style="font-size:10.5px;color:var(--slate-500)">{{ k.sub }}</small></button></sc-for>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">1. Urgente agora</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">obras ranqueadas por atraso, estouro e risco · clique abre a obra</span></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px">
+              <sc-for list="{{ ge2Cards }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" style="text-align:left;cursor:pointer;border:1px solid var(--slate-100);border-radius:14px;padding:12px 14px;background:var(--card);font-family:var(--font-body);color:var(--color-text);display:flex;flex-direction:column;gap:8px">
+                <span style="display:flex;align-items:center;gap:8px"><b class="mono" style="color:var(--blue-600);font-size:12.5px">{{ c.sigla }}</b><b style="font-size:14px">{{ c.nome }}</b><span style="{{ c.buStyle }}">{{ c.bu }}</span><span style="margin-left:auto;font-size:11px;font-weight:800;background:var(--color-text);color:var(--card);border-radius:8px;padding:2px 7px">{{ c.score }}</span></span>
+                <span style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ c.chips }}" as="x"><span style="{{ x.style }}">{{ x.t }}</span></sc-for></span>
+                <span style="display:flex;align-items:center;gap:4px"><sc-for list="{{ c.cells }}" as="f"><span title="{{ f.title }}" style="{{ f.style }}"></span></sc-for><span style="margin-left:8px;font-size:11px;color:var(--slate-400)">{{ c.pct }} compl.</span></span>
+                <span style="{{ c.proxStyle }}">Próximo marco: {{ c.prox }}</span></button></sc-for>
+              <p style="{{ ge2CardsVazioStyle }}">Nenhuma obra com atraso, estouro ou risco alto no filtro.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow)"><h3 style="font-size:15px">Matriz prazo × custo</h3><p style="margin:3px 0 8px;font-size:12px;color:var(--slate-400)">Cada bolha é uma obra · tamanho = valor contratado · obras sem budget ficam de fora · clique abre a obra</p>
+              <svg viewBox="0 0 620 330" style="width:100%;height:auto">{{ ge2Mat }}</svg>
+              <p style="{{ ge2MatVazioStyle }}">Sem obras com budget e atividade crítica para posicionar.</p></div>
+            <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow)"><h3 style="font-size:15px">Agenda dos próximos 7 dias</h3><p style="margin:3px 0 8px;font-size:12px;color:var(--slate-400)">Críticas que vencem, entregas e marcos axiais</p>
+              <sc-for list="{{ ge2Agenda }}" as="a" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:44px 40px minmax(0,1fr) 64px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--slate-100);font-size:12.5px"><b>{{ a.dt }}</b><b class="mono" style="color:var(--blue-600)">{{ a.sigla }}</b><a href="{{ a.url }}" target="_blank" rel="noopener" style="color:var(--color-text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.n }}</a><span style="{{ a.tipoStyle }}">{{ a.tipo }}</span></div></sc-for>
+              <p style="{{ ge2AgendaVazioStyle }}">Nada vence nos próximos 7 dias.</p></div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">2. Andamento geral</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">todas as obras do filtro · fases axiais, complementares, críticas, budget e riscos</span></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow);overflow-x:auto"><table class="table" style="font-size:12.5px;min-width:820px"><thead><tr><th>Empreendimento</th><th>EP · AP · PE · EX · Lanç. · Obra</th><th>% complementares</th><th>Críticas atr. / s. início</th><th>Budget contratado</th><th style="text-align:center">Riscos altos</th><th>Próximo marco</th></tr></thead><tbody>
+              <sc-for list="{{ ge2Rows }}" as="r" hint-placeholder-count="10"><tr><td style="white-space:nowrap"><button onClick="{{ r.go }}" style="border:0;background:transparent;padding:0;cursor:pointer;font:inherit;color:var(--color-text);text-align:left"><span style="{{ r.dot }}"></span><b class="mono" style="color:var(--blue-600)">{{ r.sigla }}</b> {{ r.nome }} <span style="{{ r.buStyle }}">{{ r.bu }}</span></button></td>
+                <td style="white-space:nowrap"><sc-for list="{{ r.cells }}" as="f"><span title="{{ f.title }}" style="{{ f.style }}"></span></sc-for></td>
+                <td style="white-space:nowrap"><span style="display:inline-block;width:70px;height:8px;background:var(--slate-100);border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:6px"><span style="{{ r.pctStyle }}"></span></span><span class="mono" style="font-size:11px">{{ r.pct }}</span></td>
+                <td class="mono" style="font-size:12px"><span style="{{ r.atrSt }}">{{ r.atr }}</span> / {{ r.sem }}</td>
+                <td style="white-space:nowrap"><span style="{{ r.budBox }}"><span style="{{ r.budBar }}"></span><span style="{{ r.budRef }}"></span></span><span style="{{ r.budSt }}">{{ r.bud }}</span></td>
+                <td class="mono" style="text-align:center">{{ r.riscos }}</td><td style="{{ r.proxStyle }}">{{ r.prox }}</td></tr></sc-for>
+            </tbody></table>
+            <div style="display:flex;gap:14px;font-size:11.5px;color:var(--slate-500);margin-top:10px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:99px;background:#FF4747"></span>atenção imediata (15+ pontos)</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:99px;background:#F5A524"></span>acompanhar (6 a 14)</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:99px;background:#4CC97A"></span>sob controle</span><span>· linha preta no budget = 100%</span></div></div>
+          </div>
+          <sc-if value="{{ ge2ModalAberto }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ ge2Fechar }}" style="position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;z-index:60;overflow-y:auto">
+              <div onClick="{{ stop }}" style="width:100%;max-width:960px;background:var(--card);border-radius:20px;box-shadow:0 18px 50px rgba(15,23,42,.25);padding:24px 26px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div><h2 style="font-size:21px;margin:0 0 2px">{{ ge2M.titulo }}</h2><span style="font-size:12.5px;color:var(--slate-500)">{{ ge2M.sub }}</span></div><button class="btn" onClick="{{ ge2Fechar }}">Fechar</button></div>
+                <div style="max-height:64vh;overflow-y:auto"><sc-for list="{{ ge2M.itens }}" as="t"><div style="display:grid;grid-template-columns:28px 52px minmax(0,1fr) 130px 150px;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--slate-100);font-size:12.5px"><span class="mono" style="color:var(--slate-400);font-size:11px">{{ t.pos }}</span><span class="mono" style="font-weight:700;color:var(--blue-600)">{{ t.sigla }}</span><span style="min-width:0"><a href="{{ t.url }}" target="_blank" rel="noopener" style="color:var(--blue-700);font-weight:600;text-decoration:underline;text-underline-offset:2px">{{ t.n }} ↗</a><span style="display:block;font-size:11px;color:var(--slate-400)">{{ t.det }}</span></span><span style="{{ t.tagStyle }}">{{ t.tag }}</span><span style="font-size:10.5px;font-weight:700;color:var(--slate-600);background:var(--slate-100);padding:3px 8px;border-radius:6px;white-space:nowrap;justify-self:start">{{ t.status }}</span></div></sc-for></div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
         <sc-if value="{{ geralConsolidado }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:22px">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
@@ -914,95 +960,50 @@ button:active{transform:scale(.98)}
       <!-- ══════════ FINANCEIRO ══════════ -->
       <sc-if value="{{ isFinanceiro }}" hint-placeholder-val="{{ false }}">
         <section style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-            <sc-for list="{{ finKpis }}" as="k" hint-placeholder-count="3">
-              <div style="{{ k.cardStyle }}">
-                <div style="{{ k.iconStyle }}">R$</div>
-                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
-                  <span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">{{ k.label }}</span>
-                  <span style="{{ k.valueStyle }}">{{ k.value }}</span>
-                  <span style="font-size:12px;color:var(--slate-400)">{{ k.sub }}</span>
-                  <span style="{{ k.flagStyle }}">{{ k.flag }}</span>
-                </div>
-              </div>
-            </sc-for>
+          <!-- R39: Financeiro · visão geral, budget × contratado, composição, curva S, disciplinas e índices -->
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">1. Visão geral</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">{{ fn2Fonte }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+            <sc-for list="{{ fn2Kpis }}" as="k" hint-placeholder-count="5"><div style="{{ k.style }}"><span style="font-size:12px;font-weight:600;color:var(--slate-600)">{{ k.label }}</span><b style="{{ k.vStyle }}">{{ k.valor }}</b><small style="font-size:11px;color:var(--slate-500)">{{ k.sub }}</small></div></sc-for>
           </div>
-
-          <div style="display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:18px;align-items:start">
-            <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:22px 24px;box-shadow:var(--card-shadow)">
-              <h3 style="font-size:15px">Composição por Disciplina</h3>
-              <p style="margin:3px 0 18px;font-size:12px;color:var(--slate-400)">Distribuição do contratado — {{ finEscopo }}</p>
-              <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
-                <svg viewBox="0 0 200 200" style="width:190px;height:190px;flex-shrink:0">
-                  <sc-for list="{{ pie }}" as="s" hint-placeholder-count="6">
-                    <path d="{{ s.d }}" fill="{{ s.color }}"></path>
-                  </sc-for>
-                </svg>
-                <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:9px">
-                  <sc-if value="{{ finVazio }}" hint-placeholder-val="{{ false }}">
-                    <p style="margin:0;font-size:13px;color:var(--slate-400)">Sem contratos para este filtro.</p>
-                  </sc-if>
-                  <sc-for list="{{ pie }}" as="s" hint-placeholder-count="6">
-                    <div style="display:flex;align-items:center;gap:10px;font-size:13px">
-                      <span style="{{ s.dotStyle }}"></span>
-                      <span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.label }}</span>
-                      <span class="mono" style="font-weight:700">{{ s.pct }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-              </div>
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">2. Budget × contratado por obra</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">ordenado pelo maior estouro · à direita, composição e curva S</span></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start">
+            <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:3px">
+              <sc-for list="{{ fn2Bul }}" as="r" hint-placeholder-count="12"><div style="display:grid;grid-template-columns:170px minmax(0,1fr) 46px 96px;gap:8px;align-items:center;font-size:11.5px;padding:2px 0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.nome }} <span style="{{ r.buStyle }}">{{ r.bu }}</span></span><span style="position:relative;height:12px;display:block"><i style="{{ r.bStyle }}"></i><i style="{{ r.cStyle }}"></i></span><b style="{{ r.pStyle }}">{{ r.pct }}</b><span class="mono" style="font-size:10.5px;color:var(--slate-500)">{{ r.vals }}</span></div></sc-for>
+              <p style="{{ fn2BulVazioStyle }}">Nenhuma obra com budget e contratos no filtro.</p>
+              <div style="display:flex;gap:14px;font-size:11.5px;color:var(--slate-500);margin-top:8px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:12px;height:8px;border-radius:3px;background:var(--slate-200)"></span>budget</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:12px;height:8px;border-radius:3px;background:#2F80ED"></span>contratado dentro do budget</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:12px;height:8px;border-radius:3px;background:#FF4747"></span>contratado acima do budget</span></div>
+              <div style="{{ fn2SemBStyle }}">⚠ {{ fn2SemB }}</div>
             </div>
-
-            <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:22px 24px;box-shadow:var(--card-shadow)">
-              <h3 style="font-size:15px">Curva S — Desembolso acumulado</h3>
-              <p style="margin:3px 0 12px;font-size:12px;color:var(--slate-400)">Notas fiscais acumuladas × total contratado — {{ finEscopo }}</p>
-              <svg viewBox="0 0 620 260" style="width:100%;height:auto">
-                <sc-for list="{{ curvaGrid }}" as="g" hint-placeholder-count="5">
-                  <line x1="46" y1="{{ g.y }}" x2="610" y2="{{ g.y }}" stroke="#E2E8F0" stroke-width="1"></line>
-                </sc-for>
-                {{ curvaTextosY }}
-                <path d="{{ curvaArea }}" fill="rgba(37,99,235,.12)"></path>
-                <polyline points="{{ curvaLine }}" fill="none" stroke="#6C7CF5" stroke-width="2.5" stroke-linejoin="round"></polyline>
-                <line x1="46" y1="{{ contratadoY }}" x2="610" y2="{{ contratadoY }}" stroke="#4CC97A" stroke-width="2" stroke-dasharray="6 5"></line>
-                {{ curvaTextosX }}
-              </svg>
-              <div style="display:flex;gap:20px;margin-top:8px;flex-wrap:wrap;font-size:11.5px;color:var(--slate-500)">
-                <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:14px;height:3px;background:#6C7CF5;border-radius:2px"></span>Medido acumulado (NF)</span>
-                <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:14px;height:3px;background:#4CC97A;border-radius:2px"></span>Total contratado</span>
-              </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow)"><h3 style="font-size:15px">Composição do contratado por disciplina</h3><p style="margin:3px 0 10px;font-size:12px;color:var(--slate-400)">{{ fn2PieSub }}</p>
+                <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 200 200" style="width:150px;height:150px;flex-shrink:0"><sc-for list="{{ fn2Pie }}" as="f"><path d="{{ f.d }}" fill="{{ f.cor }}" stroke="var(--card)" stroke-width="2" style="cursor:pointer" onClick="{{ f.go }}"><title>{{ f.label }}</title></path></sc-for><circle cx="100" cy="100" r="50" fill="var(--card)"></circle>{{ fn2PieTxt }}</svg>
+                  <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px"><sc-for list="{{ fn2Pie }}" as="f"><button onClick="{{ f.go }}" style="display:grid;grid-template-columns:12px 1fr 38px 84px;gap:8px;align-items:center;font-size:12px;border:0;background:transparent;padding:3px 4px;border-radius:7px;cursor:pointer;color:var(--color-text);font-family:var(--font-body);text-align:left"><span style="{{ f.dot }}"></span><span>{{ f.label }}</span><b style="text-align:right">{{ f.pct }}</b><span class="mono" style="font-size:10.5px;color:var(--slate-400);text-align:right">{{ f.valor }}</span></button></sc-for></div></div></div>
+              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow)"><h3 style="font-size:15px">Curva S · desembolso acumulado</h3><p style="margin:3px 0 8px;font-size:12px;color:var(--slate-500)">{{ fn2CurvaSub }}</p>
+                <svg viewBox="0 0 560 210" style="width:100%;height:auto"><sc-for list="{{ fn2CGrid }}" as="g"><line x1="50" x2="550" y1="{{ g.y }}" y2="{{ g.y }}" stroke="var(--slate-100)"></line></sc-for>{{ fn2CTxt }}
+                  <line x1="50" x2="550" y1="{{ fn2CTotY }}" y2="{{ fn2CTotY }}" stroke="var(--color-text)" stroke-dasharray="4 4"></line>
+                  <polygon points="{{ fn2CArea }}" fill="rgba(47,128,237,.12)"></polygon><polyline points="{{ fn2CReal }}" fill="none" stroke="#2F80ED" stroke-width="2.5"></polyline><polyline points="{{ fn2CPrev }}" fill="none" stroke="#FF9100" stroke-width="2.5" stroke-dasharray="6 4"></polyline>
+                  <line x1="{{ fn2CHx }}" x2="{{ fn2CHx }}" y1="10" y2="186" stroke="#FF4747" stroke-width="1.5"></line></svg>
+                <div style="display:flex;gap:14px;font-size:11.5px;color:var(--slate-500);flex-wrap:wrap"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:14px;height:3px;background:#2F80ED"></span>pago (realizado)</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:14px;height:3px;background:#FF9100"></span>previsão de pagamento</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:14px;height:2px;background:var(--color-text)"></span>total contratado</span></div>
+                <div style="{{ fn2PrevAvisoStyle }}">⚠ {{ fn2PrevAviso }}</div></div>
             </div>
           </div>
-
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
-            <sc-for list="{{ benchCharts }}" as="bc" hint-placeholder-count="2">
-              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow)">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-                  <div>
-                    <h3 style="font-size:15px">{{ bc.title }}</h3>
-                    <p style="margin:3px 0 0;font-size:12px;color:var(--slate-400)">{{ bc.sub }}</p>
-                  </div>
-                  <span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400);background:var(--slate-100);padding:4px 9px;border-radius:99px;white-space:nowrap">{{ finEscopo }}</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
-                  <sc-for list="{{ bc.rows }}" as="r" hint-placeholder-count="10">
-                    <div style="display:flex;align-items:center;gap:10px">
-                      <span style="width:86px;flex-shrink:0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.obra }}</span>
-                      <span style="flex:1;height:14px;background:var(--slate-100);border-radius:99px;overflow:hidden;position:relative">
-                        <span style="{{ r.barStyle }}"></span>
-                        <span style="{{ r.refStyle }}"></span>
-                      </span>
-                      <span class="mono" style="width:76px;text-align:right;font-size:11px;font-weight:700;color:{{ r.color }}">{{ r.value }}</span>
-                    </div>
-                  </sc-for>
-                </div>
-                <div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;font-size:11px;color:var(--slate-500)">
-                  <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:14px;height:8px;border-radius:99px;background:#6C7CF5"></span>Realizado</span>
-                  <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:2px;height:12px;background:#1E293B"></span>Budget de referência</span>
-                  <span class="mono" style="margin-left:auto">média {{ bc.media }}</span>
-                </div>
-              </div>
-            </sc-for>
+          <div style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">3. Custo médio por disciplina</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">média por obra que contratou</span></div>
+              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow)"><div style="display:grid;grid-template-columns:150px minmax(50px,1fr) 62px 76px 40px 34px;gap:8px;font-size:10.5px;color:var(--slate-400);font-weight:700;border-bottom:1px solid var(--slate-100);padding-bottom:6px"><span>Disciplina</span><span></span><span>média/obra</span><span>R$/m² (med.)</span><span>obras</span><span>%</span></div>
+                <sc-for list="{{ fn2Disc }}" as="r" hint-placeholder-count="10"><button onClick="{{ r.go }}" style="display:grid;grid-template-columns:150px minmax(50px,1fr) 62px 76px 40px 34px;gap:8px;align-items:center;font-size:12px;width:100%;border:0;background:transparent;padding:5px 0;cursor:pointer;color:var(--color-text);font-family:var(--font-body);text-align:left"><span>{{ r.nome }}</span><span style="height:12px;background:var(--slate-100);border-radius:99px;overflow:hidden;display:block"><i style="{{ r.bar }}"></i></span><span class="mono" style="font-size:11px;white-space:nowrap">{{ r.media }}</span><span class="mono" style="font-size:11px;color:var(--slate-500)">{{ r.m2 }}</span><span class="mono" style="font-size:11px;color:var(--slate-500)">{{ r.n }}</span><span class="mono" style="font-size:11px;color:var(--slate-500)">{{ r.pct }}</span></button></sc-for>
+                <div style="{{ fn2DiscAvisoStyle }}">⚠ {{ fn2DiscAviso }}</div></div></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:17px">4. Índices por obra</h3><span style="font-size:11.5px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.06em;font-weight:700">vermelho = 25% acima da mediana da unidade (linha preta)</span></div>
+              <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:18px 20px;box-shadow:var(--card-shadow);overflow-x:auto"><table class="table" style="font-size:12px"><thead><tr><th>Empreendimento</th><th style="text-align:right">UH</th><th style="text-align:right">m²</th><th>R$ / m²</th><th>R$ / UH</th></tr></thead><tbody>
+                <sc-for list="{{ fn2Ind }}" as="r" hint-placeholder-count="10"><tr><td style="white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis">{{ r.nome }} <span style="{{ r.buStyle }}">{{ r.bu }}</span></td><td class="mono" style="text-align:right">{{ r.uh }}</td><td class="mono" style="text-align:right">{{ r.m2 }}</td><td style="white-space:nowrap"><span style="position:relative;display:inline-block;width:48px;height:8px;background:var(--slate-100);border-radius:99px;vertical-align:middle;margin-right:6px"><i style="{{ r.aBar }}"></i><b style="{{ r.aMed }}"></b></span><span class="mono" style="{{ r.aSt }}">{{ r.a }}</span></td><td style="white-space:nowrap"><span style="position:relative;display:inline-block;width:48px;height:8px;background:var(--slate-100);border-radius:99px;vertical-align:middle;margin-right:6px"><i style="{{ r.uBar }}"></i><b style="{{ r.uMed }}"></b></span><span class="mono" style="{{ r.uSt }}">{{ r.u }}</span></td></tr></sc-for>
+              </tbody></table><p style="{{ fn2IndVazioStyle }}">Cadastre UH e m² das obras no Lançamento Financeiro para calcular os índices.</p></div></div>
           </div>
+          <sc-if value="{{ fn2ModalAberto }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ fn2Fechar }}" style="position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:48px 24px;z-index:60;overflow-y:auto">
+              <div onClick="{{ stop }}" style="width:100%;max-width:900px;background:var(--card);border-radius:20px;box-shadow:0 18px 50px rgba(15,23,42,.25);padding:24px 26px;display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div><span style="font-size:12px;color:var(--slate-400)">Contratos</span><h2 style="font-size:21px;margin:6px 0 2px">{{ fn2M.titulo }}</h2><span style="font-size:12.5px;color:var(--slate-500)">{{ fn2M.sub }}</span></div><button class="btn" onClick="{{ fn2Fechar }}">Fechar</button></div>
+                <div style="max-height:64vh;overflow-y:auto"><table class="table" style="font-size:12.5px"><thead><tr><th>Obra</th><th>Disciplina (como cadastrada)</th><th>Fornecedor</th><th style="text-align:right">Valor</th></tr></thead><tbody><sc-for list="{{ fn2M.itens }}" as="c"><tr><td>{{ c.obra }}</td><td>{{ c.disc }}</td><td style="color:var(--slate-500)">{{ c.forn }}</td><td class="mono" style="text-align:right;font-weight:700">{{ c.valor }}</td></tr></sc-for></tbody></table></div>
+              </div>
+            </div>
+          </sc-if>
 
           <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start">
             <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow)">
@@ -4518,6 +4519,214 @@ class Component extends DCLogic {
       calVazioStyle: ev.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)",
       calMesAnt: () => ir(0, -1), calMesProx: () => ir(0, 1), calAnoAnt: () => ir(-1, 0), calAnoProx: () => ir(1, 0), calHoje: () => this.setState({ calMes: hoje.slice(0, 7) }) };
   }
+  // R40: Geral — prazos + custos
+  ge2Vals(list) {
+    const d = this.dados(); if (!d) return {};
+    const R = React, hoje = this.fuHoje(), dif = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5), d7 = new Date(Date.parse(hoje) + 7 * 864e5).toISOString().slice(0, 10);
+    const pill = (bg, fg) => "display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;background:" + bg + ";color:" + fg;
+    const buSt = bu => { const g = /gadens/i.test(bu || ""); return [g ? "Gadens" : "Make It", "font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:99px;background:" + (g ? "#E6F0FD;color:#1D5FBF" : "#FFF1E0;color:#B45F00")]; };
+    const sigs = {}; list.forEach(o => { sigs[o.sigla] = o; });
+    const sigDe = nome => { const m = this.matchObra(nome); return m ? m.sigla : null; };
+    // críticas (listas do ClickUp)
+    const CR = this.criticasDe(list), crit = (CR ? CR.itens : []).map(t => { const atr = /EM ATRASO/i.test(t.status) || (t.d && t.d < hoje);
+      return Object.assign({}, t, { atr, dAtr: atr && t.d ? Math.max(0, dif(hoje, t.d)) : 0, dSem: !atr && t.s && t.s <= hoje ? dif(hoje, t.s) : null }); });
+    // financeiro por obra (contratado × budget)
+    const fin = d.financeiro || {}, cont = {}, budget = {};
+    (fin.contratado || []).forEach(c => { const s = sigDe(c.empreendimento); if (s && sigs[s]) cont[s] = (cont[s] || 0) + (c.valor || 0); });
+    (d.benchmark || []).forEach(b => { const s = sigDe(b.obra); if (s && sigs[s] && b.budget > 0) budget[s] = b.budget; });
+    // riscos altos abertos
+    const enc = x => /conclu|tratado|cancel/i.test(String(x || "")), rA = {};
+    ((d.indicadores && d.indicadores.riscos) || []).forEach(r => { const s = sigDe(r.obra), sc = this.riscoScore(r); if (s && sigs[s] && !enc(r.status) && sc != null && sc > 12) rA[s] = (rA[s] || 0) + 1; });
+    // fases axiais (mesma regra da aba Prazos)
+    const FASES = [["EP", /estudo preliminar/], ["AP", /anteprojeto/], ["PE", /pre ?executivo/], ["EX", null], ["Lanç.", /lancamento/], ["Início obra", /inicio de obra/]];
+    const NOME = { done: "concluído", prog: "em andamento", late: "atrasado", todo: "previsto", none: "sem marco" };
+    const celSt = (k, z) => "display:inline-block;width:" + z + "px;height:" + z + "px;border-radius:5px;vertical-align:middle;margin-right:3px;" + (k === "none" ? "border:1px solid var(--slate-100)" : k === "todo" ? "border:2px dashed var(--slate-300)" : k === "prog" ? "background:#2F80ED;box-shadow:inset 0 0 0 4px #DCE8FF" : "background:" + (k === "done" ? "#4CC97A" : "#FF4747"));
+    const kindAx = a => { let k = this.statusKind(a.status, a.kind); if (k === "cancel") return null; if (k !== "done" && (a.end || a.start) && (a.end || a.start) < hoje) k = "late"; return k; };
+    const axial = (o, z) => { const ax = (o.axial || []).map(a => ({ a, n: this.norm(String(a.label || "").split("·").slice(1).join(" ") || a.label), k: kindAx(a) })).filter(x => x.k);
+      const cells = FASES.map(f => { const ms = ax.filter(x => f[1] ? f[1].test(x.n) : /executivo/.test(x.n) && !/pre ?executivo/.test(x.n));
+        const k = !ms.length ? "none" : ms.some(x => x.k === "late") ? "late" : ms.every(x => x.k === "done") ? "done" : ms.some(x => x.k === "prog" || x.k === "done") ? "prog" : "todo";
+        return { style: celSt(k, z), title: f[0] + ": " + NOME[k] }; });
+      const px = ax.filter(x => x.k !== "done").sort((a, b) => String(a.a.end || a.a.start || "9").localeCompare(String(b.a.end || b.a.start || "9")))[0];
+      const pd = px ? (px.a.end || px.a.start) : null, at = pd && pd < hoje, nm = px ? String(px.a.label || "").split("·").slice(1).join(" ").trim() || px.a.label : "";
+      return { cells, prox: !px ? "—" : nm + " · " + (at ? "atrasado " + dif(hoje, pd) + " d" : this.br(pd)), proxAtr: !!at }; };
+    // pontuação por obra
+    const ob = list.filter(o => o.temDados || cont[o.sigla] || crit.some(t => t.sigla === o.sigla)).map(o => {
+      const cs = crit.filter(t => t.sigla === o.sigla), atr = cs.filter(t => t.atr), sem = cs.filter(t => !t.atr);
+      const maxD = atr.reduce((m, t) => Math.max(m, t.dAtr), 0), somaD = atr.reduce((a, t) => a + Math.min(t.dAtr, 60), 0);
+      const c = cont[o.sigla] || 0, b = budget[o.sigla] || null, pb = b ? c / b * 100 : null;
+      const score = atr.length * 3 + somaD / 10 + sem.length * 1.5 + (rA[o.sigla] || 0) * 4 + (pb && pb > 100 ? (pb - 100) / 20 : 0);
+      return { o, cs, atr, sem, maxD, c, b, pb, risc: rA[o.sigla] || 0, score, ax: axial(o, 14), ax16: axial(o, 16) };
+    }).sort((a, b) => b.score - a.score);
+    const vaiObra = s => () => this.setState({ sigla: s });
+    const ehUma = list.length === 1;
+    // pop-ups dos indicadores
+    const linha = (t, i) => ({ pos: String(i + 1), sigla: t.sigla, n: String(t.n || "").replace(/^📌\s*/, "").replace(/^[A-Z0-9]{2,4}\s*[-|]\s*/, ""), url: t.url || "#", status: String(t.status || "").toUpperCase(),
+      tag: t.atr ? (t.d ? "+" + t.dAtr + " d atraso" : "em atraso") : t.dSem != null ? t.dSem + " d sem início" : t.d ? "sem início · " + this.br(t.d) : "sem início",
+      tagStyle: t.atr ? pill("#FEE2E2", "#B42318") : pill("#FFF4E5", "#B54708"), det: [t.s ? "início " + this.br(t.s) : "", t.d ? "prazo " + this.br(t.d) : "sem prazo", (t.ass || []).join(", ")].filter(Boolean).join(" · ") });
+    const ordAtr = crit.filter(t => t.atr).sort((a, b) => b.dAtr - a.dAtr), ordSem = crit.filter(t => !t.atr).sort((a, b) => (b.dSem == null ? -1 : b.dSem) - (a.dSem == null ? -1 : a.dSem) || String(a.d || "9").localeCompare(String(b.d || "9")));
+    const abre = (titulo, sub, itens) => () => this.setState({ ge2Modal: { titulo, sub, itens } });
+    // agenda 7 dias
+    const ag = [];
+    ordSem.filter(t => t.d && t.d >= hoje && t.d <= d7).forEach(t => ag.push({ dt: t.d, sigla: t.sigla, n: linha(t, 0).n, url: t.url, tipo: "crítica" }));
+    const jaCrit = {}; crit.forEach(t => { jaCrit[t.url] = 1; });
+    list.forEach(o => { const ts = o.tarefasCompl || [], sub = ts.some(t => t.mae === false);
+      ts.forEach(t => { if ((sub && t.mae !== false) || this.statusKind(t.status) === "done" || this.statusKind(t.status) === "cancel" || jaCrit[t.url] || !t.d || t.d < hoje || t.d > d7) return;
+        ag.push({ dt: t.d, sigla: o.sigla, n: String(t.n || "").replace(/^[A-Z0-9]{2,4}\s*[-|]\s*/, ""), url: t.url || "#", tipo: "entrega" }); });
+      (o.axial || []).forEach(a => { const dt = a.end || a.start; if (!dt || dt < hoje || dt > d7 || this.statusKind(a.status, a.kind) === "done") return; ag.push({ dt, sigla: o.sigla, n: a.label || "Marco", url: "#", tipo: "marco" }); }); });
+    ag.sort((a, b) => a.dt.localeCompare(b.dt) || (a.tipo === "crítica" ? -1 : 0));
+    const entregas7 = ag.filter(a => a.tipo !== "crítica");
+    const TS = { "crítica": pill("#FEE2E2", "#B42318"), entrega: pill("#EEF4FF", "#175CD3"), marco: pill("#F4EFFF", "#6941C6") };
+    // indicadores
+    const est = ob.filter(x => x.pb && x.pb > 100), Et = est.reduce((a, x) => a + x.c - x.b, 0), piorA = ordAtr[0];
+    const comD = list.filter(o => o.temDados), pctM = comD.length ? Math.round(comD.reduce((a, o) => a + (o.pct || 0), 0) / comD.length) : 0;
+    const mi = v => v >= 1e6 ? "R$ " + (v / 1e6).toFixed(2).replace(".", ",") + " mi" : "R$ " + Math.round(v / 1e3) + " mil";
+    const kpi = (label, valor, sub, bg, cor, go) => ({ label, valor: String(valor), sub, go: go || (() => {}), style: "text-align:left;border:0;cursor:" + (go ? "pointer" : "default") + ";border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;font-family:var(--font-body);background:" + bg, vStyle: "font-family:var(--font-heading);font-size:26px;font-weight:900;line-height:1.1;color:" + cor });
+    const ge2Kpis = [
+      kpi("Críticas atrasadas", ordAtr.length, piorA ? "maior: +" + piorA.dAtr + " d (" + piorA.sigla + ")" : "nenhuma", "#FFECEC", "#D92D20", abre("Críticas atrasadas", ordAtr.length + " atividade(s) · maior atraso primeiro", ordAtr.map(linha))),
+      kpi("Críticas sem início", ordSem.length, ordSem.filter(t => t.d && t.d >= hoje && t.d <= d7).length + " vencem em 7 dias", "#FFF4E5", "#B54708", abre("Críticas sem início", ordSem.length + " atividade(s) · maior tempo sem iniciar primeiro", ordSem.map(linha))),
+      kpi("Entregas em 7 dias", entregas7.length, new Set(entregas7.map(a => a.sigla)).size + " obra(s)", "#EEF4FF", "var(--color-text)"),
+      kpi("Estouro de budget", Et ? mi(Et) : "R$ 0", est.length + " obra(s) acima do budget", "#FFECEC", "#D92D20", () => this.setState({ page: "Financeiro" })),
+      kpi("Riscos altos abertos", Object.values(rA).reduce((a, v) => a + v, 0), "I×P acima de 12", "#F4EFFF", "#6941C6", () => this.setState({ page: "Riscos de Engenharia" })),
+      kpi("Complementares concluídos", pctM + "%", "média das " + comD.length + " obra(s)", "#E9F8EF", "#067647")];
+    // cartões
+    const chipsDe = x => [x.atr.length ? { t: x.atr.length + " atrasada(s) · máx +" + x.maxD + " d", style: pill("#FFECEC", "#B42318") } : null, x.sem.length ? { t: x.sem.length + " sem início", style: pill("#FFF4E5", "#B54708") } : null,
+      x.pb && x.pb > 100 ? { t: "estouro " + Math.round(x.pb - 100) + "%", style: pill("#FFECEC", "#B42318") } : !x.b && x.c ? { t: "sem budget", style: pill("var(--slate-100)", "var(--slate-600)") } : null,
+      x.risc ? { t: x.risc + " risco(s) alto(s)", style: pill("#F4EFFF", "#6941C6") } : null].filter(Boolean);
+    const top = ob.filter(x => x.score > 0).slice(0, ehUma ? 1 : 6);
+    const ge2Cards = top.map(x => { const b = buSt(x.o.bu); return { sigla: x.o.sigla, nome: x.o.nome, bu: b[0], buStyle: b[1], score: String(Math.round(x.score)), chips: chipsDe(x), cells: x.ax16.cells, pct: Math.round(x.o.pct || 0) + "%",
+      prox: x.ax.prox, proxStyle: "font-size:11.5px;" + (x.ax.proxAtr ? "color:#D92D20;font-weight:700" : "color:var(--slate-500)"),
+      go: ehUma ? abre("Atividades críticas · " + x.o.sigla, x.cs.length + " atividade(s)", x.atr.sort((a, b) => b.dAtr - a.dAtr).concat(x.sem).map(linha)) : vaiObra(x.o.sigla) }; });
+    // matriz prazo × custo (elementos SVG)
+    const W = 620, H = 330, L = 50, B = 36, pts = ob.filter(x => x.pb != null);
+    const ymaxP = Math.max(150, ...pts.map(x => Math.min(x.pb, 300))) + 10, xmax = Math.max(30, ...pts.map(x => Math.min(x.maxD, 120))) + 5, cmx = Math.max(1, ...pts.map(x => x.c));
+    const PX = v => L + Math.min(v, xmax) / xmax * (W - L - 20), PY = v => H - B - Math.min(v, ymaxP) / ymaxP * (H - B - 20), x15 = PX(15), y100 = PY(100);
+    const e = R.createElement, mat = [
+      e("rect", { key: "q1", x: x15, y: 10, width: W - 20 - x15, height: y100 - 10, fill: "rgba(255,71,71,.08)" }), e("rect", { key: "q2", x: L, y: 10, width: x15 - L, height: y100 - 10, fill: "rgba(245,165,36,.09)" }),
+      e("rect", { key: "q3", x: x15, y: y100, width: W - 20 - x15, height: H - B - y100, fill: "rgba(245,165,36,.09)" }), e("rect", { key: "q4", x: L, y: y100, width: x15 - L, height: H - B - y100, fill: "rgba(76,201,122,.09)" }),
+      e("line", { key: "l1", x1: x15, x2: x15, y1: 10, y2: H - B, stroke: "#D0D5DD", strokeDasharray: "4 4" }), e("line", { key: "l2", x1: L, x2: W - 20, y1: y100, y2: y100, stroke: "#D0D5DD", strokeDasharray: "4 4" }),
+      e("text", { key: "t1", x: W - 26, y: 26, textAnchor: "end", fontSize: 10, fontWeight: 800, fill: "#D92D20" }, "PRAZO E CUSTO CRÍTICOS"), e("text", { key: "t2", x: L + 6, y: 26, fontSize: 10, fontWeight: 800, fill: "#B54708" }, "ATENÇÃO CUSTO"),
+      e("text", { key: "t3", x: W - 26, y: H - B - 8, textAnchor: "end", fontSize: 10, fontWeight: 800, fill: "#B54708" }, "ATENÇÃO PRAZO"), e("text", { key: "t4", x: L + 6, y: H - B - 8, fontSize: 10, fontWeight: 800, fill: "#067647" }, "SOB CONTROLE"),
+      e("text", { key: "t5", x: (W + L) / 2, y: H - 6, textAnchor: "middle", fontSize: 10.5, fill: "#8A94A6" }, "maior atraso das atividades críticas (dias) →"),
+      e("text", { key: "t6", x: 14, y: (H - B) / 2, textAnchor: "middle", fontSize: 10.5, fill: "#8A94A6", transform: "rotate(-90 14 " + (H - B) / 2 + ")" }, "% do budget contratado →"),
+      e("text", { key: "t7", x: x15, y: H - B + 14, textAnchor: "middle", fontSize: 10, fill: "#8A94A6" }, "15 d"), e("text", { key: "t8", x: L - 6, y: y100 + 4, textAnchor: "end", fontSize: 10, fill: "#8A94A6" }, "100%")
+    ].concat(...pts.map((x, i) => { const cx = PX(x.maxD), cy = PY(x.pb), r = 6 + x.c / cmx * 16, q = x.maxD > 15 && x.pb > 100 ? "rgba(255,71,71,.8)" : x.maxD > 15 || x.pb > 100 ? "rgba(245,165,36,.85)" : "rgba(76,201,122,.85)";
+      return [e("circle", { key: "c" + i, cx, cy, r, fill: q, style: { cursor: "pointer" }, onClick: vaiObra(x.o.sigla) }, e("title", null, x.o.nome + " · " + Math.round(x.pb) + "% do budget · maior atraso " + x.maxD + " d")),
+        e("text", { key: "n" + i, x: cx + r + 3, y: cy + 4, fontSize: 11, fontWeight: 700, fill: "currentColor" }, x.o.sigla)]; }));
+    // tabela
+    const ge2Rows = ob.map(x => { const b = buSt(x.o.bu), cor = x.score >= 15 ? "#FF4747" : x.score >= 6 ? "#F5A524" : "#4CC97A", ov = x.pb && x.pb > 100;
+      return { sigla: x.o.sigla, nome: x.o.nome, bu: b[0], buStyle: b[1], go: vaiObra(x.o.sigla), dot: "display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px;background:" + cor,
+        cells: x.ax.cells, pct: Math.round(x.o.pct || 0) + "%", pctStyle: "display:block;height:100%;background:#A78BEA;width:" + Math.max(0, Math.min(100, x.o.pct || 0)) + "%",
+        atr: String(x.atr.length), atrSt: x.atr.length ? "color:#D92D20;font-weight:800" : "", sem: String(x.sem.length),
+        bud: x.pb == null ? (x.c ? "sem budget" : "—") : Math.round(x.pb) + "%", budSt: "font-size:11.5px;" + (x.pb == null ? "color:var(--slate-400)" : ov ? "color:#D92D20;font-weight:700" : ""),
+        budBox: x.pb == null ? "display:none" : "position:relative;display:inline-block;width:70px;height:8px;background:var(--slate-100);border-radius:99px;vertical-align:middle;margin-right:6px",
+        budBar: "position:absolute;left:0;top:0;height:100%;border-radius:99px;background:" + (ov ? "#FF4747" : "#2F80ED") + ";width:" + Math.min(100, (x.pb || 0) / 2) + "%",
+        budRef: "position:absolute;left:50%;top:-3px;width:2px;height:14px;background:var(--color-text)",
+        riscos: x.risc ? String(x.risc) : "—", prox: x.ax.prox, proxStyle: x.ax.proxAtr ? "color:#D92D20;font-weight:700" : "" }; });
+    const M = this.state.ge2Modal;
+    return { ge2Kpis, ge2Cards, ge2CardsVazioStyle: ge2Cards.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)", ge2Mat: mat, ge2MatVazioStyle: pts.length ? "display:none" : "margin:6px 0 0;font-size:12.5px;color:var(--slate-400)",
+      ge2Rows, ge2Agenda: ag.slice(0, 14).map(a => Object.assign({}, a, { dt: a.dt === hoje ? "hoje" : this.br(a.dt).slice(0, 5), tipoStyle: TS[a.tipo] })), ge2AgendaVazioStyle: ag.length ? "display:none" : "margin:6px 0 0;font-size:12.5px;color:var(--slate-400)",
+      ge2ModalAberto: !!M, ge2M: M || { itens: [] }, ge2Fechar: () => this.setState({ ge2Modal: null }) };
+  }
+  // R39: Financeiro — budget × contratado, composição, curva S, disciplinas e índices
+  fnFamilia(d) { const n = this.norm(d);
+    const F = [["Estrutura", /estrut/], ["Instalações", /instala|hidr|eletr|gas\b|spda|telecom/], ["Fundação e contenção", /funda|conten|geot/], ["Sondagem e ensaios", /sondag|ensaio|topogr/],
+      ["Esquadrias", /esquadr/], ["Vedações", /veda/], ["Acústica", /acust/], ["Climatização", /climat/], ["Pavimentação e drenagem", /pavim|via local|drenag|terrapl/], ["Canteiro", /canteiro/], ["As Built", /as built/]];
+    const f = F.find(x => x[1].test(n)); return f ? f[0] : "Outros"; }
+  fn2Vals() {
+    const d = this.dados(); if (!d) return {};
+    const nz = v => this.norm(v), hoje = this.fuHoje(), mes0 = hoje.slice(0, 7);
+    const mi = v => "R$ " + (v / 1e6).toFixed(2).replace(".", ",") + " mi", mil = v => Math.round(v / 1e3).toLocaleString("pt-BR");
+    const fmtV = v => v >= 1e6 ? mi(v) : "R$ " + mil(v) + " mil";
+    const buSt = bu => { const g = /gadens/i.test(bu || ""); return ["Gadens", g, "font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:99px;margin-left:4px;background:" + (g ? "#E6F0FD;color:#1D5FBF" : "#FFF1E0;color:#B45F00")]; };
+    const fin = d.financeiro || {}, cont = (fin.contratado || []).filter(c => this.inFilter(c.empreendimento));
+    const nf = (fin.nf || []).filter(c => this.inFilter(c.empreendimento));
+    const bench = (d.benchmark || []).filter(x => this.inFilter(x.obra));
+    const fonteFin = this.state.fin && this.state.fin.base && (this.state.fin.base.obras || []).length ? "fonte: Lançamento Financeiro" : "fonte: planilhas SAÍDAS";
+    // contratado por obra
+    const tc = t => /[a-z]/.test(String(t || "")) ? t : String(t || "").toLowerCase().replace(/(^|\s)\S/g, x => x.toUpperCase());
+    const porObra = {}; cont.forEach(c => { const k = nz(c.empreendimento); (porObra[k] = porObra[k] || { nome: tc(c.empreendimento), bu: c.bu, v: 0 }).v += c.valor || 0; });
+    const obras = Object.keys(porObra).map(k => { const b = bench.find(x => nz(x.obra) === k) || {}; return Object.assign({}, porObra[k], { budget: b.budget || null, uh: b.unidades || null, m2: b.m2 || null, bu: porObra[k].bu || b.bu }); });
+    const comB = obras.filter(o => o.budget > 0), semB = obras.filter(o => !(o.budget > 0));
+    const Bt = comB.reduce((a, o) => a + o.budget, 0), Ct = comB.reduce((a, o) => a + o.v, 0), est = comB.filter(o => o.v > o.budget), Et = est.reduce((a, o) => a + o.v - o.budget, 0);
+    const med = a => { const v = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); if (!v.length) return null; const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+    const ind = obras.filter(o => o.uh || o.m2).map(o => Object.assign({}, o, { a: o.m2 ? o.v / o.m2 : null, u: o.uh ? o.v / o.uh : null }));
+    const gru = g => ind.filter(o => /gadens/i.test(o.bu || "") === g);
+    const medA = { g: med(gru(true).map(o => o.a)), m: med(gru(false).map(o => o.a)) }, medU = { g: med(gru(true).map(o => o.u)), m: med(gru(false).map(o => o.u)) };
+    const r2 = v => v == null ? "—" : "R$ " + v.toFixed(2).replace(".", ","), r0 = v => v == null ? "—" : "R$ " + Math.round(v).toLocaleString("pt-BR");
+    const kpi = (label, valor, sub, bg, cor) => ({ label, valor, sub, style: "border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:" + bg, vStyle: "font-family:var(--font-heading);font-size:26px;font-weight:900;line-height:1.1;color:" + cor });
+    const fn2Kpis = [
+      kpi("Budget", Bt ? mi(Bt) : "—", comB.length + " obra(s) com budget", "#EEF4FF", "var(--color-text)"),
+      kpi("Contratado", Ct ? mi(Ct) : "—", Bt ? Math.round(Ct / Bt * 100) + "% do budget" : "—", "#F4EFFF", "var(--color-text)"),
+      kpi("Estouro", Et ? mi(Et) : "R$ 0", est.length + " obra(s) acima do budget", "#FFECEC", "#D92D20"),
+      kpi("R$ / UH (mediana)", r0(med(ind.map(o => o.u))), "Make It " + r0(medU.m) + " · Gadens " + r0(medU.g), "#E9F8EF", "var(--color-text)"),
+      kpi("R$ / m² (mediana)", r2(med(ind.map(o => o.a))), "Make It " + r2(medA.m) + " · Gadens " + r2(medA.g), "#FFF4E5", "var(--color-text)")];
+    // barras budget × contratado
+    const mx = Math.max(1, ...comB.map(o => Math.max(o.budget, o.v)));
+    const fn2Bul = comB.slice().sort((a, b) => b.v / b.budget - a.v / a.budget).map(o => { const p = o.v / o.budget * 100, ov = p > 100, b = buSt(o.bu);
+      return { nome: o.nome, bu: b[1] ? "Gadens" : "Make It", buStyle: b[2], pct: Math.round(p) + "%", vals: mil(o.v) + " / " + mil(o.budget) + " mil",
+        pStyle: "text-align:right;font-weight:800;color:" + (ov ? "#D92D20" : "#067647"),
+        bStyle: "position:absolute;left:0;top:0;height:12px;border-radius:99px;background:var(--slate-200);width:" + (o.budget / mx * 100).toFixed(1) + "%",
+        cStyle: "position:absolute;left:0;top:3px;height:6px;border-radius:99px;background:" + (ov ? "#FF4747" : "#2F80ED") + ";width:" + (o.v / mx * 100).toFixed(1) + "%" }; });
+    // composição por disciplina (todas as obras do filtro)
+    const fam = {}; cont.forEach(c => { const k = this.fnFamilia(c.projeto); fam[k] = (fam[k] || 0) + (c.valor || 0); });
+    const Tt = Object.values(fam).reduce((a, v) => a + v, 0) || 1, fk = Object.keys(fam).sort((a, b) => fam[b] - fam[a]);
+    const PAL = ["#A78BEA", "#2F80ED", "#FF9100", "#4CC97A", "#33C3F0", "#FF4747", "#C3CAD5"];
+    const top = fk.slice(0, 6).map(k => [k, fam[k], [k]]); if (fk.length > 6) top.push(["Demais disciplinas", fk.slice(6).reduce((a, k) => a + fam[k], 0), fk.slice(6)]);
+    const abre = (titulo, ks) => () => { const it = cont.filter(c => ks.indexOf(this.fnFamilia(c.projeto)) >= 0).sort((a, b) => (b.valor || 0) - (a.valor || 0));
+      this.setState({ fn2Modal: { titulo, sub: it.length + " contrato(s) · " + fmtV(it.reduce((a, c) => a + (c.valor || 0), 0)) + " · maior valor primeiro", itens: it.map(c => ({ obra: c.empreendimento, disc: c.projeto || "—", forn: c.contratado || "—", valor: this.money(c.valor) })) } }); };
+    let a0 = -Math.PI / 2;
+    const fn2Pie = top.map((t, i) => { const fr = t[1] / Tt, a1 = a0 + fr * Math.PI * 2, e = fr >= 1 ? 1e-4 : 0;
+      const dd = "M100,100 L" + (100 + 88 * Math.cos(a0)).toFixed(2) + "," + (100 + 88 * Math.sin(a0)).toFixed(2) + " A88,88 0 " + (fr > .5 ? 1 : 0) + " 1 " + (100 + 88 * Math.cos(a1 - e)).toFixed(2) + "," + (100 + 88 * Math.sin(a1 - e)).toFixed(2) + " Z"; a0 = a1;
+      return { d: dd, cor: PAL[i], label: t[0], pct: Math.round(fr * 100) + "%", valor: fmtV(t[1]), go: abre(t[0], t[2]), dot: "width:12px;height:12px;border-radius:3px;background:" + PAL[i] }; });
+    // curva S (pago × previsão × contratado)
+    const real = {}, prev = {}; nf.forEach(x => { if (!x.ano || !x.mes) return; const k = x.ano + "-" + String(x.mes).padStart(2, "0"), pv = /PREVIS|A PAGAR|PENDENTE/i.test(x.status || "");
+      (pv ? prev : real)[k] = ((pv ? prev : real)[k] || 0) + (x.valor || 0); });
+    const ks = Object.keys(real).concat(Object.keys(prev), [mes0]).sort(), meses = [];
+    if (ks.length) { let m = ks[0]; while (m <= ks[ks.length - 1]) { meses.push(m); const y = +m.slice(0, 4), mm = +m.slice(5); m = mm === 12 ? (y + 1) + "-01" : y + "-" + String(mm + 1).padStart(2, "0"); } }
+    let acc = 0; const R = []; meses.forEach(m => { if (m <= mes0) { acc += real[m] || 0; R.push([m, acc]); } });
+    const pago = acc; let acc2 = acc; const P = []; meses.forEach(m => { if (m >= mes0) { if (m > mes0) acc2 += prev[m] || 0; P.push([m, acc2]); } });
+    const CT = cont.reduce((a, c) => a + (c.valor || 0), 0), ymax = Math.max(CT, acc2, 1) * 1.08, n = Math.max(1, meses.length - 1);
+    const X = m => 50 + meses.indexOf(m) / n * 500, Y = v => 186 - v / ymax * 170;
+    const pts = A => A.map(x => X(x[0]).toFixed(1) + "," + Y(x[1]).toFixed(1)).join(" ");
+    const MN = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    const semPrev = Math.max(0, CT - acc2);
+    // custo médio por disciplina
+    const dObra = {}; cont.forEach(c => { const f = this.fnFamilia(c.projeto), k = f + "|" + nz(c.empreendimento); dObra[k] = (dObra[k] || 0) + (c.valor || 0); });
+    const dAgg = {}; Object.keys(dObra).forEach(k => { const [f, ob] = k.split("|"); const o = obras.find(x => nz(x.nome) === ob); (dAgg[f] = dAgg[f] || { v: [], m2: [], tot: 0 }); dAgg[f].v.push(dObra[k]); dAgg[f].tot += dObra[k]; if (o && o.m2) dAgg[f].m2.push(dObra[k] / o.m2); });
+    const dk = Object.keys(dAgg).map(f => ({ f, media: dAgg[f].tot / dAgg[f].v.length, m2: med(dAgg[f].m2), n: dAgg[f].v.length, tot: dAgg[f].tot })).sort((a, b) => b.media - a.media);
+    const dmx = Math.max(1, ...dk.map(x => x.media));
+    const nomesDisc = new Set(cont.map(c => String(c.projeto || "").trim()).filter(Boolean)).size;
+    // índices
+    const mxA = Math.max(1, ...ind.map(o => o.a || 0)), mxU = Math.max(1, ...ind.map(o => o.u || 0));
+    const fn2Ind = ind.slice().sort((a, b) => (b.a || 0) - (a.a || 0)).map(o => { const g = /gadens/i.test(o.bu || ""), b = buSt(o.bu), ma = medA[g ? "g" : "m"], mu = medU[g ? "g" : "m"];
+      const ha = o.a != null && ma && o.a > ma * 1.25, hu = o.u != null && mu && o.u > mu * 1.25;
+      return { nome: o.nome, bu: g ? "Gadens" : "Make It", buStyle: b[2], uh: o.uh ? String(o.uh) : "—", m2: o.m2 ? Math.round(o.m2).toLocaleString("pt-BR") : "—", a: r2(o.a), u: r0(o.u),
+        aSt: "font-size:11px;" + (ha ? "color:#D92D20;font-weight:700" : ""), uSt: "font-size:11px;" + (hu ? "color:#D92D20;font-weight:700" : ""),
+        aBar: "position:absolute;left:0;top:0;height:100%;border-radius:99px;background:" + (ha ? "#FF4747" : "#2F80ED") + ";width:" + ((o.a || 0) / mxA * 100).toFixed(1) + "%",
+        uBar: "position:absolute;left:0;top:0;height:100%;border-radius:99px;background:" + (hu ? "#FF4747" : "#2F80ED") + ";width:" + ((o.u || 0) / mxU * 100).toFixed(1) + "%",
+        aMed: ma ? "position:absolute;top:-3px;width:2px;height:14px;background:var(--color-text);left:" + (ma / mxA * 100).toFixed(1) + "%" : "display:none",
+        uMed: mu ? "position:absolute;top:-3px;width:2px;height:14px;background:var(--color-text);left:" + (mu / mxU * 100).toFixed(1) + "%" : "display:none" }; });
+    const M = this.state.fn2Modal, av = "background:#FFFAEB;border:1px solid #FEDF89;color:#93370D;border-radius:12px;padding:9px 12px;font-size:11.5px;margin-top:10px";
+    return { fn2Fonte: fonteFin + " · obras com budget cadastrado", fn2Kpis, fn2Bul, fn2BulVazioStyle: fn2Bul.length ? "display:none" : "margin:6px 0;font-size:12.5px;color:var(--slate-400)",
+      fn2SemB: semB.length + " obra(s) com contratos e sem budget cadastrado: " + semB.map(o => o.nome).join(", ") + ". Sem budget não dá para medir estouro.", fn2SemBStyle: semB.length ? av : "display:none",
+      fn2Pie, fn2PieTot: CT >= 1e6 ? (CT / 1e6).toFixed(2).replace(".", ",") + " mi" : mil(CT) + " mil", fn2PieSub: "Todas as obras do filtro (" + fmtV(CT) + ", inclui as sem budget) · clique numa fatia para ver os contratos",
+      fn2CurvaSub: "Pago até hoje: " + fmtV(pago) + " (" + (CT ? Math.round(pago / CT * 100) : 0) + "% do contratado) · previsão cadastrada até " + (meses.length ? MN[+meses[meses.length - 1].slice(5) - 1] + "/" + meses[meses.length - 1].slice(2, 4) : "—") + ": " + fmtV(acc2),
+      fn2CGrid: [0, 1, 2, 3, 4].map(k => ({ y: Y(ymax * k / 4).toFixed(1), ty: (Y(ymax * k / 4) + 3).toFixed(1), t: (ymax * k / 4 / 1e6).toFixed(1).replace(".", ",") + " mi" })),
+      fn2CTotY: Y(CT).toFixed(1), fn2CTotTy: (Y(CT) - 5).toFixed(1), fn2CTotT: "contratado " + fmtV(CT),
+      fn2CReal: pts(R), fn2CPrev: pts(P), fn2CArea: R.length ? X(R[0][0]).toFixed(1) + "," + Y(0).toFixed(1) + " " + pts(R) + " " + X(R[R.length - 1][0]).toFixed(1) + "," + Y(0).toFixed(1) : "",
+      fn2CHx: X(mes0).toFixed(1), fn2CHtx: (X(mes0) + 4).toFixed(1),
+      fn2CTicks: meses.filter((m, i) => meses.length <= 14 || /-(01|07)$/.test(m)).map(m => ({ x: X(m).toFixed(1), t: MN[+m.slice(5) - 1] + "/" + m.slice(2, 4) })),
+      fn2PrevAviso: fmtV(semPrev) + " contratados ainda sem previsão de pagamento lançada — a curva laranja fica incompleta.", fn2PrevAvisoStyle: semPrev > CT * 0.05 ? av : "display:none",
+      fn2Disc: dk.map(x => ({ nome: x.f, media: fmtV(x.media).replace("R$ ", ""), m2: x.m2 == null ? "—" : r2(x.m2).replace("R$ ", ""), n: String(x.n), pct: Math.round(x.tot / Tt * 100) + "%", go: abre(x.f, [x.f]),
+        bar: "display:block;height:100%;background:#A78BEA;width:" + (x.media / dmx * 100).toFixed(1) + "%" })),
+      fn2DiscAviso: "A base tem " + nomesDisc + " nomes diferentes de disciplina; aqui estão agrupados em " + dk.length + " famílias. Clique numa linha para ver os contratos e os nomes originais.", fn2DiscAvisoStyle: nomesDisc > dk.length + 5 ? av : "display:none",
+      fn2Ind, fn2IndVazioStyle: fn2Ind.length ? "display:none" : "margin:8px 0;font-size:12.5px;color:var(--slate-400)",
+      fn2ModalAberto: !!M, fn2M: M || { itens: [] }, fn2Fechar: () => this.setState({ fn2Modal: null }),
+      fn2PieTxt: this.svgText([{ label: CT >= 1e6 ? (CT / 1e6).toFixed(2).replace(".", ",") + " mi" : mil(CT) + " mil", attrs: { x: 100, y: 98, fontSize: 15, fontWeight: 800, fill: "currentColor" } }, { label: "contratado", attrs: { x: 100, y: 116, fontSize: 10, fill: "#8A94A6" } }], { textAnchor: "middle", fontFamily: "Inter, sans-serif" }),
+      fn2CTxt: this.svgText([0, 1, 2, 3, 4].map(k => ({ label: (ymax * k / 4 / 1e6).toFixed(1).replace(".", ",") + " mi", attrs: { x: 44, y: Y(ymax * k / 4) + 3, textAnchor: "end" } }))
+        .concat([{ label: "contratado " + fmtV(CT), attrs: { x: 548, y: Y(CT) - 5, textAnchor: "end", fontWeight: 700, fill: "currentColor", fontSize: 10 } }, { label: "hoje", attrs: { x: X(mes0) + 4, y: 18, fill: "#FF4747", fontWeight: 700 } }])
+        .concat(meses.filter(m => meses.length <= 14 || /-(01|07)$/.test(m)).map(m => ({ label: MN[+m.slice(5) - 1] + "/" + m.slice(2, 4), attrs: { x: X(m), y: 202, textAnchor: "middle" } }))), { fontSize: 9, fill: "#8A94A6", fontFamily: "Inter, sans-serif" }) };
+  }
   // R37: Prazos (visão Todos) em 3 faixas
   pz3Vazio() { return { pz3Fonte: "", pz3Kpis: [], pz3Barras: [], pz3VazioStyle: "display:none", pz3VazioTxt: "", pz3TopTitulo: "", pz3VerTodas: () => {}, pz3NTodas: "0", pz3Q: { filtros: [], filtrosStyle: "display:none", limpar: () => {}, limparStyle: "display:none" }, pz3Top: [],
     pz3Dias: [], pz3DiaTitulo: "", pz3DiaItens: [], pz3Fases: [], pz3Axial: [], pz3Leg: [], pz3ModalAberto: false, pz3M: { itens: [] }, pz3Fechar: () => {} }; }
@@ -5376,7 +5585,7 @@ class Component extends DCLogic {
         return { baseVelha: velha, baseVelhaAdm: velha && !!(this.state.sessao && this.state.sessao.perfil === "admin"),
           baseVelhaTxt: ci.falha ? "O robô rodou, mas NÃO conseguiu ler o cronograma do ClickUp (" + ci.falha + "). Status e prazos são da leitura de " + (quando || "data desconhecida") + "."
             : "Dados do ClickUp desatualizados: última leitura do cronograma em " + (quando || "data desconhecida") + (h != null ? " (" + Math.floor(h / 24) + " dia(s))" : "") + ". Status e prazos podem não refletir o ClickUp." }; })(),
-      versao: "v3.7 · R37",
+      versao: "v4.0 · R40",
       logo: React.createElement("img", { src: "data/logo-gadens.png", alt: "Grupo Gadens",
         style: { width: "40px", height: "auto", flexShrink: 0, display: "block" } }),
       isGeral: page === "Geral", isPrazos: page === "Prazos", isIndicadores: page === "Indicadores",
@@ -5401,7 +5610,7 @@ class Component extends DCLogic {
       qualRadar: { grid: [], axes: [], textos: null, series: [], vazio: false }, curvaTextosY: null, curvaTextosX: null,
       qualCrit: [], qualLimpar: () => {}, qualLimparStyle: "display:none", qualRanking: [], qualSemRanking: false, qualRadarSub: "",
       modalChartsStyle: "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px", fasesLinha: [], semFases: false, vidaResumo: "—", modalPill: "Indicador", benchCharts: [],
-      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v3.7 · R37",
+      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.0 · R40",
       prazosAviso: "", prazosAvisoStyle: "display:none", prazosCons: false, prazosObra: true, prazosSemObra: false, prazosGantt: true, buAtual: "Todos",
       semFasesStatus: false, prazosNulo: "", prazosNuloStyle: "display:none",
       atrasos: [], atrasoResumo: "—", atrasoTabelaStyle: "display:none", atrasoVazio: "", atrasoVazioStyle: "display:none",
@@ -5411,7 +5620,7 @@ class Component extends DCLogic {
       ganttTags: [], ganttTagsStyle: "display:none", prazosCal: false, calDias: [], calSemana: [], calLegenda: [], calLista: [], calTitulo: "", calSub: "", calListaStyle: "display:none", calVazio: "", calVazioStyle: "display:none",
       ganttWrapStyle: "border:1px solid var(--slate-100);border-radius:12px;overflow-x:auto",
       ganttLegendaWrapStyle: "display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;align-items:center"
-    }, this.anVals(), this.fnVals(), this.baseVals(), this.mfVals(), this.exVals(), this.consVals(null, [], []), this.rdVals(), this.fuSeguro());
+    }, this.anVals(), this.fnVals(), this.baseVals(), this.mfVals(), this.exVals(), this.consVals(null, [], []), this.rdVals(), this.fuSeguro(), { ge2Kpis: [], ge2Cards: [], ge2CardsVazioStyle: "display:none", ge2Mat: null, ge2MatVazioStyle: "display:none", ge2Rows: [], ge2Agenda: [], ge2AgendaVazioStyle: "display:none", ge2ModalAberto: false, ge2M: { itens: [] }, ge2Fechar: () => {} });
 
     const list = this.obras();
     const o = this.obra();
@@ -5926,15 +6135,15 @@ class Component extends DCLogic {
       obraNome: o ? o.nome : "—", obraSigla: o ? o.sigla : "—", obraBu: o ? o.bu : "—",
       obraPct: o ? o.pct + "%" : "—", obraDone: o ? o.doneCompl : 0, obraTotal: o ? o.totalCompl : 0,
       pctBarStyle: "height:100%;border-radius:99px;background:var(--blue-600);width:" + (o ? o.pct : 0) + "%",
-      prazosCons: this.state.bu === "Todos" && !this.state.sigla,
+      prazosCons: true, // R38: o mesmo layout em Todos, por unidade de negócio e por empreendimento
       atrasos: atrasosVals.itens, atrasoResumo: atrasosVals.resumo,
       atrasoTabelaStyle: atrasosVals.itens.length ? "max-height:560px;overflow:auto;margin-top:16px" : "display:none",
       atrasoVazio: atrasosVals.vazio, atrasoVazioStyle: atrasosVals.vazio ? "margin:16px 0 0;font-size:12.5px;color:var(--slate-400)" : "display:none",
       atrasoNota: atrasosVals.nota, atrasoNotaStyle: atrasosVals.nota ? "margin:12px 0 0;font-size:11px;color:var(--slate-400)" : "display:none",
-      prazosObra: !(this.state.bu === "Todos" && !this.state.sigla) && !!this.state.sigla,
-      prazosSemObra: this.state.bu !== "Todos" && !this.state.sigla,
-      prazosGantt: !!this.state.sigla,
-      ...(this.state.bu === "Todos" && !this.state.sigla ? this.pz3Vals(list) : this.pz3Vazio()),
+      prazosObra: false,
+      prazosSemObra: false,
+      prazosGantt: !!this.state.sigla, // com uma obra escolhida, o cronograma Gantt dela aparece abaixo
+      ...this.pz3Vals(this.state.sigla && o ? [o] : list),
       buAtual: this.state.bu,
       semFasesStatus: fases.length === 0,
       prazosNulo: o && o.totalCompl === 0 ? "Esta obra ainda não tem tarefas com a tag eng - complementares no cronograma." : "",
@@ -5950,7 +6159,7 @@ class Component extends DCLogic {
       ganttLegend,
       ganttVazio: g.length ? "" : tagSel ? "Nenhuma atividade com a tag " + tagSel + " nesta obra." : "Sem marcos de cronograma cadastrados para esta obra.",
       ganttTags, ganttTagsStyle: Object.keys(tagCont).length ? "display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px" : "display:none",
-      ...this.calVals(),
+      ...this.calVals(), prazosCal: false,
       ganttVazioStyle: g.length ? "display:none" : "margin:0;font-size:12.5px;color:var(--slate-400)",
       ganttWrapStyle: g.length ? "border:1px solid var(--slate-100);border-radius:12px;overflow-x:auto" : "display:none",
       ganttLegendaWrapStyle: g.length ? "display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;align-items:center" : "display:none",
@@ -5982,6 +6191,7 @@ class Component extends DCLogic {
         tagStyle: "font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:" +
           (x.status === "RISCO TRATADO" ? "#ECFDF5;color:#065F46" : x.status === "RISCO EM ANÁLISE" ? "#FFFBEB;color:#92400E" : "#FEF2F2;color:#991B1B")
       })),
+      ...(page === "Financeiro" ? this.fn2Vals() : { fn2Kpis: [], fn2Bul: [], fn2Pie: [], fn2CGrid: [], fn2CTicks: [], fn2Disc: [], fn2Ind: [], fn2ModalAberto: false, fn2M: { itens: [] } }),
       finKpis, finPorObra, finContratos, finEscopo: this.state.sigla && o ? o.nome : this.state.bu === "Todos" ? "todas as obras" : this.state.bu,
       pie, curvaLine, curvaArea, curvaGrid, curvaTicks, contratadoY: Y(totContratado).toFixed(1),
       curvaTextosY: this.svgText(curvaGrid.map(g => ({ label: g.label, attrs: { x: 40, y: g.ty } })),
@@ -6023,7 +6233,9 @@ class Component extends DCLogic {
       ].map(c => ({ title: c.title, sub: c.sub, bars: c.bars, vazio: c.bars.length === 0 })),
       modalEmpty: !!md && md.rows.length === 0 && mk !== "estouro",
       modalCharts: md ? md.charts.map(c => ({ title: c.title, sub: c.sub, bars: c.bars, vazio: c.bars.length === 0 })) : []
-    }, this.anVals(), this.fnVals(), this.baseVals(), this.mfVals(), this.exVals(), this.consVals(d, list, ganttLegend), this.rdVals(), this.fuSeguro());
+    }, this.anVals(), this.fnVals(), this.baseVals(), this.mfVals(), this.exVals(), this.consVals(d, list, ganttLegend), this.rdVals(), this.fuSeguro(),
+      // R40: o Geral novo substitui o consolidado e a visão por obra antigos
+      page === "Geral" ? Object.assign(this.ge2Vals(this.state.sigla && o ? [o] : list), { geralConsolidado: false, geralObra: false }) : { ge2Kpis: [], ge2Cards: [], ge2Mat: null, ge2Rows: [], ge2Agenda: [], ge2ModalAberto: false, ge2M: { itens: [] } });
   }
 }
 </script>
