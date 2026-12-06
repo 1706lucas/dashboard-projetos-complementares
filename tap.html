@@ -10,10 +10,20 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-:root{--font-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'DM Mono',ui-monospace,'Consolas',monospace;--color-bg:#FFFFFF;--color-surface:#F1F5F9;--color-text:#1E293B;--color-accent:#2563EB;--slate-50:#F8FAFC;--slate-100:#F1F5F9;--slate-200:#E2E8F0;--slate-300:#CBD5E1;--slate-400:#94A3B8;--slate-500:#64748B;--slate-600:#475569;--slate-700:#334155;--blue-50:#EFF6FF;--blue-100:#DBEAFE;--blue-500:#3B82F6;--blue-600:#2563EB;--blue-700:#1D4ED8;--green-50:#ECFDF5;--amber-50:#FFFBEB;--red-50:#FEF2F2;--card:#FFFFFF;--card-shadow:0 1px 2px rgba(15,23,42,.06)}
-:root[data-tema="escuro"]{--color-bg:#0F172A;--color-surface:#0B1220;--color-text:#E7EDF5;--card:#141E33;--slate-50:#1A2439;--slate-100:#24314B;--slate-200:#31405C;--slate-300:#48587A;--slate-400:#9AA8BD;--slate-500:#B4C0D2;--slate-600:#D2DBE7;--slate-700:#E7EDF5;--blue-50:#1B2B54;--blue-100:#23386B;--blue-500:#5B93F8;--blue-600:#5B93F8;--blue-700:#93B8FB;--green-50:#12301F;--amber-50:#2E2410;--red-50:#331A1A;--card-shadow:0 1px 2px rgba(0,0,0,.4)}
+:root{--font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--font-heading:'Inter',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,'Consolas',monospace;--color-bg:#FFFFFF;--color-surface:#FFFFFF;--color-text:#1C1C1C;--color-accent:#0A8DB8;--color-divider:#E5E5E7;--slate-50:#F3F3F5;--slate-100:#EDEDF0;--slate-200:#E2E2E6;--slate-300:#C8C8CE;--slate-400:#8E8E93;--slate-500:#6B6B70;--slate-600:#4A4A4F;--slate-700:#1C1C1C;--blue-50:#EDEEFC;--blue-100:#E6F1FD;--blue-500:#95A4FC;--blue-600:#1C1C1C;--blue-700:#1C1C1C;--green-50:#EBF9EF;--amber-50:#FFF6E6;--red-50:#FFEDED;--card:#F9F9FA;--card-shadow:none;--mov:220ms;--mov-curva:cubic-bezier(.2,.8,.2,1)}
+:root[data-tema="escuro"]{--color-bg:#1C1C1C;--color-surface:#141414;--color-text:#F5F5F7;--color-accent:#33D1FF;--color-divider:#2E2E31;--card:#1F1F21;--slate-50:#27272A;--slate-100:#2C2C30;--slate-200:#38383D;--slate-300:#4D4D53;--slate-400:#8E8E93;--slate-500:#AEAEB2;--slate-600:#D1D1D6;--slate-700:#F5F5F7;--blue-50:#262842;--blue-100:#22324A;--blue-500:#8F9BFF;--blue-600:#7381FF;--blue-700:#C6CCFF;--green-50:#16301F;--amber-50:#33260F;--red-50:#3A1C1C;--card-shadow:none}
+h1,h2,h3,h4{font-weight:600!important}
+[style*="font-weight:900"],[style*="font-weight: 900"],[style*="font-weight:800"],[style*="font-weight: 800"]{font-weight:600!important}
+[data-noprint] [style*="text-transform: uppercase"],main [style*="text-transform: uppercase"]:not([data-sheet] *){text-transform:none!important;letter-spacing:0!important}
+aside{background:var(--color-bg)!important;border-right:1px solid var(--color-divider)!important}
+button,a{transition:background-color 120ms ease,border-color 120ms ease,color 120ms ease,transform 100ms ease}
+button:active{transform:scale(.98)}
+@keyframes snow-deslizar{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.snow-pagina{animation:snow-deslizar var(--mov) var(--mov-curva) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{[data-sheet]{background:#fff!important}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--color-surface);color:var(--color-text);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
 select,input,textarea,option{color:var(--color-text);background:var(--card)}
@@ -24,7 +34,9 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
 *{scrollbar-width:thin;scrollbar-color:var(--slate-500) transparent}
 @media print{:root[data-tema="escuro"]{--card:#fff;--color-text:#1E293B;--slate-50:#F8FAFC;--slate-100:#F1F5F9;--slate-200:#E2E8F0;--slate-300:#CBD5E1;--slate-400:#94A3B8;--slate-500:#64748B;--slate-600:#475569;--slate-700:#334155;--blue-600:#2563EB;--blue-700:#1D4ED8;--red-50:#FEF2F2;--amber-50:#FFFBEB;--green-50:#ECFDF5}[data-noprint]{display:none!important}[data-root],[data-scroll]{height:auto!important;overflow:visible!important;display:block!important}html,body{height:auto;background:var(--card)}[data-sheet]{box-shadow:none!important;border:0!important;border-radius:0!important;margin:0!important;max-width:none!important;padding:0!important}[data-docwrap]{padding:0!important}@page{size:A4;margin:14mm}}
 </style>
+<script src="data/layout.js"></script>
 <script src="data/cofre.js"></script>
+<script src="data/tap-premissas.js"></script>
 </helmet>
 <div data-root="1" style="display:flex;height:100vh;overflow:hidden;background:var(--color-surface);color:var(--color-text);font-family:var(--font-body)">
   <aside data-noprint="1" style="width:236px;flex-shrink:0;background:var(--card);border-right:1px solid var(--slate-200);display:flex;flex-direction:column">
@@ -69,7 +81,7 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
     </div>
     <div style="padding:12px 20px;border-top:1px solid var(--slate-100);display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--slate-400)">
       <span>{{ totTaps }}</span>
-      <span style="font-family:var(--font-mono)">v1.1</span>
+      <span style="font-family:var(--font-mono)">v1.2 · R42b</span>
     </div>
   </aside>
   <main data-scroll="1" style="flex:1;min-width:0;overflow-y:auto">
@@ -242,14 +254,14 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
         <sc-if value="{{ isMarcos }}" hint-placeholder-val="{{ false }}">
           <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;box-shadow:var(--card-shadow);padding:12px 28px 24px;display:flex;flex-direction:column">
             <sc-for list="{{ marcos }}" as="m" hint-placeholder-count="6">
-              <div style="display:grid;grid-template-columns:44px minmax(0,1fr) 180px 36px;gap:12px;padding:10px 0;border-bottom:1px solid var(--slate-100);align-items:center">
+              <div style="display:grid;grid-template-columns:44px minmax(0,.8fr) minmax(0,1.4fr) 36px;gap:12px;padding:10px 0;border-bottom:1px solid var(--slate-100);align-items:center">
                 <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;text-align:center;padding:3px 0;border-radius:99px;background:var(--blue-50);color:var(--blue-700)">{{ m.k }}</span>
                 <input value="{{ m.n }}" onChange="{{ m.onN }}" style="border-radius:10px;width:100%;padding:9px 0;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:500;color:var(--color-text);outline:none">
-                <input type="date" value="{{ m.d }}" onChange="{{ m.onD }}" style="border-radius:10px;width:100%;padding:9px 10px;border:1px solid var(--slate-200);background:var(--card);font-family:inherit;font-size:14px;outline:none">
+                <span style="font-size:12.5px;color:var(--slate-500);line-height:1.4">{{ m.obj }}</span>
                 <button onClick="{{ m.del }}" style="border-radius:10px;height:36px;border:0;background:transparent;font-size:18px;color:var(--slate-400);cursor:pointer" style-hover="color:var(--blue-600)">×</button>
               </div>
             </sc-for>
-            <button onClick="{{ addMarco }}" style="border-radius:10px;margin-top:16px;align-self:flex-start;padding:9px 14px;background:transparent;border:1px dashed var(--slate-400);font-family:inherit;font-size:13px;cursor:pointer">+ Adicionar marco</button>
+            <button onClick="{{ addMarco }}" style="border-radius:10px;margin-top:16px;align-self:flex-start;padding:9px 14px;background:transparent;border:1px dashed var(--slate-400);font-family:inherit;font-size:13px;cursor:pointer">+ Adicionar fase</button>
           </div>
         </sc-if>
 
@@ -321,7 +333,7 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
               </div>
               <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;box-shadow:var(--card-shadow);padding:10px;overflow:hidden">
                 <div ref="{{ scrollRef }}" style="overflow:auto;max-height:72vh;border-radius:10px">
-                <div ref="{{ planRef }}" onMouseDown="{{ planDown }}" onMouseMove="{{ planMove }}" onMouseUp="{{ planUp }}" onMouseLeave="{{ planUp }}" onDoubleClick="{{ planDbl }}" style="position:relative;width:{{ zoomW }};aspect-ratio:{{ planAR }};cursor:{{ planCursor }};user-select:none;overflow:hidden;background-color:var(--slate-50);background-image:linear-gradient(var(--slate-200) 1px,transparent 1px),linear-gradient(90deg,var(--slate-200) 1px,transparent 1px);background-size:32px 32px">
+                <div data-plan="1" ref="{{ planRef }}" onMouseDown="{{ planDown }}" onMouseMove="{{ planMove }}" onMouseUp="{{ planUp }}" onMouseLeave="{{ planUp }}" onDoubleClick="{{ planDbl }}" style="position:relative;width:{{ zoomW }};aspect-ratio:{{ planAR }};cursor:{{ planCursor }};user-select:none;overflow:hidden;background-color:var(--slate-50);background-image:linear-gradient(var(--slate-200) 1px,transparent 1px),linear-gradient(90deg,var(--slate-200) 1px,transparent 1px);background-size:32px 32px">
                   <sc-if value="{{ hasPlanta }}" hint-placeholder-val="{{ false }}">{{ plantaImg }}</sc-if>
                   <sc-if value="{{ noPlanta }}"><div style="position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--slate-400);pointer-events:none">Sem implantação enviada · envie a planta (JPG/PNG) para demarcar sobre ela</div></sc-if>
                   <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none">
@@ -420,10 +432,13 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
               </div>
             </div>
           </div>
+          <div id="tap-gerais"></div>
         </sc-if>
 
         <sc-if value="{{ isEquip }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:18px">
+            <div id="tap-prem"></div>
+            <h2 style="margin:10px 0 0;font-size:18px;font-weight:800">Equipamentos previstos por zona</h2>
             <sc-if value="{{ temEletrico }}">
               <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;box-shadow:var(--card-shadow);border-left:4px solid #F59E0B;overflow:hidden">
                 <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--slate-100);flex-wrap:wrap">
@@ -508,8 +523,13 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
           </div>
         </sc-if>
 
+        <sc-if value="{{ isComp }}" hint-placeholder-val="{{ false }}">
+          <div id="tap-comp"></div>
+        </sc-if>
+
         <sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:18px">
+          <sc-if value="{{ temPqs }}" hint-placeholder-val="{{ false }}">
           <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;box-shadow:var(--card-shadow);overflow:hidden">
             <div style="padding:14px 20px;border-bottom:1px solid var(--slate-100);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">Perguntas do empreendimento</div>
             <sc-for list="{{ pqs }}" as="q" hint-placeholder-count="6">
@@ -532,6 +552,7 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
               </div>
             </sc-for>
           </div>
+          </sc-if>
           <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;box-shadow:var(--card-shadow);overflow:hidden">
             <div style="display:grid;grid-template-columns:170px 140px minmax(0,1.6fr) 150px;gap:16px;padding:12px 20px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--slate-400);border-bottom:1px solid var(--slate-200)">
               <span>Disciplina</span><span>Zonas</span><span>Projetista</span><span>Contratação</span>
@@ -559,11 +580,13 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
                 </select>
               </div>
             </sc-for>
+            <sc-if value="{{ temAddDisc }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;gap:8px;padding:12px 20px;align-items:center">
               <input list="projSug" value="{{ projNd }}" onChange="{{ onProjNd }}" placeholder="Cadastrar nova disciplina" style="border-radius:10px;flex:1;max-width:340px;padding:8px 10px;border:1px dashed var(--slate-300);font-size:13px;outline:none">
               <datalist id="projSug"><sc-for list="{{ projSug }}" as="o"><option value="{{ o }}"></option></sc-for></datalist>
               <button onClick="{{ addProjNd }}" style="border-radius:10px;padding:8px 14px;background:transparent;border:1px solid var(--slate-200);font-size:13px;font-weight:700;cursor:pointer" style-hover="background:var(--slate-50)">+ Adicionar</button>
             </div>
+            </sc-if>
           </div>
           </div>
         </sc-if>
@@ -694,6 +717,17 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
     </div>
   </sc-if>
 
+  <sc-if value="{{ isBase }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:26px 28px 96px;display:flex;flex-direction:column;gap:18px;max-width:1280px;width:100%">
+      <div>
+        <div style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--blue-600)">Administrador</div>
+        <h1 style="margin:6px 0 6px;font-size:26px;font-weight:800">Base de premissas de projeto</h1>
+        <p style="margin:0;font-size:15px;color:var(--slate-500);max-width:820px">Perguntas de premissas, itens que não podem faltar e link da diretriz, por disciplina. Ao salvar, vira o novo padrão para os próximos TAPs. Os TAPs já emitidos guardam a versão que usaram.</p>
+      </div>
+      <div id="tap-base"></div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ isDoc }}" hint-placeholder-val="{{ false }}">
     <div data-docwrap="1" style="padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px">
       <div data-noprint="1" style="width:100%;max-width:900px;display:flex;gap:10px;align-items:center">
@@ -767,14 +801,14 @@ a{color:var(--color-accent)}a:hover{color:var(--blue-700)}
 const KEY = 'makeit-tap-v5';
 const API = 'api';
 const TEMA_KEY = 'gadens.tema.v1';
-const DASH_URL = 'index.html';
+const DASH_URL = /\.dc\.html$/i.test(decodeURIComponent(location.pathname)) ? 'Dashboard Gadens.dc.html' : 'index.html'; // artefato do Claude x GitHub
 const pad = n => String(n).padStart(2, '0');
 const fmtD = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '';
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clone = o => JSON.parse(JSON.stringify(o));
 const DISC = ["Acústica","Alvenaria Estrutural","Climatização","Contenção de Solos","Elétrica","Estrutura CA","Fundação","Gás","Hidrossanitário","PPCI","SPDA","Telecom","Terraplanagem","Vedação"];
-const DISC_ALL = ["Estrutura CA","Alvenaria Estrutural","Fundação","Contenção","Terraplanagem","Pavimentação","Hidrossanitário","Drenagem","PPCI","SDAI","Elétrico","Lógica","SPDA","Gás","Cobertura","Climatização","Exaustão","Elevadores","Sondagem","Ensaios de Solos","Canteiro de Obras","Est. Edifício Garagem","Castelo d'água","Est. Castelo d'água","Geotecnia","Macrologístico","Ancoragem","Vedação","Pré-lajes","Contrapartida"];
+const DISC_ALL = ["Estrutura CA","Alvenaria Estrutural","Fundação","Contenção","Terraplanagem","Pavimentação","Hidrossanitário","Drenagem","PPCI","SDAI","Elétrico","Lógica","SPDA","Gás","Cobertura","Climatização","Exaustão","Elevadores","Sondagem","Ensaios de Solos","Canteiro de Obras","Est. Edifício Garagem","Castelo d'água","Est. Castelo d'água","Geotecnia","Macrologístico","Ancoragem","Vedação","Pré-lajes","Contrapartida","Concreto Protendido","Telecom"];
 const PO_ALIAS = { "Elétrico":"Elétrica", "Lógica":"Telecom", "Contenção":"Contenção de Solos" };
 const PROJ_BASE = ["Fundação","Terraplanagem","Hidrossanitário","Drenagem","PPCI","Elétrico","Lógica","SPDA","Gás","Cobertura","Elevadores","Sondagem","Ensaios de Solos","Canteiro de Obras","Macrologístico"];
 // [chave, pergunta, depende-de (Sim), resultado quando Sim, chave de quantidade]
@@ -910,17 +944,18 @@ const FG = [
 ];
 const STEPS = [
  { t:"Identificação", d:FG[0].d }, { t:"Produto", d:FG[1].d },
- { t:"Objetivo e restrições", d:"O objetivo é montado automaticamente a partir do Produto. Informe as restrições legais e de engenharia." },
- { t:"Marcos", d:"Entregas de projeto e datas-alvo." },
- { t:"Zonas de construção", d:"Envie a implantação e demarque as zonas. Para cada zona são propostos código, áreas e disciplinas, todos editáveis." },
- { t:"Premissas de Projetos", d:"Premissas por disciplina e equipamentos por zona. Responda às perguntas para registrar as premissas e lançar as previsões automaticamente." },
- { t:"Projetistas", d:"Disciplinas padrão do empreendimento, as definidas nas zonas e as adicionadas pelas perguntas abaixo. Defina o escritório e o status de contratação." },
- { t:"Definição de Soluções e Diretrizes de Projeto", d:"Solução pretendida por disciplina em cada zona, com o link da diretriz de projeto vigente." },
+ { t:"Objetivo", d:"O objetivo é montado automaticamente a partir do Produto. As restrições legais e de engenharia agora estão em Premissas de projeto." },
+ { t:"Marcos de projeto", d:"Fases de projeto contempladas neste TAP, sem datas." },
+ { t:"Zonas de construção", d:"Etapa que define o escopo: demarque as zonas e as disciplinas de cada uma. Inclua abaixo as disciplinas gerais, sem zona. Delas saem as Premissas, a Composição e os Projetistas." },
+ { t:"Premissas de projeto", d:"Perguntas de premissas das disciplinas definidas nas zonas, conforme a base padrão. Abaixo, os equipamentos previstos por zona." },
+ { t:"Composição de projeto", d:"Uma disciplina por vez, em cartões: premissas aplicadas, itens que não podem faltar e diretriz. Role para o lado para mudar de disciplina e marque cada uma como revisada." },
+ { t:"Projetistas", d:"Projetistas das disciplinas definidas nas zonas e das disciplinas gerais. Defina o escritório e o status de contratação." },
  { t:"Revisar e emitir", d:"Confira o resumo e as alterações em relação à revisão vigente antes de emitir." }
 ];
 function blank() {
   return { ident:{}, produto:{}, restr:{ legal:'', legalTxt:'', eng:'', engTxt:'' }, riscos:'', planta:null,
-    marcos:MARCOS.map(m => ({ id:uid(), k:m[0], n:m[1], d:'' })), zonas:[], equip:[], proj:{}, escopo:{}, autor:'', motivo:'' };
+    marcos:MARCOS.map(m => ({ id:uid(), k:m[0], n:m[1].replace(/^Entrega( de)? /, ''), d:'' })), zonas:[], equip:[], proj:{}, escopo:{}, autor:'', motivo:'',
+    modelo:2, discGerais:['Sondagem','Canteiro de Obras'], prem2:{}, comp:{} };
 }
 function seed() {
   const designers = [
@@ -1025,12 +1060,15 @@ class Component extends DCLogic {
       B.forEach(x => { if (!L.some(y => id(y) === id(x))) { const i = S.findIndex(y => id(y) === id(x)); if (i >= 0) S.splice(i, 1); } });
       return S; };
     out.emps = lista('emps', 'id'); out.designers = lista('designers', 'id'); out.ztCustom = lista('ztCustom', 'k'); out.discCustom = lista('discCustom', null);
+    // base de premissas: o objeto inteiro; vale a versão mais nova (local se o admin salvou agora)
+    { const bp = b0.premBase, lp = loc.premBase, sp = srv.premBase; const lv = (lp && lp.versao) || 0, sv = (sp && sp.versao) || 0;
+      const v = J(bp) !== J(lp) && lv >= sv ? lp : sp || lp; if (v) out.premBase = v; }
     const B = b0.drafts || {}, L = loc.drafts || {}, D = Object.assign({}, srv.drafts || {});
     Object.keys(L).forEach(k => { if (J(B[k]) !== J(L[k])) D[k] = L[k]; });
     Object.keys(B).forEach(k => { if (!(k in L)) delete D[k]; });
     out.drafts = D; return out;
   }
-  base(db) { const o = {}; ['emps','designers','drafts','ztCustom','discCustom'].forEach(k => { if (db[k] !== undefined) o[k] = db[k]; }); return o; }
+  base(db) { const o = {}; ['emps','designers','drafts','ztCustom','discCustom','premBase'].forEach(k => { if (db[k] !== undefined) o[k] = db[k]; }); return o; }
   pushBase(db) {
     clearTimeout(this.tSave); this.setState({ sync:'Salvando…' });
     this.tSave = setTimeout(async () => {
@@ -1046,7 +1084,7 @@ class Component extends DCLogic {
           if (!r.ok) throw new Error('gravação ' + r.status);
           this.lastBase = clone(dados);
           // traz para a tela o que outros analistas gravaram, sem mexer no rascunho em edição
-          const cur = clone(this.state.db); ['emps','designers','ztCustom','discCustom'].forEach(k => { if (dados[k] !== undefined) cur[k] = dados[k]; });
+          const cur = clone(this.state.db); ['emps','designers','ztCustom','discCustom','premBase'].forEach(k => { if (dados[k] !== undefined) cur[k] = dados[k]; });
           cur.drafts = Object.assign({}, dados.drafts || {}, this.state.empId && cur.drafts[this.state.empId] ? { [this.state.empId]: cur.drafts[this.state.empId] } : {});
           this.setState({ db:cur, sync:'Salvo no Supabase' });
         } catch (e) { this.setState({ sync:'FALHA AO SALVAR (' + (e && e.message || e) + ')' }); alert('O TAP não foi salvo no servidor (' + (e && e.message || e) + '). Não feche a página e avise o coordenador.'); }
@@ -1143,10 +1181,48 @@ class Component extends DCLogic {
     }).catch(e => alert(e.message));
   }
   alterarRev(t) {
+    if (!t.data || t.data.modelo !== 2) { alert('A Rev. ' + pad(t.rev) + ' foi emitida no modelo antigo do TAP e não pode ser alterada no modelo novo. Para corrigir, emita uma nova revisão (ela já sai no modelo novo).'); return; }
     if (this.state.db.drafts[t.empId] && !window.confirm('Existe um rascunho em aberto deste empreendimento. Ele será substituído pelo conteúdo da Rev. ' + pad(t.rev) + '. Continuar?')) return;
     const db2 = clone(this.state.db); const nd = clone(t.data); nd.autor = t.autor || ''; nd.motivo = t.motivo || '';
     db2.drafts[t.empId] = nd; this.save(db2);
     this.setState({ view:'edit', step:0, editTapId:t.id });
+  }
+  premBase(data) { return (data && data.premSnap) || (window.TapPrem ? TapPrem.baseDe(this.state.db) : { versao:1, discs:[] }); }
+  ordem() { return (a, b) => this.dOrd(a, b); }
+  // Composição de projeto: avisa ao sair com disciplinas sem revisar
+  confirmaSairComp() {
+    const s = this.state, T = window.TapPrem; if (s.view !== 'edit' || s.step !== 6 || !T || !s.db) return true;
+    const d = s.db.drafts[s.empId]; if (!d) return true;
+    const n = T.ativas(d, this.ordem()).length - T.revisadas(d, this.ordem()).length;
+    return n <= 0 || window.confirm('Tem certeza que deseja sair sem revisar a(s) ' + n + ' disciplina(s)?');
+  }
+  irStep(i, forca) { if (i !== this.state.step && !forca && !this.confirmaSairComp()) return; this.setState({ step:i }); }
+  componentDidUpdate() { this.animaEtapa(); this.montarModulos(); }
+  animaEtapa() { const s = this.state, k = s.view + '|' + s.step + '|' + (s.empId || ''); if (this._anim === k) return; this._anim = k;
+    const el = document.querySelector('main[data-scroll]'); if (!el) return;
+    el.classList.remove('snow-pagina'); void el.offsetWidth; el.classList.add('snow-pagina'); const m = document.querySelector('main[data-scroll]'); if (m) m.scrollTop = 0; }
+  montarModulos() {
+    const T = window.TapPrem, s = this.state; if (!T || !s.db) return;
+    const d = s.empId && s.db.drafts[s.empId];
+    if (s.view === 'edit' && d && d.modelo !== 2 && this.mode !== 'erro') { this.setD(x => { const n = T.migrar(x, { projBase: PROJ_BASE }); Object.keys(x).forEach(k => delete x[k]); Object.assign(x, n); }); return; }
+    const base = this.premBase(), adm = this.isAdm();
+    const mount = (id, k, fn) => { const el = document.getElementById(id); if (!el || el.dataset.k === k) return; el.dataset.k = k; try { fn(el); } catch (e) { console.error('[TAP] ' + id, e); el.textContent = 'Erro ao abrir: ' + (e && e.message); } };
+    const kz = d ? JSON.stringify(T.ativas(d)) : '';
+    if (d && s.view === 'edit') {
+      mount('tap-gerais', s.empId + '|g', el => T.montarGerais(el, { d, discs: this.allDisc(), ordem: this.ordem(), set: fn => this.setD(fn),
+        novaDisc: v => this.setD((x, db2) => { db2.discCustom = db2.discCustom || []; if (!DISC_ALL.includes(v) && !db2.discCustom.includes(v)) db2.discCustom.push(v); }) }));
+      mount('tap-prem', s.empId + '|p|' + base.versao + '|' + kz, el => T.montarPremissas(el, { d, base, admin: adm, ordem: this.ordem(), set: fn => this.setD(fn) }));
+      mount('tap-comp', s.empId + '|c|' + base.versao + '|' + kz, el => T.montarComposicao(el, { d, base, admin: adm, ordem: this.ordem(), set: fn => this.setD(fn),
+        concluir: () => this.irStep(7, true),
+        projetista: disc => { const p = d.proj && d.proj[disc]; return p && p.v ? this.desName(p.v) : ''; }, zonas: disc => this.zOf(d, disc).join(', '),
+        itemNaBase: (id, t) => { const nb = clone(base); const bd = nb.discs.find(x => x.id === id); if (!bd) return; bd.checklist = bd.checklist || [];
+          if (!bd.checklist.some(i => i.t === t)) bd.checklist.push({ id: 'c' + uid(), t }); nb.versao = (base.versao || 1) + 1; nb.atualizado = new Date().toISOString();
+          const ss = window.Cofre && Cofre.sessao && Cofre.sessao(); nb.por = (ss && (ss.nome || ss.login)) || ''; const db2 = clone(this.state.db); db2.premBase = nb; this.save(db2);
+          alert('Item incluído na base padrão de ' + bd.nome + ' (versão ' + nb.versao + ').'); } }));
+    }
+    if (s.view === 'base') mount('tap-base', 'b|' + base.versao, el => { const ss = window.Cofre && Cofre.sessao && Cofre.sessao();
+      T.montarBase(el, { base, discs: this.allDisc(), usuario: (ss && (ss.nome || ss.login)) || '',
+        salvar: async nb => { if (this.mode === 'erro') { alert('Sem conexão: a base não foi salva.'); return false; } const db2 = clone(this.state.db); db2.premBase = nb; this.save(db2); return true; } }); });
   }
   taps(empId) { return this.state.db.taps.filter(t => t.empId === empId).sort((a, b) => a.rev - b.rev); }
   last(empId) { const t = this.taps(empId); return t[t.length - 1] || null; }
@@ -1180,7 +1256,8 @@ class Component extends DCLogic {
   allDisc() { const db = this.state.db; return DISC_ALL.concat((db && db.discCustom) || []); }
   dOrd(a, b) { const A = this.allDisc(); const ia = A.indexOf(a), ib = A.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); }
   zDiscs(d) { const o = []; d.zonas.forEach(z => z.di.forEach(x => { if (!o.includes(x)) o.push(x); })); return o.sort((a, b) => this.dOrd(a, b)); }
-  projDiscs(d) { const o = PROJ_BASE.slice(); this.zDiscs(d).concat(d.projExtra || []).forEach(x => { if (!o.includes(x)) o.push(x); }); return o.sort((a, b) => this.dOrd(a, b)); }
+  projDiscs(d) { if (d && d.modelo === 2 && window.TapPrem) return TapPrem.ativas(d, (a, b) => this.dOrd(a, b));
+    const o = PROJ_BASE.slice(); this.zDiscs(d).concat(d.projExtra || []).forEach(x => { if (!o.includes(x)) o.push(x); }); return o.sort((a, b) => this.dOrd(a, b)); }
   zOf(d, disc) { return d.zonas.filter(z => z.di.includes(disc)).map(z => z.code); }
   ESC_PAD = 'A dimensionar pelo projetista';
   escZ(d) {
@@ -1199,6 +1276,7 @@ class Component extends DCLogic {
   }
   flat(d) {
     const o = {}; const put = (k, l, v) => o[k] = { l, v: String(v == null ? '' : v).trim() };
+    if (d.modelo === 2 && window.TapPrem) return this.flat2(d, o, put);
     FG.forEach(g => g.f.forEach(f => put(g.k + '.' + f[0], g.t + ' › ' + f[1], f[2] === 'date' ? fmtD(d[g.k][f[0]]) : d[g.k][f[0]])));
     put('r.l', 'Restrições legais', d.restr.legal + (d.restr.legal === 'Sim' ? ': ' + d.restr.legalTxt : ''));
     put('r.e', 'Restrições de engenharia', d.restr.eng + (d.restr.eng === 'Sim' ? ': ' + d.restr.engTxt : ''));
@@ -1214,7 +1292,20 @@ class Component extends DCLogic {
       put('el.' + z.code + r.disc, 'Diretriz ' + z.code + ' › ' + r.disc, r.link ? 'Link da diretriz definido (ref. ' + (Array.from(r.link).reduce((x, ch) => (x * 31 + ch.charCodeAt(0)) >>> 0, 7) % 46656).toString(36).toUpperCase().padStart(3, '0') + ')' : ''); }));
     return o;
   }
+  flat2(d, o, put) {
+    FG.forEach(g => g.f.forEach(f => put(g.k + '.' + f[0], g.t + ' › ' + f[1], f[2] === 'date' ? fmtD(d[g.k][f[0]]) : d[g.k][f[0]])));
+    put('pl', 'Implantação', d.planta ? 'Imagem #' + (d.planta.length % 99991) : '');
+    d.marcos.forEach(m => put('m.' + m.id, 'Marco de projeto › ' + m.n, 'Contemplado'));
+    d.zonas.forEach(z => put('z.' + z.id, 'Zona ' + z.code + (z.nome ? ' · ' + z.nome : ''), [this.zt(z.t).n, 'Áreas: ' + (z.ar.join(', ') || '—'), 'Disciplinas: ' + (z.di.join(', ') || '—'), z.obs].filter(Boolean).join(' | ')));
+    put('dg', 'Disciplinas gerais (sem zona)', (d.discGerais || []).join(', '));
+    d.equip.forEach(e => put('e.' + e.id, 'Equipamento › ' + (e.cat || '—') + (e.desc ? ' · ' + e.desc : ''), [e.qtd && ('Qtd ' + e.qtd), e.zona && ('Zona ' + e.zona), e.spec, e.status].filter(Boolean).join(' | ')));
+    d.zonas.forEach(z => EQ_Q.forEach(q => { if (z.q && z.q[q[0]]) put('zq.' + z.id + q[0], 'Zona ' + z.code + ' › ' + q[1], z.q[q[0]]); }));
+    TapPrem.flat(d, this.premBase(d), this.ordem(), put);
+    this.projDiscs(d).forEach(x => { const p = d.proj[x]; put('p.' + x, 'Projetista › ' + x, p && p.v ? this.desName(p.v) + ' (' + p.st + ')' : ''); });
+    return o;
+  }
   diff(a, b) {
+    if (b && b.modelo === 2 && a && a.modelo !== 2 && window.TapPrem) a = TapPrem.migrar(a, { projBase: PROJ_BASE }); // compara no mesmo modelo
     const A = this.flat(a), B = this.flat(b), out = [];
     new Set([...Object.keys(A), ...Object.keys(B)]).forEach(k => {
       const va = A[k] ? A[k].v : '', vb = B[k] ? B[k].v : '';
@@ -1232,6 +1323,7 @@ class Component extends DCLogic {
     return out;
   }
   docSections(d) {
+    if (d.modelo === 2 && window.TapPrem) return this.docSections2(d);
     const S = []; let n = 0;
     const tbl = (t, cols, rows, note) => ({ t, note: note || '', isTable:true, cols, rows, empty: rows.length === 0 });
     FG.forEach(g => S.push({ t:(++n) + '. ' + g.t, isKv:true, items: g.f.map(f => ({ l:f[1], v:(f[2] === 'date' ? fmtD(d[g.k][f[0]]) : d[g.k][f[0]]) || '—' })) }));
@@ -1265,6 +1357,37 @@ class Component extends DCLogic {
     return S;
   }
 
+  docSections2(d) {
+    const S = []; let n = 0, base = this.premBase(d), T = window.TapPrem;
+    const tbl = (t, cols, rows, note) => ({ t, note: note || '', isTable:true, cols, rows, empty: rows.length === 0 });
+    const lnk = u => /^https?:\/\//i.test(u || '') ? React.createElement('a', { href:u, target:'_blank', rel:'noopener', style:{ color:'#1D4ED8', fontWeight:700, textDecoration:'underline' } }, 'Acesse a diretriz de projeto aqui') : 'Não vinculada';
+    FG.forEach(g => S.push({ t:(++n) + '. ' + g.t, isKv:true, items: g.f.map(f => ({ l:f[1], v:(f[2] === 'date' ? fmtD(d[g.k][f[0]]) : d[g.k][f[0]]) || '—' })) }));
+    S.push({ t:(++n) + '. Objetivo', isText:true, items:[{ l:'Objetivo do projeto', v:this.objetivo(d) }] });
+    S.push(tbl((++n) + '. Marcos de projeto', ['Fase','Objetivo da fase'], d.marcos.map(m => { const P = PHASES.find(p => p.k === m.k); return [(m.k ? m.k + ' · ' : '') + m.n, P ? P.obj : '—']; })));
+    S.push({ t:(++n) + '. Zonas de construção', isPlan:true, note:'', hasImg: !!d.planta, imgEl: d.planta ? React.createElement('img', { src:d.planta, alt:'Implantação', style:{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'fill' } }) : null, ar: d.plantaAR || 1.6,
+      zs: d.zonas.map(z => { const p = this.getPts(z); return { code:z.code, pts:this.ptsStr(p), l:Math.min(...p.map(q => q[0])) + '%', tp:Math.min(...p.map(q => q[1])) + '%', c:this.zc(z), fill:this.zc(z) + '22' }; }) });
+    S.push(tbl('', ['Código','Zona','Tipo','Áreas','Disciplinas'], d.zonas.map(z => [this.sig(d) + '-' + z.code, z.nome || '—', this.zt(z.t).n, z.ar.join(', ') || '—', z.di.join(', ') || '—']),
+      (d.discGerais || []).length ? 'Disciplinas gerais do empreendimento (sem zona): ' + d.discGerais.join(', ') + '.' : ''));
+    const G = T.gerais(d, base, this.ordem());
+    S.push(tbl((++n) + '. Premissas gerais e restrições', ['Premissa','Definição'], G.rows, G.avisos.length ? 'Atenção: ' + G.avisos.join(' · ') : ''));
+    { const en = ++n, gz = {}; d.equip.forEach(e => { const k = e.zona || ''; (gz[k] = gz[k] || []).push(e); });
+      const ks = d.zonas.map(z => z.code).filter(c => gz[c]).concat(Object.keys(gz).filter(k => !d.zonas.some(z => z.code === k)));
+      S.push({ t:en + '. Equipamentos previstos', note: ks.length ? '' : 'Nenhum equipamento cadastrado.' });
+      ks.forEach((k, i) => { const z = d.zonas.find(x => x.code === k);
+        S.push(tbl(en + '.' + (i + 1) + ' ' + (z ? this.sig(d) + '-' + z.code + (z.nome ? ' · ' + z.nome : '') : k ? 'Zona ' + k : 'Sem zona definida'),
+          ['Equipamento','Descrição','Qtd','Especificação','Status'], gz[k].map(e => [e.cat || '—', e.desc || '—', e.qtd || '—', e.spec || '—', e.status]))); }); }
+    const en = ++n;
+    S.push({ t:en + '. Composição de projeto', note:'Por disciplina: premissas de projeto, itens que não podem faltar e diretriz vigente. Base de premissas v' + (base.versao || 1) + '.' });
+    T.composicao(d, base, this.ordem()).forEach((c, i) => { const pj = d.proj[c.nome];
+      const rows = c.prem.map(p => ['Premissa', p.q, p.r]).concat(c.itens.filter(x => x.on).map(x => ['Item obrigatório', x.t, x.origem]));
+      rows.push(['Diretriz', 'Diretriz de projeto', lnk(c.link)]);
+      if (c.obs) rows.push(['Observações', 'Observações da disciplina', c.obs]);
+      const off = c.itens.filter(x => !x.on).map(x => x.t);
+      const nota = [c.avisos.length ? 'Atenção: ' + c.avisos.join(' · ') : '', off.length ? 'Não se aplica a este empreendimento: ' + off.join('; ') + '.' : ''].filter(Boolean).join(' ');
+      S.push(tbl(en + '.' + (i + 1) + ' ' + c.nome + ' · Projetista: ' + (pj && pj.v ? this.desName(pj.v) : 'A definir') + ' · Zonas: ' + (this.zOf(d, c.nome).join(', ') || 'Geral'), ['Tipo','Descrição','Definição'], rows, nota)); });
+    S.push(tbl((++n) + '. Projetistas', ['Disciplina','Projetista','Zonas','Contratação'], this.projDiscs(d).map(x => { const p = d.proj[x] || {}; return [x, p.v ? this.desName(p.v) : 'A definir', this.zOf(d, x).join(', ') || 'Geral', p.st || 'A contratar']; })));
+    return S;
+  }
   getPts(z) { if (z.pts && z.pts.length) return z.pts; const r = z.r || { x:0, y:0, w:5, h:5 }; return [[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]]; }
   ptsStr(p) { return p.map(q => q[0] + ',' + q[1]).join(' '); }
   closePoly() { const P = (this.state.poly || []).filter((q, i, a) => i === 0 || Math.hypot(q[0] - a[i - 1][0], q[1] - a[i - 1][1]) > 0.6);
@@ -1274,7 +1397,8 @@ class Component extends DCLogic {
       const nn = (nums.length ? Math.max(...nums) : 0) + 1;
       x.zonas.push({ id, t:tipo, code:tipo + '-' + pad(nn), nome: T.n + (tipo === 'TOR' ? ' ' + String.fromCharCode(64 + nn) : nn > 1 ? ' ' + nn : ''), pts, ar:T.ar.slice(), di:T.di.slice(), obs:'' }); });
     this.setState({ zSel:id, zTipo:null }); }
-  pt(e) { const el = this.planRef.current; if (!el) return { x:0, y:0 }; const r = el.getBoundingClientRect(); const c = v => Math.max(0, Math.min(100, Math.round(v * 10) / 10));
+  pt(e) { // localiza a planta pelo próprio evento (o ref do React não funciona em todos os ambientes, ex.: artefato do Claude)
+    const t = e && e.target, el = (t && t.closest && t.closest('[data-plan]')) || (e && e.currentTarget && e.currentTarget.closest && e.currentTarget.closest('[data-plan]')) || this.planRef.current || document.querySelector('[data-plan]'); if (!el) return { x:0, y:0 }; const r = el.getBoundingClientRect(); const c = v => Math.max(0, Math.min(100, Math.round(v * 10) / 10));
     return { x: c((e.clientX - r.left) / r.width * 100), y: c((e.clientY - r.top) / r.height * 100) }; }
   upload(e) {
     const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -1391,11 +1515,12 @@ class Component extends DCLogic {
   }
   renderVals() {
     const v = this.rv0(); const s = this.state, db = s.db; const nav = [];
-    const item = (label, active, go, mark, num) => nav.push({ label, isHead:false, isActive:!!active, isIdle:!active, go, mark: mark == null ? '' : String(mark), hasMark: mark != null && mark !== '', num: num || '', hasNum: !!num });
+    const item = (label, active, go0, mark, num) => { const go = num ? go0 : () => { if (this.confirmaSairComp()) go0(); }; nav.push({ label, isHead:false, isActive:!!active, isIdle:!active, go, mark: mark == null ? '' : String(mark), hasMark: mark != null && mark !== '', num: num || '', hasNum: !!num }); };
     const head = l => nav.push({ label:l, isHead:true, isActive:false, isIdle:false, hasMark:false, hasNum:false, mark:'', num:'' });
     if (db) {
       item('← Dashboard', false, () => { location.href = DASH_URL; }, null);
       item('Termo de Abertura de Projeto (TAP)', s.view === 'home', () => this.setState({ view:'home', empId:null }), db.emps.length);
+      if (this.isAdm()) item('Base de premissas', s.view === 'base', () => this.setState({ view:'base', empId:null }), window.TapPrem ? 'v' + this.premBase().versao : null);
       const emp = s.empId && db.emps.find(e => e.id === s.empId);
       if (emp) {
         head(emp.sigla ? emp.sigla + ' · ' + emp.nome : emp.nome);
@@ -1416,11 +1541,12 @@ class Component extends DCLogic {
   }
   rv0() {
     const s = this.state, db = s.db;
-    const base = { isHome:false, isEmp:false, isEdit:false, isDoc:false, crumb:'', editandoRev:false, editandoTxt:'', cancelarAlteracao:() => {} };
+    const base = { isHome:false, isEmp:false, isEdit:false, isDoc:false, isBase:false, crumb:'', editandoRev:false, editandoTxt:'', cancelarAlteracao:() => {} };
     const goHome = () => this.setState({ view:'home', empId:null });
     if (!db) return { ...base, isHome:true, goHome, emps:[], noEmps:false };
     base.goHome = goHome;
 
+    if (s.view === 'base') return { ...base, isBase:true, crumb:'Base de premissas · somente administrador' };
     if (s.view === 'home') {
       const q = s.q.toLowerCase();
       const emps = db.emps.map(e => {
@@ -1434,7 +1560,7 @@ class Component extends DCLogic {
 
     const emp = db.emps.find(e => e.id === s.empId);
     const taps = this.taps(s.empId), last = taps[taps.length - 1] || null;
-    const openEditor = () => { if (!db.drafts[s.empId]) { const db2 = clone(db); const nd = clone(last.data); nd.autor = ''; nd.motivo = ''; db2.drafts[s.empId] = nd; this.save(db2); } this.setState({ view:'edit', step:0 }); };
+    const openEditor = () => { if (!db.drafts[s.empId]) { const db2 = clone(db); const nd = window.TapPrem ? TapPrem.migrar(last.data, { projBase: PROJ_BASE }) : clone(last.data); delete nd.premSnap; Object.keys(nd.comp || {}).forEach(k => { delete nd.comp[k].rev; }); nd.autor = ''; nd.motivo = ''; db2.drafts[s.empId] = nd; this.save(db2); } this.setState({ view:'edit', step:0 }); };
 
     if (s.view === 'emp') {
       const revs = taps.slice().reverse().map(t => {
@@ -1481,13 +1607,14 @@ class Component extends DCLogic {
       cancelarAlteracao: () => { const db2 = clone(db); delete db2.drafts[s.empId]; this.save(db2); this.setState({ view:'emp', editTapId:null }); } };
     const sg = this.sig(d);
     const zd = this.zDiscs(d);
-    const counts = [null, null, null, d.marcos.filter(m => m.d).length + '/' + d.marcos.length, d.zonas.length || '', d.equip.length || '', this.projDiscs(d).length, null, null];
-    const steps = STEPS.map((x, i) => ({ n:pad(i + 1), t:x.t, active:i === step, idle:i !== step, count:counts[i] == null ? '' : String(counts[i]), go: () => this.setState({ step:i }) }));
+    const pb = this.premBase(), ctP = window.TapPrem ? TapPrem.contagem(d, pb, this.ordem()) : { ok:0, tot:0 }, pendP = window.TapPrem ? TapPrem.pendentes(d, pb, this.ordem()) : [];
+    const counts = [null, null, null, d.marcos.length, d.zonas.length || '', ctP.ok + '/' + ctP.tot, (window.TapPrem ? TapPrem.revisadas(d, this.ordem()).length : 0) + '/' + this.projDiscs(d).length, this.projDiscs(d).filter(x => d.proj[x] && d.proj[x].v).length + '/' + this.projDiscs(d).length, null];
+    const steps = STEPS.map((x, i) => ({ n:pad(i + 1), t:x.t, active:i === step, idle:i !== step, count:counts[i] == null ? '' : String(counts[i]), go: () => this.irStep(i) }));
     const v = { ...base, ...extraEdit, isEdit:true, crumb: emp.nome, steps, cur:{ n:pad(step + 1), tot:pad(STEPS.length), t:STEPS[step].t, d:STEPS[step].d },
       ed:{ title: d.ident.nome || 'Novo empreendimento', revLabel: 'Rascunho da Rev. ' + pad(nextRev) + (last ? ' · base Rev. ' + pad(last.rev) : ''), nextRev:'Rev. ' + pad(nextRev) },
-      prev: () => this.setState({ step: Math.max(0, step - 1) }), next: () => this.setState({ step: Math.min(LAST, step + 1) }),
+      prev: () => this.irStep(Math.max(0, step - 1)), next: () => this.irStep(Math.min(LAST, step + 1)),
       hasNext: step < LAST, nextT: STEPS[Math.min(LAST, step + 1)].t,
-      isFields: step <= 1, isObj: step === 2, isMarcos: step === 3, isZonas: step === 4, isEquip: step === 5, isProj: step === 6, isEscopo: step === 7, isReview: step === LAST };
+      isFields: step <= 1, isObj: step === 2, isMarcos: step === 3, isZonas: step === 4, isEquip: step === 5, isComp: step === 6, isProj: step === 7, isEscopo: false, isReview: step === LAST };
 
     if (step <= 1) {
       const g = FG[step];
@@ -1497,17 +1624,17 @@ class Component extends DCLogic {
     }
     if (step === 2) {
       v.objTxt = this.objetivo(d);
-      v.restr = [['legal','legalTxt','Temos restrições legais?','Quais? Ex.: zoneamento, recuos, gabarito, APP, tombamento…'],['eng','engTxt','Temos restrições de engenharia?','Quais? Ex.: solo, lençol freático, divisas, redes existentes…']].map(r => ({
+      v.restr = []; if (0) v.restr = [['legal','legalTxt','Temos restrições legais?','Quais? Ex.: zoneamento, recuos, gabarito, APP, tombamento…'],['eng','engTxt','Temos restrições de engenharia?','Quais? Ex.: solo, lençol freático, divisas, redes existentes…']].map(r => ({
         l:r[2], ph:r[3], txt:d.restr[r[1]] || '', sim: d.restr[r[0]] === 'Sim', nao: d.restr[r[0]] === 'Não', simOff: d.restr[r[0]] !== 'Sim', naoOff: d.restr[r[0]] !== 'Não',
         setSim: () => this.setD(x => x.restr[r[0]] = 'Sim'), setNao: () => this.setD(x => x.restr[r[0]] = 'Não'),
         onTxt: e => { const val = e.target.value; this.setD(x => x.restr[r[1]] = val); } }));
     }
     if (step === 3) {
-      v.marcos = d.marcos.map((m, i) => ({ n:m.n, d:m.d, k:m.k || '—',
+      v.marcos = d.marcos.map((m, i) => ({ n:m.n, d:m.d, k:m.k || '—', obj: (PHASES.find(p => p.k === m.k) || {}).obj || 'Fase adicional',
         onN: e => { const val = e.target.value; this.setD(x => x.marcos[i].n = val); },
         onD: e => { const val = e.target.value; this.setD(x => x.marcos[i].d = val); },
         del: () => this.setD(x => x.marcos.splice(i, 1)) }));
-      v.addMarco = () => this.setD(x => x.marcos.push({ id:uid(), k:'', n:'Novo marco', d:'' }));
+      v.addMarco = () => this.setD(x => x.marcos.push({ id:uid(), k:'', n:'Nova fase de projeto', d:'' }));
     }
     if (step === 4) this.zonasVals(v, d, sg);
     if (step === 5) {
@@ -1529,8 +1656,7 @@ class Component extends DCLogic {
       const codes = d.zonas.map(z => z.code); const loose = d.equip.filter(e => !codes.includes(e.zona)).map(row);
       groups.push({ code:'GERAL', nome:'Sem zona / geral', c:'#94A3B8', items:loose, has: loose.length > 0, none: loose.length === 0, qs:[], nAns:'', add: () => this.setD(x => x.equip.push({ id:uid(), cat:'', desc:'', qtd:'1', zona:'', spec:'', status:'Previsto' })) });
       v.eqGroups = groups; v.noZonasEq = d.zonas.length === 0;
-      const temEle = this.projDiscs(d).includes('Elétrico');
-      v.temEletrico = temEle; v.semEletrico = !temEle;
+      v.temEletrico = false; v.semEletrico = false;
       const pe = (d.prem && d.prem.ele) || {};
       const vis = PREM_ELE.filter(q => !q[2] || pe[q[2]] === 'Sim');
       v.elQs = vis.map(q => { const a = pe[q[0]] || '';
@@ -1543,8 +1669,8 @@ class Component extends DCLogic {
       });
       v.elAns = vis.filter(q => pe[q[0]]).length + '/' + vis.length;
     }
-    if (step === 6) {
-      v.projStatus = PJ_ST; v.noProj = false;
+    if (step === 7) {
+      v.projStatus = PJ_ST; v.noProj = false; v.temPqs = false; v.temAddDisc = false;
       const extra = d.projExtra || [];
       const pd = this.projDiscs(d);
       v.pqs = PROJ_Q.map(q => { const a = (d.pq || {})[q[0]] || '';
@@ -1564,7 +1690,7 @@ class Component extends DCLogic {
           this.setD((x, db2) => { db2.designers.push({ id, n:name, d:[disc] }); x.proj[disc] = { v:id, st:p.st || 'Contratado' }; });
           const nd = { ...s.newDes }; delete nd[disc]; this.setState({ newDes:nd }); };
         const zon = this.zOf(d, disc).join(', '); const base = PROJ_BASE.includes(disc), ex = extra.includes(disc) && !base && !zon;
-        return { disc, zonas: zon || (base ? 'Padrão' : 'Adicionada'), canRm: ex, rm: () => this.setD(x => { x.projExtra = (x.projExtra || []).filter(q => q !== disc); }), v:p.v, st:p.st, opts, isNew, notNew:!isNew, newName: s.newDes[disc] || '',
+        return { disc, zonas: zon || 'Geral', canRm: false, rm: () => this.setD(x => { x.projExtra = (x.projExtra || []).filter(q => q !== disc); }), v:p.v, st:p.st, opts, isNew, notNew:!isNew, newName: s.newDes[disc] || '',
           onSel: e => { const val = e.target.value; if (val === '__new') { this.setState({ newDes:{ ...s.newDes, [disc]:'' } }); return; } this.setD(x => x.proj[disc] = { v:val, st:p.st }); },
           onSt: e => { const val = e.target.value; this.setD(x => x.proj[disc] = { v:p.v, st:val }); },
           onNew: e => this.setState({ newDes:{ ...s.newDes, [disc]:e.target.value } }),
@@ -1572,7 +1698,7 @@ class Component extends DCLogic {
           cancel: () => { const nd = { ...s.newDes }; delete nd[disc]; this.setState({ newDes:nd }); } };
       });
     }
-    if (step === 7) {
+    if (false) {
       const zs = this.escZ(d);
       const upd = (code, disc, k, val) => this.setD(x => { x.escZona = x.escZona || {}; x.escZona[code] = x.escZona[code] || {};
         const c = x.escZona[code][disc] = x.escZona[code][disc] || {}; c[k] = val; });
@@ -1605,20 +1731,23 @@ class Component extends DCLogic {
       const projC = pdl.filter(x => d.proj[x] && d.proj[x].st === 'Contratado' && d.proj[x].v).length;
       const entN = d.marcos.reduce((a, m) => a + this.escRows(d, m).filter(r => r.on).length, 0);
       const go = i => () => this.setState({ step:i });
+      const comp = window.TapPrem ? TapPrem.composicao(d, pb, this.ordem()) : [];
       v.summary = [
         { t:'Identificação', v: identFill + '/' + FG[0].f.length, sub:'campos preenchidos', go:go(0) },
         { t:'Produto', v: prodFill + '/' + FG[1].f.length, sub: d.produto.unidade || 'unidade não definida', go:go(1) },
-        { t:'Marcos', v: d.marcos.filter(m => m.d).length + '/' + d.marcos.length, sub:'com data', go:go(3) },
-        { t:'Zonas', v: String(d.zonas.length), sub: d.zonas.map(z => z.code).join(', ') || 'nenhuma', go:go(4) },
+        { t:'Marcos de projeto', v: String(d.marcos.length), sub: d.marcos.map(m => m.k || m.n).join(' · ') || 'nenhum', go:go(3) },
+        { t:'Zonas', v: String(d.zonas.length), sub: this.projDiscs(d).length + ' disciplinas no escopo', go:go(4) },
+        { t:'Premissas', v: ctP.ok + '/' + ctP.tot, sub: pendP.length ? pendP.length + ' obrigatória(s) pendente(s)' : 'obrigatórias completas', go:go(5) },
         { t:'Equipamentos', v: String(d.equip.reduce((a, e) => a + (parseInt(e.qtd, 10) || 0), 0)), sub: d.equip.length + ' itens na lista', go:go(5) },
-        { t:'Projetistas', v: projN + '/' + pdl.length, sub: projC + ' contratados', go:go(6) },
-        { t:'Entregas', v: String(entN), sub:'em ' + d.marcos.length + ' marcos', go:go(7) }
+        { t:'Composição', v: String(comp.reduce((a, c) => a + c.itens.filter(i => i.on).length, 0)), sub:'itens obrigatórios · ' + comp.filter(c => /^https?:/i.test(c.link)).length + '/' + comp.length + ' com diretriz', go:go(6) },
+        { t:'Projetistas', v: projN + '/' + pdl.length, sub: projC + ' contratados', go:go(7) }
       ];
       const dif = last ? this.diff(last.data, d) : [];
       let why = '';
       if (!d.ident.nome) why = 'Informe o nome do empreendimento.';
       else if (!d.ident.sigla) why = 'Informe a sigla do empreendimento.';
       else if (!d.produto.unidade) why = 'Selecione a unidade de negócio.';
+      else if (pendP.length) why = 'Responda as premissas obrigatórias (' + pendP.length + '): ' + pendP.slice(0, 3).map(p => p.disc + ' › ' + p.q).join('; ') + (pendP.length > 3 ? '…' : '');
       else if (!(d.autor || '').trim()) why = 'Informe quem elaborou.';
       else if (!tEdit && last && !dif.length) why = 'Nenhuma alteração em relação à Rev. ' + pad(last.rev) + '.';
       else if (last && !(d.motivo || '').trim()) why = 'Descreva o motivo da revisão.';
@@ -1636,6 +1765,7 @@ class Component extends DCLogic {
       v.generate = () => {
         if (this.mode !== 'supabase' && this.mode !== 'server') { alert('Sem conexão com o servidor: o TAP não pode ser emitido agora. Recarregue a página e, se continuar, avise o coordenador.'); return; }
         const db2 = clone(db); const data = clone(d); const autor = data.autor, motivo = data.motivo || 'Emissão inicial';
+        data.premSnap = clone(this.premBase()); // o TAP emitido guarda a versão da base usada
         data.autor = ''; data.motivo = '';
         if (tEdit && this.isAdm()) {
           const t2 = Object.assign({}, tEdit, { data, autor, motivo, alterado: today() });

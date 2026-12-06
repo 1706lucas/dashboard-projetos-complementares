@@ -9,8 +9,8 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   /* SnowUI Design System · modo claro */
@@ -72,11 +72,28 @@ button:active{transform:scale(.98)}
 @keyframes snow-deslizar{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes snow-fade{from{opacity:0}to{opacity:1}}
 @keyframes snow-modal{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.snow-pagina{animation:snow-deslizar var(--mov) var(--mov-curva) both}
+.snow-pagina{animation:snow-entra 450ms var(--mov-curva) both}
+/* R41: transição entre páginas — sai para a esquerda, entra deslizando e os blocos sobem em sequência */
+@keyframes snow-entra{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes snow-sai{to{opacity:0;transform:translateX(-18px)}}
+@keyframes snow-sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.snow-sai{animation:snow-sai 180ms ease both;pointer-events:none}
+.snow-pagina section>*{animation:snow-sobe 500ms var(--mov-curva) both}
+.snow-pagina section>*:nth-child(1){animation-delay:60ms}.snow-pagina section>*:nth-child(2){animation-delay:110ms}.snow-pagina section>*:nth-child(3){animation-delay:160ms}
+.snow-pagina section>*:nth-child(4){animation-delay:210ms}.snow-pagina section>*:nth-child(5){animation-delay:260ms}.snow-pagina section>*:nth-child(n+6){animation-delay:300ms}
+/* R41: seletor deslizante (menu lateral, unidade de negócio e subabas) */
+[data-pilula]{position:relative}
+[data-pilula]>button{position:relative;z-index:1}
+[data-pilula].pil-ok>button[data-on="1"]{background:transparent!important;box-shadow:none!important}
+.pilula{position:absolute;z-index:0;left:0;top:0;pointer-events:none;border-radius:10px;opacity:0;transition:transform 380ms cubic-bezier(.22,.8,.24,1),width 380ms cubic-bezier(.22,.8,.24,1),height 380ms cubic-bezier(.22,.8,.24,1),opacity 120ms}
+.pilula.h{background:var(--card);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.pilula.v{background:var(--blue-50);border-radius:12px}
+.pilula.v::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:3px;border-radius:3px;background:var(--blue-600)}
 [style*="position: fixed"][style*="inset: 0"]{animation:snow-fade 180ms ease-out both}
 [style*="position: fixed"][style*="inset: 0"]>*{animation:snow-modal 200ms var(--mov-curva) both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="data/layout.js"></script>
 <script src="data/cofre.js"></script>
 </helmet>
 
@@ -109,50 +126,31 @@ button:active{transform:scale(.98)}
   </div>
 </sc-if>
 
-<div style="display:flex;height:100vh;overflow:hidden;background:var(--color-surface);color:var(--color-text);font-family:var(--font-body)">
+<div class="r42-quadro" style="display:flex;height:100vh;overflow:hidden;background:var(--color-surface);color:var(--color-text);font-family:var(--font-body)">
 
   <aside style="width:224px;flex-shrink:0;background:var(--card);border-right:1px solid var(--slate-200);display:flex;flex-direction:column">
-    <div style="padding:20px;border-bottom:1px solid var(--slate-100);display:flex;align-items:center;gap:11px">
-      {{ logo }}
-      <div>
-        <div style="font-family:var(--font-heading);font-weight:900;font-size:12px;line-height:1.1">Grupo Gadens</div>
-        <div style="font-size:9px;color:var(--slate-400);margin-top:3px;line-height:1.25">Gestão de Projetos Complementares</div>
-      </div>
+    <div class="r42-perfil">
+      <div class="r42-av">{{ usuIniciais }}<i style="{{ avBadgeStyle }}">{{ avBadge }}</i></div>
+      <div class="r42-nome">{{ usuNomeCurto }}</div>
+      <div class="r42-sub">{{ usuPerfil }} · Projetos Complementares</div>
     </div>
-    <nav style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 12px;overflow-y:auto">
+    <nav data-pilula="v" style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 12px;overflow-y:auto">
       <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
-        <button onClick="{{ n.go }}" style="{{ n.style }}">
+        <button onClick="{{ n.go }}" data-on="{{ n.on }}" style="{{ n.style }}">
           <span>{{ n.label }}</span>
           <span style="{{ n.markStyle }}">{{ n.mark }}</span>
         </button>
       </sc-for>
     </nav>
-    <sc-if value="{{ temSessao }}" hint-placeholder-val="{{ false }}">
-      <div style="padding:12px 16px;border-top:1px solid var(--slate-100);display:flex;align-items:center;gap:10px">
-        <div style="width:30px;height:30px;border-radius:99px;flex-shrink:0;background:var(--blue-50);color:var(--blue-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-weight:900;font-size:12px">{{ usuIniciais }}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ usuNome }}</div>
-          <div style="font-size:10px;color:var(--slate-400)">{{ usuPerfil }}</div>
-        </div>
-        <button onClick="{{ sair }}" style="cursor:pointer;border:1px solid var(--slate-200);background:var(--card);border-radius:9px;padding:5px 9px;font-size:11px;font-weight:700;color:var(--slate-600)">Sair</button>
-      </div>
-    </sc-if>
-    <div style="padding:14px 12px;border-top:1px solid var(--slate-100);display:flex;flex-direction:column;gap:8px">
-      <span style="font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--slate-400);padding:0 4px">Tema</span>
-      <div style="display:flex;gap:4px;background:var(--slate-100);border-radius:11px;padding:4px">
-        <sc-for list="{{ temaOpts }}" as="t" hint-placeholder-count="2">
-          <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
-        </sc-for>
-      </div>
+    <div class="r42-tema">
+      <div class="seg"><sc-for list="{{ temaOpts }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.go }}" data-on="{{ t.on }}">{{ t.label }}</button></sc-for></div>
+      <div class="cores"><span>Cor do perfil</span><sc-for list="{{ corOpts }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.go }}" data-on="{{ c.on }}" title="{{ c.nome }}" aria-label="{{ c.nome }}" style="{{ c.style }}"></button></sc-for></div>
     </div>
-    <div style="padding:12px 20px;border-top:1px solid var(--slate-100);display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--slate-400)">
-      <span>Base {{ geradoEm }}</span>
-      <span class="mono">{{ versao }}</span>
-    </div>
+    <div class="r42-rodape"><span>Base {{ geradoEm }} · <span class="mono">{{ versao }}</span></span><sc-if value="{{ temSessao }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sair }}">Sair ↗</button></sc-if></div>
   </aside>
 
   <main style="flex:1;min-width:0;overflow-y:auto">
-    <div style="padding:26px 28px 64px;display:flex;flex-direction:column;gap:22px;max-width:1560px">
+    <div data-pasta-corpo="1" style="padding:26px 28px 64px;display:flex;flex-direction:column;gap:22px;max-width:1560px">
       <sc-if value="{{ baseVelha }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:13px;font-weight:700">
           <span>{{ baseVelhaTxt }}</span>
@@ -170,9 +168,9 @@ button:active{transform:scale(.98)}
         <h1 style="font-size:26px">{{ pageTitle }}</h1>
         <p style="margin:4px 0 0;font-size:14px;color:var(--slate-400)">{{ pageSub }}</p>
         <sc-if value="{{ temSubTabs }}" hint-placeholder-val="{{ false }}">
-          <div style="display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--slate-100);border-radius:12px;padding:4px;margin-top:14px">
+          <div data-pasta="1">
             <sc-for list="{{ subTabs }}" as="s" hint-placeholder-count="2">
-              <button onClick="{{ s.go }}" style="{{ s.style }}">{{ s.label }}</button>
+              <button onClick="{{ s.go }}" data-on="{{ s.on }}" style="{{ s.style }}">{{ s.label }}</button>
             </sc-for>
           </div>
         </sc-if>
@@ -182,9 +180,9 @@ button:active{transform:scale(.98)}
         <section style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end">
           <div style="display:flex;flex-direction:column;gap:6px">
             <span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">Unidade de negócio</span>
-            <div style="display:flex;gap:4px;background:var(--slate-100);border-radius:12px;padding:4px">
+            <div data-pilula="h" style="display:flex;gap:4px;background:var(--slate-100);border-radius:12px;padding:4px">
               <sc-for list="{{ buOpts }}" as="b" hint-placeholder-count="3">
-                <button onClick="{{ b.go }}" style="{{ b.style }}">{{ b.label }}</button>
+                <button onClick="{{ b.go }}" data-on="{{ b.on }}" style="{{ b.style }}">{{ b.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -2645,6 +2643,10 @@ class Component extends DCLogic {
       lgErroStyle: st.lgErro ? "margin:0;font-size:12.5px;padding:10px 12px;border-radius:11px;background:#FEF2F2;color:#991B1B" : "display:none",
       lgBtnLabel: st.lgBusy ? "Verificando…" : "Entrar",
       lgBtnStyle: "height:44px;cursor:pointer;border:0;border-radius:12px;font-family:var(--font-heading);font-weight:800;font-size:14px;color:#fff;background:" + (st.lgBusy ? "var(--slate-400)" : "var(--blue-600)"),
+      corOpts: this.CORES.map(c => ({ nome: c[1], on: this.corAtual() === c[0] ? "1" : "0", style: "background:" + c[0], go: () => this.setCor(c[0]) })),
+      usuNomeCurto: s ? String(s.nome || s.login || "").split(" ")[0] : "Visitante",
+      avBadge: (() => { const d0 = st.data, C = d0 && d0.criticas; const n = C ? C.itens.filter(t => /EM ATRASO/i.test(t.status)).length : 0; return n ? String(n) : ""; })(),
+      avBadgeStyle: (st.data && st.data.criticas && st.data.criticas.itens.some(t => /EM ATRASO/i.test(t.status))) ? "" : "display:none",
       temSessao: !!s, usuNome: s ? s.nome : "", usuPerfil: s ? (s.perfil === "admin" ? "Administrador" : "Leitura") : "", usuIniciais: nomeIni || "?",
       sair: () => { if (window.Cofre) window.Cofre.sair(); window.location.reload(); },
       usuResumo: (st.usuarios || []).length + " usuário(s) · " + (st.usuarios || []).filter(u => u.perfil === "admin").length + " administrador(es)",
@@ -2681,6 +2683,7 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
+    window.addEventListener("resize", () => { clearTimeout(this._pilT); this._pilT = setTimeout(() => this.pilulas(), 120); });
     if (/^#estouro=/.test(location.hash)) this.setState({ page: "Lançamento Financeiro" });
     this.iniciar();
     try { const raw = localStorage.getItem(this.SKEY); if (raw) this.setState({ semanal: JSON.parse(raw) }); } catch (e) { /* ignora */ }
@@ -2718,7 +2721,14 @@ class Component extends DCLogic {
   aplicaTema(t) {
     const el = document.documentElement;
     if (t === "escuro") el.setAttribute("data-tema", "escuro"); else el.removeAttribute("data-tema");
+    this.aplicaCor();
   }
+  // R42: cor do perfil — cada login guarda a sua, ao lado do tema claro/escuro
+  // R42b: cor do perfil e moldura ficam no módulo data/layout.js (mesmo comportamento na TAP)
+  get CORES() { return (window.GadensLayout && window.GadensLayout.CORES) || [["#4F7CF7", "Original"]]; }
+  corAtual() { return this.state.cor || (window.GadensLayout ? window.GadensLayout.cor() : "#4F7CF7"); }
+  setCor(c) { if (window.GadensLayout) window.GadensLayout.setCor(c); this.setState({ cor: c }); }
+  aplicaCor(c) { if (window.GadensLayout) window.GadensLayout.aplicar(c || this.corAtual()); }
   setTema(t) {
     this.setState({ tema: t });
     this.aplicaTema(t);
@@ -2727,11 +2737,76 @@ class Component extends DCLogic {
   animaPagina() {
     const chave = (this.state.page || "") + "|" + (this.state.subPage || "");
     if (this._pgAnim === chave) return; this._pgAnim = chave;
+    if (this._subNav) { this._subNav = false; return; }
     const el = document.querySelector("main > div"); if (!el) return;
     el.classList.remove("snow-pagina"); void el.offsetWidth; el.classList.add("snow-pagina");
     const m = document.querySelector("main"); if (m) m.scrollTop = 0;
   }
-  componentDidUpdate() { this.animaPagina(); this.aplicaTema(this.state.tema); this.procMontar(); this.fechMontar(); this.finMontar(); this.obrasSincroniza(); this.obrasMontar(); }
+  // R41: seletor deslizante — uma pílula por grupo, que corre até o botão ativo
+  pilulas() {
+    document.querySelectorAll("[data-pilula]").forEach(g => {
+      const on = g.querySelector(':scope > button[data-on="1"]');
+      let p = g.querySelector(":scope > .pilula");
+      if (!p) { p = document.createElement("span"); p.className = "pilula " + g.dataset.pilula; g.appendChild(p); p._novo = true; }
+      if (!on) { p.style.opacity = "0"; g.classList.remove("pil-ok"); return; }
+      const pos = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)", w = on.offsetWidth + "px", h = on.offsetHeight + "px";
+      if (p._pos === pos && p._w === w && p._h === h) return;
+      if (p._novo) { p.style.transition = "none"; }
+      p.style.transform = pos; p.style.width = w; p.style.height = h; p.style.opacity = "1"; p._pos = pos; p._w = w; p._h = h;
+      g.classList.add("pil-ok");
+      if (p._novo) { void p.offsetWidth; p.style.transition = ""; p._novo = false; }
+    });
+  }
+  // R41: gráficos crescendo ao abrir a aba ou trocar o filtro
+  animaGraficos() {
+    const d = this.state.data, chave = [this.state.page, this.state.subPage, this.state.bu, this.state.sigla, !!d].join("|");
+    if (this._grAnim === chave || !d) return; this._grAnim = chave;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const main = document.querySelector("main"); if (!main || !main.animate) return;
+    const ease = "cubic-bezier(.22,.8,.24,1)";
+    requestAnimationFrame(() => {
+      // barras: blocos finos com largura em % e cantos arredondados
+      let i = 0;
+      main.querySelectorAll('[style*="width:"],[style*="width: "]').forEach(el => {
+        if (i > 400 || el.closest("[data-sem-anim]") || el.tagName === "BUTTON" || el.tagName === "INPUT") return;
+        const st = el.getAttribute("style") || ""; if (!/width:\s*[\d.]+%/.test(st) || !/(border-radius|background)/.test(st)) return;
+        const r = el.getBoundingClientRect(); if (!r.width || r.height > 18 || r.height < 3) return;
+        el.style.transformOrigin = "left center";
+        el.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 850, easing: ease, delay: Math.min(i, 20) * 35, fill: "backwards" }); i++;
+      });
+      // linhas (curva S, tendências): desenho do traço
+      main.querySelectorAll("svg polyline, svg path").forEach(el => {
+        const cs = getComputedStyle(el); if (cs.fill !== "none" || (cs.strokeDasharray && cs.strokeDasharray !== "none") || !el.getTotalLength) return;
+        let L = 0; try { L = el.getTotalLength(); } catch (e) { return; } if (L < 30) return;
+        el.animate([{ strokeDasharray: L + " " + L, strokeDashoffset: L }, { strokeDasharray: L + " " + L, strokeDashoffset: 0 }], { duration: 1300, easing: ease });
+      });
+      // áreas e fatias de pizza: aparecem crescendo a partir do centro
+      main.querySelectorAll("svg").forEach(sv => {
+        const fatias = [...sv.querySelectorAll("path")].filter(p => { const f = p.getAttribute("fill"); return f && f !== "none" && /^M\s*100[, ]100/.test(p.getAttribute("d") || ""); });
+        fatias.forEach((p, k) => { p.style.transformOrigin = "100px 100px";
+          p.animate([{ transform: "scale(.4) rotate(-40deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: ease, delay: k * 70, fill: "backwards" }); });
+        sv.querySelectorAll("polygon").forEach(pg => pg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 600, fill: "backwards" }));
+      });
+      // bolhas (matriz prazo × custo)
+      main.querySelectorAll("svg circle[r]").forEach((c, k) => { if (+c.getAttribute("r") < 5 || c.getAttribute("fill") === "var(--card)") return;
+        c.style.transformBox = "fill-box"; c.style.transformOrigin = "center";
+        c.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], { duration: 600, easing: ease, delay: 200 + Math.min(k, 20) * 40, fill: "backwards" }); });
+      // números grandes contando até o valor
+      main.querySelectorAll("b, span").forEach(el => {
+        if (el.children.length) return; const fs = parseFloat(getComputedStyle(el).fontSize); if (fs < 22) return;
+        const txt = el.textContent.trim(), m = txt.match(/^([^\d-]*)(-?[\d.]+(?:,\d+)?)(.*)$/); if (!m) return;
+        const temVirg = m[2].indexOf(",") >= 0, alvo = parseFloat(m[2].replace(/\./g, "").replace(",", ".")); if (!isFinite(alvo) || alvo === 0) return;
+        const dec = temVirg ? m[2].split(",")[1].length : 0, t0 = performance.now(), dur = 1000;
+        const fmt = n => { const v = n.toFixed(dec).split("."); return m[1] + Number(v[0]).toLocaleString("pt-BR") + (dec ? "," + v[1] : "") + m[3]; };
+        const no = el.firstChild; if (!no || no.nodeType !== 3 || el.childNodes.length !== 1) return; // mexe só no texto do React, sem trocar o nó
+        let ult = no.nodeValue;
+        const passo = t => { if (no.nodeValue !== ult) return; // o painel trocou o valor no meio da contagem
+          const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); ult = k < 1 ? fmt(alvo * e) : txt; no.nodeValue = ult; if (k < 1) requestAnimationFrame(passo); };
+        requestAnimationFrame(passo);
+      });
+    });
+  }
+  componentDidUpdate() { this.animaPagina(); this.pilulas(); this.animaGraficos(); this.aplicaTema(this.state.tema); this.procMontar(); this.fechMontar(); this.finMontar(); this.obrasSincroniza(); this.obrasMontar(); }
   // Cadastro de Obras sempre completo: quando um admin abre o painel, toda obra existente (Mapa das fontes/ClickUp,
   // Lançamento Financeiro e TAP) que ainda não está no cadastro é incluída, e campos vazios (link do ClickUp, endereço,
   // UH, m², VGV, budget, SPE…) são preenchidos. Nunca sobrescreve o que alguém já digitou, nem recria obra excluída.
@@ -4452,8 +4527,8 @@ class Component extends DCLogic {
       exConfirmarStyle: "cursor:pointer;font-family:var(--font-heading);font-weight:700;font-size:13px;padding:11px 18px;border-radius:12px;border:1px solid var(--blue-600);background:var(--blue-600);color:#fff;white-space:nowrap" +
         (escolhidas.length ? "" : ";opacity:.45;pointer-events:none"),
       exConfirmar: () => { const t = this.state.exTipo; this.setState({ exTipo: null }); this.exportar(t); },
-      temaOpts: [["claro", "Claro"], ["escuro", "Escuro"]].map(t => ({
-        label: t[1], go: () => this.setTema(t[0]),
+      temaOpts: [["claro", "☀ Claro"], ["escuro", "☾ Escuro"]].map(t => ({
+        label: t[1], on: this.state.tema === t[0] ? "1" : "0", go: () => this.setTema(t[0]),
         style: "flex:1;padding:7px 10px;border:0;border-radius:8px;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:11.5px;white-space:nowrap;background:" +
           (this.state.tema === t[0] ? "var(--card)" : "transparent") + ";color:" + (this.state.tema === t[0] ? "var(--slate-700)" : "var(--slate-500)") +
           (this.state.tema === t[0] ? ";box-shadow:0 1px 2px rgba(15,23,42,.12)" : "")
@@ -4582,12 +4657,12 @@ class Component extends DCLogic {
     const mi = v => v >= 1e6 ? "R$ " + (v / 1e6).toFixed(2).replace(".", ",") + " mi" : "R$ " + Math.round(v / 1e3) + " mil";
     const kpi = (label, valor, sub, bg, cor, go) => ({ label, valor: String(valor), sub, go: go || (() => {}), style: "text-align:left;border:0;cursor:" + (go ? "pointer" : "default") + ";border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;font-family:var(--font-body);background:" + bg, vStyle: "font-family:var(--font-heading);font-size:26px;font-weight:900;line-height:1.1;color:" + cor });
     const ge2Kpis = [
-      kpi("Críticas atrasadas", ordAtr.length, piorA ? "maior: +" + piorA.dAtr + " d (" + piorA.sigla + ")" : "nenhuma", "#FFECEC", "#D92D20", abre("Críticas atrasadas", ordAtr.length + " atividade(s) · maior atraso primeiro", ordAtr.map(linha))),
-      kpi("Críticas sem início", ordSem.length, ordSem.filter(t => t.d && t.d >= hoje && t.d <= d7).length + " vencem em 7 dias", "#FFF4E5", "#B54708", abre("Críticas sem início", ordSem.length + " atividade(s) · maior tempo sem iniciar primeiro", ordSem.map(linha))),
-      kpi("Entregas em 7 dias", entregas7.length, new Set(entregas7.map(a => a.sigla)).size + " obra(s)", "#EEF4FF", "var(--color-text)"),
-      kpi("Estouro de budget", Et ? mi(Et) : "R$ 0", est.length + " obra(s) acima do budget", "#FFECEC", "#D92D20", () => this.setState({ page: "Financeiro" })),
-      kpi("Riscos altos abertos", Object.values(rA).reduce((a, v) => a + v, 0), "I×P acima de 12", "#F4EFFF", "#6941C6", () => this.setState({ page: "Riscos de Engenharia" })),
-      kpi("Complementares concluídos", pctM + "%", "média das " + comD.length + " obra(s)", "#E9F8EF", "#067647")];
+      kpi("Críticas atrasadas", ordAtr.length, piorA ? "maior: +" + piorA.dAtr + " d (" + piorA.sigla + ")" : "nenhuma", "var(--k-verm)", "var(--kt-verm)", abre("Críticas atrasadas", ordAtr.length + " atividade(s) · maior atraso primeiro", ordAtr.map(linha))),
+      kpi("Críticas sem início", ordSem.length, ordSem.filter(t => t.d && t.d >= hoje && t.d <= d7).length + " vencem em 7 dias", "var(--k-lar)", "var(--kt-lar)", abre("Críticas sem início", ordSem.length + " atividade(s) · maior tempo sem iniciar primeiro", ordSem.map(linha))),
+      kpi("Entregas em 7 dias", entregas7.length, new Set(entregas7.map(a => a.sigla)).size + " obra(s)", "var(--k-azul)", "var(--color-text)"),
+      kpi("Estouro de budget", Et ? mi(Et) : "R$ 0", est.length + " obra(s) acima do budget", "var(--k-verm)", "var(--kt-verm)", () => this.setState({ page: "Financeiro" })),
+      kpi("Riscos altos abertos", Object.values(rA).reduce((a, v) => a + v, 0), "I×P acima de 12", "var(--k-roxo)", "var(--kt-roxo)", () => this.setState({ page: "Riscos de Engenharia" })),
+      kpi("Complementares concluídos", pctM + "%", "média das " + comD.length + " obra(s)", "var(--k-verde)", "var(--kt-verde)")];
     // cartões
     const chipsDe = x => [x.atr.length ? { t: x.atr.length + " atrasada(s) · máx +" + x.maxD + " d", style: pill("#FFECEC", "#B42318") } : null, x.sem.length ? { t: x.sem.length + " sem início", style: pill("#FFF4E5", "#B54708") } : null,
       x.pb && x.pb > 100 ? { t: "estouro " + Math.round(x.pb - 100) + "%", style: pill("#FFECEC", "#B42318") } : !x.b && x.c ? { t: "sem budget", style: pill("var(--slate-100)", "var(--slate-600)") } : null,
@@ -4655,11 +4730,11 @@ class Component extends DCLogic {
     const r2 = v => v == null ? "—" : "R$ " + v.toFixed(2).replace(".", ","), r0 = v => v == null ? "—" : "R$ " + Math.round(v).toLocaleString("pt-BR");
     const kpi = (label, valor, sub, bg, cor) => ({ label, valor, sub, style: "border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:" + bg, vStyle: "font-family:var(--font-heading);font-size:26px;font-weight:900;line-height:1.1;color:" + cor });
     const fn2Kpis = [
-      kpi("Budget", Bt ? mi(Bt) : "—", comB.length + " obra(s) com budget", "#EEF4FF", "var(--color-text)"),
-      kpi("Contratado", Ct ? mi(Ct) : "—", Bt ? Math.round(Ct / Bt * 100) + "% do budget" : "—", "#F4EFFF", "var(--color-text)"),
-      kpi("Estouro", Et ? mi(Et) : "R$ 0", est.length + " obra(s) acima do budget", "#FFECEC", "#D92D20"),
-      kpi("R$ / UH (mediana)", r0(med(ind.map(o => o.u))), "Make It " + r0(medU.m) + " · Gadens " + r0(medU.g), "#E9F8EF", "var(--color-text)"),
-      kpi("R$ / m² (mediana)", r2(med(ind.map(o => o.a))), "Make It " + r2(medA.m) + " · Gadens " + r2(medA.g), "#FFF4E5", "var(--color-text)")];
+      kpi("Budget", Bt ? mi(Bt) : "—", comB.length + " obra(s) com budget", "var(--k-azul)", "var(--color-text)"),
+      kpi("Contratado", Ct ? mi(Ct) : "—", Bt ? Math.round(Ct / Bt * 100) + "% do budget" : "—", "var(--k-roxo)", "var(--color-text)"),
+      kpi("Estouro", Et ? mi(Et) : "R$ 0", est.length + " obra(s) acima do budget", "var(--k-verm)", "var(--kt-verm)"),
+      kpi("R$ / UH (mediana)", r0(med(ind.map(o => o.u))), "Make It " + r0(medU.m) + " · Gadens " + r0(medU.g), "var(--k-verde)", "var(--color-text)"),
+      kpi("R$ / m² (mediana)", r2(med(ind.map(o => o.a))), "Make It " + r2(medA.m) + " · Gadens " + r2(medA.g), "var(--k-lar)", "var(--color-text)")];
     // barras budget × contratado
     const mx = Math.max(1, ...comB.map(o => Math.max(o.budget, o.v)));
     const fn2Bul = comB.slice().sort((a, b) => b.v / b.budget - a.v / a.budget).map(o => { const p = o.v / o.budget * 100, ov = p > 100, b = buSt(o.bu);
@@ -4756,11 +4831,11 @@ class Component extends DCLogic {
       style: "text-align:left;border:0;cursor:pointer;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:" + bg + ";transition:transform .15s,box-shadow .15s;font-family:var(--font-body)",
       vStyle: "font-family:var(--font-heading);font-size:30px;font-weight:900;line-height:1.1;color:" + cor });
     const pz3Kpis = [
-      kpi("Atividades críticas", todas.length, Object.keys(comCrit).length + " obra(s)", "#EEF4FF", "var(--color-text)", todas, "Atividades críticas", todas.length + " atividade(s) · atrasadas primeiro, pelo maior atraso; depois sem início, pelo maior tempo sem iniciar"),
-      kpi("Atrasadas", atrs.length, pior ? "maior: " + pior.dAtr + " d (" + pior.sigla + ")" : "nenhuma", "#FFECEC", "#D92D20", atrs, "Atrasadas", atrs.length + " atividade(s) · ordenadas pelo maior atraso"),
-      kpi("Sem início", sems.length, em7 + " com prazo em 7 dias", "#FFF4E5", "#B54708", sems, "Sem início", sems.length + " atividade(s) · ordenadas pelo maior tempo sem iniciar (desde a data de início)"),
-      kpi("Atraso médio", med + " d", atrs.length + " atrasada(s)", "#F4EFFF", "#6941C6", atrs, "Atraso médio: " + med + " dias", "Atrasadas, pelo maior atraso"),
-      kpi("Obras sem crítica", semCrit.length, "de " + ativas.length + " ativas", "#E9F8EF", "#067647", semCrit.map(o => ({ sigla: o.sigla, n: o.nome, url: linkObra(o), tag: "sem crítica", tagStyle: pill("#E9F8EF", "#067647"), status: o.bu || "", det: Math.round(o.pct || 0) + "% complementares" })), "Obras sem atividade crítica", semCrit.length + " de " + ativas.length + " obras ativas")
+      kpi("Atividades críticas", todas.length, Object.keys(comCrit).length + " obra(s)", "var(--k-azul)", "var(--color-text)", todas, "Atividades críticas", todas.length + " atividade(s) · atrasadas primeiro, pelo maior atraso; depois sem início, pelo maior tempo sem iniciar"),
+      kpi("Atrasadas", atrs.length, pior ? "maior: " + pior.dAtr + " d (" + pior.sigla + ")" : "nenhuma", "var(--k-verm)", "var(--kt-verm)", atrs, "Atrasadas", atrs.length + " atividade(s) · ordenadas pelo maior atraso"),
+      kpi("Sem início", sems.length, em7 + " com prazo em 7 dias", "var(--k-lar)", "var(--kt-lar)", sems, "Sem início", sems.length + " atividade(s) · ordenadas pelo maior tempo sem iniciar (desde a data de início)"),
+      kpi("Atraso médio", med + " d", atrs.length + " atrasada(s)", "var(--k-roxo)", "var(--kt-roxo)", atrs, "Atraso médio: " + med + " dias", "Atrasadas, pelo maior atraso"),
+      kpi("Obras sem crítica", semCrit.length, "de " + ativas.length + " ativas", "var(--k-verde)", "var(--kt-verde)", semCrit.map(o => ({ sigla: o.sigla, n: o.nome, url: linkObra(o), tag: "sem crítica", tagStyle: pill("var(--k-verde)", "var(--kt-verde)"), status: o.bu || "", det: Math.round(o.pct || 0) + "% complementares" })), "Obras sem atividade crítica", semCrit.length + " de " + ativas.length + " obras ativas")
     ];
     pz3Kpis.forEach(k => { const g = k.go; k.go = () => { g(); }; });
     // barras por obra
@@ -4955,7 +5030,13 @@ class Component extends DCLogic {
     if (this.state.sigla && (!o || o.sigla !== this.state.sigla)) return false;
     return true;
   }
-  go(page) { return () => this.setState({ page, modal: null }); }
+  go(page, sub) { return () => {
+    if (page === this.state.page) return;
+    if (sub) { this._subNav = true; this.setState({ page, modal: null }); return; } // R43: subaba — a transição é a orelha de pasta (data/layout.js)
+    const el = document.querySelector("main > div"), calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el || calmo) { this.setState({ page, modal: null }); return; }
+    el.classList.remove("snow-pagina"); el.classList.add("snow-sai");
+    clearTimeout(this._saiT); this._saiT = setTimeout(() => { el.classList.remove("snow-sai"); this.setState({ page, modal: null }); }, 170); }; }
   openModal(key) { return () => this.setState({ modal: key }); }
 
   // barras horizontais a partir de pares [label, valor]
@@ -5542,14 +5623,11 @@ class Component extends DCLogic {
       "Dados e publicação": [["Base de dados", "Base de dados"], ["Exportação de dados", "Exportação"]].concat(isAdm ? [["Usuários e publicação", "Usuários e publicação"]] : []) };
     const grupoDe = p => Object.keys(GRUPOS).find(g => GRUPOS[g].some(s => s[0] === p));
     const pages = [["Geral", ""], ["Cadastro de Obras", this.state.obrasCad ? String(this.state.obrasCad.filter(o => o.ativa !== false).length) : ""], ["Prazos", ""], ["Financeiro", ""], ["Indicadores", ""], ["Riscos de Engenharia", ""],
-      ["Gestão de Fornecedores", fnMark], ["Equipe", anMark], ["Processos", ""], ["Dados e publicação", upMark], ["Termos de Abertura de Projeto (TAP)", "↗"], ["Lançamento Financeiro", this.state.finMark || ""]];
+      ["Gestão de Fornecedores", fnMark], ["Equipe", anMark], ["Processos", ""], ["Dados e publicação", upMark], ["Termos de Abertura de Projeto (TAP)", "↗"], ["Modo TV", "↗"], ["Lançamento Financeiro", this.state.finMark || ""]];
     const gAtual = grupoDe(page);
-    const subTabs = gAtual ? GRUPOS[gAtual].map(s => ({ label: s[1], go: this.go(s[0]),
-      style: "padding:8px 16px;border:0;border-radius:9px;cursor:pointer;font-family:var(--font-body);font-size:12.5px;font-weight:" + (s[0] === page ? "800" : "600") +
-        ";background:" + (s[0] === page ? "var(--card)" : "transparent") + ";color:" + (s[0] === page ? "var(--blue-700)" : "var(--slate-500)") +
-        ";box-shadow:" + (s[0] === page ? "var(--card-shadow)" : "none") })) : [];
+    const subTabs = gAtual ? GRUPOS[gAtual].map(s => ({ label: s[1], on: s[0] === page ? "1" : "0", go: this.go(s[0], true), style: "" })) : [];
     const nav = pages.map(p => ({ p0: GRUPOS[p[0]] ? GRUPOS[p[0]][0][0] : p[0], ativo: p[0] === page || p[0] === gAtual, p })).map(({ p0, ativo, p }) => ({
-      label: p[0], mark: p[1], go: p[0] === "Termos de Abertura de Projeto (TAP)" ? () => { /* no artefato do Claude a TAP é a página "Plataforma TAP.dc.html"; no GitHub é tap.html */ window.location.href = /\.dc\.html$/i.test(decodeURIComponent(location.pathname)) ? "Plataforma TAP.dc.html" : "tap.html"; } : this.go(GRUPOS[p[0]] && gAtual === p[0] ? page : p0),
+      label: p[0], mark: p[1], on: ativo ? "1" : "0", go: p[0] === "Modo TV" ? () => window.open("tv.html", "_blank", "noopener") : p[0] === "Termos de Abertura de Projeto (TAP)" ? () => { /* no artefato do Claude a TAP é a página "Plataforma TAP.dc.html"; no GitHub é tap.html */ window.location.href = /\.dc\.html$/i.test(decodeURIComponent(location.pathname)) ? "Plataforma TAP.dc.html" : "tap.html"; } : this.go(GRUPOS[p[0]] && gAtual === p[0] ? page : p0),
       markStyle: p[1] ? "font-family:var(--font-mono);font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:auto;background:var(--slate-100);color:var(--slate-500)" : "display:none",
       style: "display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 13px;border:0;border-radius:12px;cursor:pointer;font-family:var(--font-body);font-size:12.5px;font-weight:" +
         (ativo ? "800" : "600") + ";background:" + (ativo ? "var(--blue-50)" : "transparent") +
@@ -5585,7 +5663,7 @@ class Component extends DCLogic {
         return { baseVelha: velha, baseVelhaAdm: velha && !!(this.state.sessao && this.state.sessao.perfil === "admin"),
           baseVelhaTxt: ci.falha ? "O robô rodou, mas NÃO conseguiu ler o cronograma do ClickUp (" + ci.falha + "). Status e prazos são da leitura de " + (quando || "data desconhecida") + "."
             : "Dados do ClickUp desatualizados: última leitura do cronograma em " + (quando || "data desconhecida") + (h != null ? " (" + Math.floor(h / 24) + " dia(s))" : "") + ". Status e prazos podem não refletir o ClickUp." }; })(),
-      versao: "v4.0 · R40",
+      versao: "v4.3 · R43",
       logo: React.createElement("img", { src: "data/logo-gadens.png", alt: "Grupo Gadens",
         style: { width: "40px", height: "auto", flexShrink: 0, display: "block" } }),
       isGeral: page === "Geral", isPrazos: page === "Prazos", isIndicadores: page === "Indicadores",
@@ -5610,7 +5688,7 @@ class Component extends DCLogic {
       qualRadar: { grid: [], axes: [], textos: null, series: [], vazio: false }, curvaTextosY: null, curvaTextosX: null,
       qualCrit: [], qualLimpar: () => {}, qualLimparStyle: "display:none", qualRanking: [], qualSemRanking: false, qualRadarSub: "",
       modalChartsStyle: "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px", fasesLinha: [], semFases: false, vidaResumo: "—", modalPill: "Indicador", benchCharts: [],
-      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.0 · R40",
+      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.3 · R43",
       prazosAviso: "", prazosAvisoStyle: "display:none", prazosCons: false, prazosObra: true, prazosSemObra: false, prazosGantt: true, buAtual: "Todos",
       semFasesStatus: false, prazosNulo: "", prazosNuloStyle: "display:none",
       atrasos: [], atrasoResumo: "—", atrasoTabelaStyle: "display:none", atrasoVazio: "", atrasoVazioStyle: "display:none",
@@ -5625,7 +5703,7 @@ class Component extends DCLogic {
     const list = this.obras();
     const o = this.obra();
     const buOpts = ["Todos", "Make It", "Gadens Inc"].map(b => ({
-      label: b, go: () => this.setState({ bu: b, sigla: "" }),
+      label: b, on: this.state.bu === b ? "1" : "0", go: () => this.setState({ bu: b, sigla: "" }),
       style: "padding:7px 15px;border:0;border-radius:9px;cursor:pointer;white-space:nowrap;font-family:var(--font-body);font-weight:700;font-size:12.5px;background:" +
         (this.state.bu === b ? "var(--card)" : "transparent") + ";color:" + (this.state.bu === b ? "var(--slate-700)" : "var(--slate-500)") +
         (this.state.bu === b ? ";box-shadow:0 1px 2px rgba(15,23,42,.08)" : "")
