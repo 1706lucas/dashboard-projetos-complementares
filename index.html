@@ -5627,7 +5627,7 @@ class Component extends DCLogic {
     const gAtual = grupoDe(page);
     const subTabs = gAtual ? GRUPOS[gAtual].map(s => ({ label: s[1], on: s[0] === page ? "1" : "0", go: this.go(s[0], true), style: "" })) : [];
     const nav = pages.map(p => ({ p0: GRUPOS[p[0]] ? GRUPOS[p[0]][0][0] : p[0], ativo: p[0] === page || p[0] === gAtual, p })).map(({ p0, ativo, p }) => ({
-      label: p[0], mark: p[1], on: ativo ? "1" : "0", go: p[0] === "Modo TV" ? () => window.open("tv.html", "_blank", "noopener") : p[0] === "Termos de Abertura de Projeto (TAP)" ? () => { /* no artefato do Claude a TAP é a página "Plataforma TAP.dc.html"; no GitHub é tap.html */ window.location.href = /\.dc\.html$/i.test(decodeURIComponent(location.pathname)) ? "Plataforma TAP.dc.html" : "tap.html"; } : this.go(GRUPOS[p[0]] && gAtual === p[0] ? page : p0),
+      label: p[0], mark: p[1], on: ativo ? "1" : "0", go: p[0] === "Modo TV" ? () => window.open("tv.html", "gadens-tv") : p[0] === "Termos de Abertura de Projeto (TAP)" ? () => { /* no artefato do Claude a TAP é a página "Plataforma TAP.dc.html"; no GitHub é tap.html */ window.location.href = /\.dc\.html$/i.test(decodeURIComponent(location.pathname)) ? "Plataforma TAP.dc.html" : "tap.html"; } : this.go(GRUPOS[p[0]] && gAtual === p[0] ? page : p0),
       markStyle: p[1] ? "font-family:var(--font-mono);font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:auto;background:var(--slate-100);color:var(--slate-500)" : "display:none",
       style: "display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 13px;border:0;border-radius:12px;cursor:pointer;font-family:var(--font-body);font-size:12.5px;font-weight:" +
         (ativo ? "800" : "600") + ";background:" + (ativo ? "var(--blue-50)" : "transparent") +
@@ -5663,7 +5663,7 @@ class Component extends DCLogic {
         return { baseVelha: velha, baseVelhaAdm: velha && !!(this.state.sessao && this.state.sessao.perfil === "admin"),
           baseVelhaTxt: ci.falha ? "O robô rodou, mas NÃO conseguiu ler o cronograma do ClickUp (" + ci.falha + "). Status e prazos são da leitura de " + (quando || "data desconhecida") + "."
             : "Dados do ClickUp desatualizados: última leitura do cronograma em " + (quando || "data desconhecida") + (h != null ? " (" + Math.floor(h / 24) + " dia(s))" : "") + ". Status e prazos podem não refletir o ClickUp." }; })(),
-      versao: "v4.3 · R43",
+      versao: "v4.4 · R44",
       logo: React.createElement("img", { src: "data/logo-gadens.png", alt: "Grupo Gadens",
         style: { width: "40px", height: "auto", flexShrink: 0, display: "block" } }),
       isGeral: page === "Geral", isPrazos: page === "Prazos", isIndicadores: page === "Indicadores",
@@ -5688,7 +5688,7 @@ class Component extends DCLogic {
       qualRadar: { grid: [], axes: [], textos: null, series: [], vazio: false }, curvaTextosY: null, curvaTextosX: null,
       qualCrit: [], qualLimpar: () => {}, qualLimparStyle: "display:none", qualRanking: [], qualSemRanking: false, qualRadarSub: "",
       modalChartsStyle: "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px", fasesLinha: [], semFases: false, vidaResumo: "—", modalPill: "Indicador", benchCharts: [],
-      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.3 · R43",
+      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.4 · R44",
       prazosAviso: "", prazosAvisoStyle: "display:none", prazosCons: false, prazosObra: true, prazosSemObra: false, prazosGantt: true, buAtual: "Todos",
       semFasesStatus: false, prazosNulo: "", prazosNuloStyle: "display:none",
       atrasos: [], atrasoResumo: "—", atrasoTabelaStyle: "display:none", atrasoVazio: "", atrasoVazioStyle: "display:none",

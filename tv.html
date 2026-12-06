@@ -115,6 +115,47 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .top .av{width:3vw;height:3vw;border-radius:1vw;background:linear-gradient(135deg,#4F7CF7,#9B6CE5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95vw}
 .voltar{margin-top:.5vw;font:inherit;font-size:.72vw;font-weight:600;color:var(--txt);background:var(--card);border:0;border-radius:99px;padding:.35vw .9vw;cursor:pointer}
 .voltar:hover{background:var(--card2)}
+/* ══ R44 · críticas (aro ↔ lista), caminho axial em S, marcos externos ══ */
+.r44-corpo{display:grid;grid-template-columns:44% 1fr;gap:1.1vw;min-height:0}
+.r44-p{background:var(--card2);border-radius:1.2vw;padding:.9vw 1vw;display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+.r44-p h3{margin:0 0 .4vw;font-size:1vw;font-weight:600;display:flex;align-items:center;gap:.5vw;color:var(--txt)}
+.r44-p h3>i{width:.6vw;height:.6vw;border-radius:99px;display:inline-block}
+.r44-p h3 em{font-style:normal;font-family:var(--fm);font-size:.95vw;color:var(--mut);font-weight:500}
+.r44-dir{margin-left:auto;display:flex;align-items:center;gap:.4vw;font-size:.66vw;font-weight:500;color:var(--mut)}
+.r44-cl{gap:.8vw}.r44-cl i{display:inline-block;width:.55vw;height:.55vw;border-radius:50%;margin-right:.25vw;vertical-align:middle}
+.r44-modo{display:flex;gap:.25vw}.r44-modo i{width:1.3vw;height:.32vw;border-radius:99px;background:#DFE2EA;transition:background .3s}.r44-modo i.on{background:var(--txt)}
+.r44-cvs{position:relative;flex:1;min-height:0}
+.r44-cv{position:absolute;inset:0;display:flex;align-items:center;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.r44-cv.fora{opacity:0;transform:translateX(3vw);pointer-events:none}.r44-cv.sai{opacity:0;transform:translateX(-3vw)}
+.r44-aro{display:grid;grid-template-columns:auto 1fr;gap:1.4vw;align-items:center;width:100%}
+.r44-aro svg{width:12vw;height:12vw}
+.r44-aro circle{fill:none;stroke-width:22;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1),stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.r44-aro .ctr{font-family:var(--f);font-weight:800;font-size:46px;fill:var(--txt)}.r44-aro .ctl{font-family:var(--f);font-size:13px;fill:var(--mut)}
+.r44-leg{display:flex;flex-direction:column;gap:.9vh}
+.r44-leg .lg{display:grid;grid-template-columns:.8vw 1fr auto;gap:.6vw;align-items:center;font-size:.82vw}
+.r44-leg .lg i{width:.8vw;height:.8vw;border-radius:.25vw}.r44-leg .lg b{font-size:1.5vw}.r44-leg .lg b.mn{font-family:var(--fm);font-size:1.1vw}
+.r44-resp{border-top:1px solid var(--line);padding-top:.8vh;display:flex;flex-direction:column;gap:.55vh}
+.r44-resp small{font-size:.66vw;color:var(--mut);font-weight:600}
+.r44-resp .dr{display:grid;grid-template-columns:7vw 1fr 1.4vw;gap:.5vw;align-items:center;font-size:.7vw}
+.r44-resp .dr span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r44-resp .br{height:.5vw;border-radius:99px;background:#E3E6EE;overflow:hidden}.r44-resp .br i{display:block;height:100%;width:0;border-radius:99px;background:var(--red);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.r44-lista{display:flex;flex-direction:column;width:100%;align-self:flex-start}
+.r44-it{display:grid;grid-template-columns:4.2vw 1fr;gap:.7vw;align-items:center;padding:.7vh 0;border-bottom:1px solid var(--line)}.r44-it:last-of-type{border:0}
+.r44-it b{font-size:.86vw;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r44-it small{font-size:.66vw;color:var(--mut)}
+.r44-ch{font-family:var(--fm);font-weight:700;font-size:.74vw;border-radius:99px;padding:.25vw 0;text-align:center}
+.r44-ch.at{background:var(--red-bg);color:var(--red)}.r44-ch.si{background:var(--amb-bg);color:var(--amb)}
+.r44-cam{flex:1;min-height:0;display:flex}.r44-cam svg{width:100%;height:100%}
+.r44-cam .base{fill:none;stroke:#E1E4EC;stroke-width:16;stroke-linecap:round}
+.r44-cam .feito{fill:none;stroke:#2FA37A;stroke-width:16;stroke-linecap:round}
+.r44-cam .tracej{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 10;opacity:.8}
+.r44-cam .mk circle.c{stroke:#fff;stroke-width:4}
+.r44-cam .nm{font:600 13px var(--f);fill:#1E2235}.r44-cam .dt{font:600 11.5px var(--fm);fill:#8A90A2}.r44-cam .dt.at{fill:#C81E1E}.r44-cam .dt.ok{fill:#1F7A57}
+.r44-cam .pulso{fill:none;stroke-width:3;animation:r44p 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes r44p{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.fila .r44-q{text-align:right;font-family:var(--fm)}.fila .r44-q small{display:block;font-family:var(--f);font-size:.6vw;font-weight:500;color:#8A90A2}.fila .r44-q.at{color:#C81E1E}
+.bar.r44atr{background:var(--red)}
+.gcab h3,.gcab span,.leg span{white-space:nowrap}
+
 /* login */
 #login{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--bg)}
 #login form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(380px,92vw);display:flex;flex-direction:column;gap:12px}
@@ -130,7 +171,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 <div id="app" style="display:none">
   <header class="top">
     <div class="av">GG</div>
-    <div><h1>Projetos Complementares</h1><div class="sub">Entregas, atrasos e riscos de engenharia · empreendimentos mais urgentes</div><button type="button" class="voltar" id="voltar">← Voltar ao dashboard</button></div>
+    <div><h1>Projetos Complementares</h1><div class="sub">Atividades críticas, caminho axial e marcos externos · empreendimentos mais urgentes</div><button type="button" class="voltar" id="voltar">← Voltar ao dashboard</button></div>
     <div class="kpis" id="kpis"></div>
     <div class="relogio"><b id="hora">--:--</b><span id="data"></span><br><span class="leitura" id="leitura"></span></div>
   </header>
@@ -228,7 +269,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
     var riscos = ((d.indicadores || {}).riscos || []).filter(function (r) { return !/conclu|tratado|cancelad|encerrad/i.test(String(r.status || "")); });
     var score = function (r) { var n = function (v) { var x = parseFloat(v); return isNaN(x) || x < 1 || x > 5 ? null : Math.round(x); }; var p = n(r.probabilidade), i = n(r.impacto); return p && i ? p * i : null; };
     var ignora = function (t) { return /CONCLU|COMPLETE|CANCEL|TRATADO/.test(N(t.status)); };
-    var kAtr = 0, kSem = 0, kRisco = 0, linhasG = [];
+    var kAtr = 0, kSem = 0, kRisco = 0, linhasG = [], CR = ((d.criticas || {}).itens || []), ext = [], d30 = dia(hoje, 30), dm21 = dia(hoje, -21);
     var cards = obras.map(function (o) {
       var ts = o.tarefasCompl || [], comSub = ts.some(function (t) { return t.mae === false; });
       ts = ts.filter(function (t) { return (!comSub || t.mae === false) && !ignora(t); });
@@ -237,11 +278,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
         var st = N(t.status), vencida = t.d && t.d < hoje;
         if (/EM ATRASO/.test(st) || (vencida && !/PROGRESSO/.test(st))) atr.push({ t: t, dias: t.d ? Math.max(0, dif(hoje, t.d)) : 0, st: /EM ATRASO/.test(st) ? "atr" : "ab" });
         else if (t.d && t.d >= hoje && t.d <= d14) ent.push({ t: t, em: dif(t.d, hoje) });
-        // gantt: atrasadas + em andamento com entrega nesta semana
-        var andamento = /PROGRESSO/.test(st) && t.d && t.d >= seg && t.d <= dom;
-        // regra literal: status EM ATRASO no ClickUp, ou em progresso com entrega nesta semana
-        if (/EM ATRASO/.test(st) || andamento)
-          linhasG.push({ sigla: o.sigla, n: nomeT(t.n), s: t.s, d: t.d, tipo: andamento ? "prog" : "atr", dias: t.d && t.d < hoje ? dif(hoje, t.d) : 0 });
       });
       var junta = function (arr) { var m = {}, out = []; arr.forEach(function (x) { var k = norm(nomeT(x.t.n)) + "|" + x.t.d; if (m[k]) m[k].rep++; else { x.rep = 1; m[k] = x; out.push(x); } }); return out; };
       atr = junta(atr); ent = junta(ent);
@@ -253,12 +289,29 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
       var e7 = ent.filter(function (x) { return x.em <= 7; }).length;
       var somaDias = atr.reduce(function (a, x) { return a + Math.min(x.dias, 60); }, 0);
       kAtr += atr.length; kSem += e7; kRisco += altos;
+      // R44: atividades críticas (visões do ClickUp), marcos externos e Gantt das tarefas macro de complementares
+      var crit = CR.filter(function (x) { return N(x.sigla) === N(o.sigla) && !/CONCLU|COMPLETE|CANCEL/.test(N(x.status)); }).map(function (x) {
+        var atrasada = /EM ATRASO/.test(N(x.status)) || (x.d && x.d < hoje);
+        return { x: x, tipo: atrasada ? "at" : "si", dias: atrasada ? (x.d ? Math.max(0, dif(hoje, x.d)) : 0) : (x.s ? Math.max(0, dif(hoje, x.s)) : 0) };
+      }).sort(function (a, b) { return (a.tipo === "si") - (b.tipo === "si") || b.dias - a.dias; });
+      (o.axial || []).forEach(function (m) {
+        var n = norm(m.label), tp = /lancamento/.test(n) ? "L" : /inicio de obra/.test(n) ? "IO" : /(fim|final|termino|entrega) d[ae] obra|habite/.test(n) ? "FO" : null;
+        var dt = m.end || m.start; if (tp && dt && !/CONCLU/.test(N(m.status))) ext.push({ o: o, tipo: tp, d: dt, em: dif(dt, hoje) });
+      });
+      (o.tarefasCompl || []).filter(function (t) { return t.mae !== false && !ignora(t); }).forEach(function (t) {
+        var st = N(t.status), fim = t.d || t.s, ini = t.s || (t.d ? dia(t.d, -7) : null); if (!fim || !ini) return;
+        if (fim < dm21 || ini > d30) return;
+        var tipo = /EM ATRASO/.test(st) || fim < hoje ? "atr" : /PROGRESS|ANDAMENTO/.test(st) || ini <= hoje ? "prog" : "ini";
+        linhasG.push({ sigla: o.sigla, n: nomeT(t.n), s: ini, d: fim, tipo: tipo, dias: fim < hoje ? dif(hoje, fim) : 0 });
+      });
       var fl = (o.fasesLinha || []).filter(function (f) { return f.start && f.start <= hoje && !/CONCLU/i.test(f.status || ""); }).pop()
         || (o.fasesLinha || []).filter(function (f) { return !/CONCLU/i.test(f.status || ""); })[0];
-      return { o: o, atr: atr, ent: ent, rs: rs, fase: fl, pontos: atr.length * 3 + somaDias / 10 + altos * 4 + rs.length + e7 * 1.5 };
+      return { o: o, atr: atr, ent: ent, rs: rs, crit: crit, fase: fl, pontos: atr.length * 3 + somaDias / 10 + altos * 4 + rs.length + e7 * 1.5 + crit.length * 2 };
     }).filter(function (c) { return c.pontos > 0; }).sort(function (a, b) { return b.pontos - a.pontos; }).slice(0, TOP);
-    linhasG.sort(function (a, b) { return (a.tipo === "prog") - (b.tipo === "prog") || b.dias - a.dias || String(a.d).localeCompare(String(b.d)); });
-    return { d: d, hoje: hoje, seg: seg, dom: dom, cards: cards, linhas: linhasG, k: { obras: obras.length, atr: kAtr, sem: kSem, risco: kRisco }, ci: cronoInfo(d) };
+    var ordT = { atr: 0, prog: 1, ini: 2 };
+    linhasG.sort(function (a, b) { return ordT[a.tipo] - ordT[b.tipo] || (a.tipo === "atr" ? b.dias - a.dias : String(a.d).localeCompare(String(b.d))); });
+    ext.sort(function (a, b) { return String(a.d).localeCompare(String(b.d)); });
+    return { d: d, hoje: hoje, seg: seg, dom: dom, cards: cards, linhas: linhasG, ext: ext, temCrit: !!d.criticas, k: { obras: obras.length, atr: kAtr, sem: kSem, risco: kRisco }, ci: cronoInfo(d) };
   }
 
   function desenhaTopo() {
@@ -276,73 +329,130 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
     return itens.slice(0, max).map(fn).join("") + (itens.length > max ? '<div class="mais">+ ' + (itens.length - max) + ' outras</div>' : "");
   }
 
-  // R42: faixa das fases axiais e fila de urgência
-  function fasesHtml(o) {
-    var F = [["Estudo Preliminar", /estudo preliminar/], ["Anteprojeto", /anteprojeto/], ["Pré-executivo", /pre ?executivo/], ["Executivo", null], ["Lançamento", /lancamento/], ["Início de obra", /inicio de obra/]];
-    var hoje = hojeISO(), ax = (o.axial || []).map(function (a) { return { a: a, n: norm(String(a.label || "").split("·").slice(1).join(" ") || a.label) }; });
-    return '<div class="fases">' + F.map(function (f) {
-      var ms = ax.filter(function (x) { return f[1] ? f[1].test(x.n) : /executivo/.test(x.n) && !/pre ?executivo/.test(x.n); });
-      if (!ms.length) return '<div class="todo">' + f[0] + '<b>—</b></div>';
-      var done = ms.every(function (x) { return /CONCLU/i.test(N(x.a.status)); }), fim = ms.map(function (x) { return x.a.end || x.a.start; }).filter(Boolean).sort().pop();
-      var late = !done && fim && fim < hoje, prog = !done && ms.some(function (x) { return /PROGRESS|ANDAMENTO/.test(N(x.a.status)); });
-      var k = done ? "done" : late ? "late" : prog ? "prog" : "todo", t = done ? "concluído" : late ? "atrasado " + dif(hoje, fim) + " d" : fim ? br(fim) : "previsto";
-      return '<div class="' + k + '">' + f[0] + '<b>' + t + '</b></div>'; }).join("") + '</div>';
+  // ══ R44: críticas (aro ↔ lista), caminho axial em S, marcos externos e Gantt das tarefas macro ══
+  var SVGNS = "http://www.w3.org/2000/svg", tModo = [], CIRC = 2 * Math.PI * 78;
+  var CAM = "M40,45 H560 A57.5,57.5 0 0 1 560,160 H80 A57.5,57.5 0 0 0 80,275 H600";
+  var nomeM = function (l) { return String(l || "").split("·").slice(-1)[0].trim().replace(/^Projeto\s+/i, "").replace(/\s+Comercial$/i, ""); };
+  var calmo = function () { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; };
+
+  function critHtml(c) {
+    if (!D.temCrit) return '<div class="vazio">As atividades críticas ainda não foram lidas pelo robô.</div>';
+    var at = c.crit.filter(function (x) { return x.tipo === "at"; }), si = c.crit.filter(function (x) { return x.tipo === "si"; });
+    var mx = at.reduce(function (m, x) { return Math.max(m, x.dias); }, 0), resp = {};
+    c.crit.forEach(function (x) { var r = (x.x.ass && x.x.ass[0]) || "sem responsável"; resp[r] = (resp[r] || 0) + 1; });
+    var rs = Object.keys(resp).map(function (k) { return [k, resp[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4), rmx = rs.length ? rs[0][1] : 1;
+    var aro = '<div class="r44-cv" id="vAro"><div class="r44-aro">' +
+      '<svg viewBox="0 0 200 200"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="78" stroke="#E7EAF1"/>' +
+      '<circle id="sgA" cx="100" cy="100" r="78" stroke="var(--red)" data-v="' + at.length + '"/><circle id="sgS" cx="100" cy="100" r="78" stroke="#E8833A" data-v="' + si.length + '"/></g>' +
+      '<text class="ctr" x="100" y="110" text-anchor="middle">' + c.crit.length + '</text><text class="ctl" x="100" y="134" text-anchor="middle">críticas</text></svg>' +
+      '<div class="r44-leg"><div class="lg"><i style="background:var(--red)"></i>Atrasadas<b>' + at.length + '</b></div>' +
+      '<div class="lg"><i style="background:#E8833A"></i>Sem início (vencido)<b>' + si.length + '</b></div>' +
+      '<div class="lg"><i style="background:#C9CCD6"></i>Maior atraso<b class="mn">' + (at.length ? "+" + mx + " d" : "—") + '</b></div>' +
+      (rs.length ? '<div class="r44-resp"><small>Por responsável</small>' + rs.map(function (r) { return '<div class="dr"><span>' + esc(r[0]) + '</span><span class="br"><i data-w="' + (r[1] / rmx * 100) + '"></i></span><b>' + r[1] + '</b></div>'; }).join("") + '</div>' : "") +
+      '</div></div></div>';
+    var MAX = 6, lista = '<div class="r44-cv fora" id="vLista"><div class="r44-lista">' + (c.crit.length ? c.crit.slice(0, MAX).map(function (x) {
+      var ch = x.tipo === "at" ? '<span class="r44-ch at">+' + x.dias + ' d</span>' : '<span class="r44-ch si">s/ início</span>';
+      var sub = [x.x.ass && x.x.ass.length ? x.x.ass[0] : "", x.tipo === "at" ? "prazo " + br(x.x.d) : "início " + br(x.x.s)].filter(Boolean).join(" · ");
+      return '<div class="r44-it">' + ch + '<div><b>' + esc(nomeT(x.x.n)) + '</b><small>' + esc(sub) + '</small></div></div>';
+    }).join("") + (c.crit.length > MAX ? '<div class="mais">+ ' + (c.crit.length - MAX) + ' outras</div>' : "") : '<div class="vazio">Nenhuma atividade crítica nesta obra.</div>') + '</div></div>';
+    return '<div class="r44-cvs">' + aro + lista + '</div>';
   }
-  function filaHtml(atual) {
-    var CORES = ["#E5484D", "#9B6CE5", "#46B37E", "#F2994A", "#4F7CF7", "#5DB89A", "#E5484D", "#9B6CE5", "#F2994A", "#4F7CF7"];
-    $("fila").innerHTML = '<h3>Fila de urgência</h3><p>Top ' + D.cards.length + ' · 15 s cada · troca sozinha</p>' + D.cards.map(function (c, i) {
-      var x = [c.atr.length ? c.atr.length + " atrasada(s)" : "", c.ent.length ? c.ent.length + " entrega(s)" : "", c.rs.length ? c.rs.length + " risco(s)" : ""].filter(Boolean).join(" · ");
-      return '<div class="fl' + (i === atual ? " on" : "") + '"><span style="background:' + CORES[i % CORES.length] + '">' + esc(c.o.sigla) + '</span><div><b>' + esc(c.o.nome) + '</b><small>' + esc(x) + '</small></div><em>' + Math.round(c.pontos) + '</em></div>'; }).join("");
+  function modoCrit(m) {
+    var A = $("vAro"), B = $("vLista"); if (!A || !B) return;
+    var on = m ? B : A, off = m ? A : B;
+    off.classList.add("sai"); clearTimeout(off._t); off._t = setTimeout(function () { off.classList.remove("sai"); off.classList.add("fora"); }, 450);
+    clearTimeout(on._t); on.classList.remove("fora", "sai");
+    document.querySelectorAll(".r44-modo i").forEach(function (x, k) { x.classList.toggle("on", k === m); });
+    var ml = $("r44ml"); if (ml) ml.textContent = m ? "Lista" : "Painel";
+    if (!m) { // aro cresce e barras enchem
+      var a = $("sgA"), s = $("sgS"), va = +a.getAttribute("data-v"), vs = +s.getAttribute("data-v"), tot = va + vs || 1, la = CIRC * va / tot, ls = CIRC * vs / tot;
+      [a, s].forEach(function (x) { x.style.transition = "none"; x.style.strokeDasharray = "0 " + CIRC; x.style.strokeDashoffset = 0; });
+      void a.getBoundingClientRect(); [a, s].forEach(function (x) { x.style.transition = ""; });
+      setTimeout(function () { a.style.strokeDasharray = Math.max(0, la - (vs ? 2 : 0)) + " " + CIRC; s.style.strokeDasharray = Math.max(0, ls - (va ? 2 : 0)) + " " + CIRC; s.style.strokeDashoffset = -la; }, 30);
+      A.querySelectorAll(".br i").forEach(function (i) { i.style.width = "0"; setTimeout(function () { i.style.width = i.getAttribute("data-w") + "%"; }, 60); });
+    } else if (B.animate && !calmo()) B.querySelectorAll(".r44-it").forEach(function (el, k) { el.animate([{ opacity: 0, transform: "translateX(1vw)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 80 * k, fill: "backwards" }); });
   }
+
+  function desenhaCaminho(o) {
+    var sv = $("r44cam"); if (!sv) return;
+    var ms = (o.axial || []).filter(function (m) { return m.end || m.start || /CONCLU/.test(N(m.status)); }), n = ms.length, hoje = D.hoje;
+    if (!n) { sv.outerHTML = '<div class="vazio">Sem marcos axiais lidos para esta obra.</div>'; return; }
+    var atual = -1; ms.forEach(function (m, i) { if (atual < 0 && !/CONCLU/.test(N(m.status))) atual = i; }); if (atual < 0) atual = n;
+    sv.innerHTML = '<path class="base" d="' + CAM + '"/><path class="feito" id="r44feito" d="' + CAM + '"/><path class="tracej" d="' + CAM + '"/><g id="r44mks"></g>';
+    var pf = $("r44feito"), L = pf.getTotalLength(), pad = 12;
+    // marcos só nos trechos retos (as curvas ficam livres para os textos)
+    var ARC = Math.PI * 57.5, RET = [520, 480, 520], util = RET[0] + RET[1] + RET[2] - 2 * pad;
+    var pos = function (i) { var v = n === 1 ? util / 2 : util * i / (n - 1), x = v + pad;
+      if (x <= RET[0]) return x; x -= RET[0]; if (x <= RET[1]) return RET[0] + ARC + x; return RET[0] + ARC + RET[1] + ARC + (x - RET[1]); };
+    var alvo = atual >= n ? L : pos(atual); pf.style.strokeDasharray = alvo + " " + L;
+    if (pf.animate && !calmo()) pf.animate([{ strokeDasharray: "0 " + L }, { strokeDasharray: alvo + " " + L }], { duration: 1400, easing: "cubic-bezier(.3,.7,.2,1)" });
+    var g = "";
+    ms.forEach(function (m, i) {
+      var p = pf.getPointAtLength(pos(i)), st = i < atual ? "ok" : i === atual ? "cur" : "fut", fim = m.end || m.start;
+      var late = st !== "ok" && fim && fim < hoje && !/CONCLU/.test(N(m.status));
+      var cor = st === "ok" || /CONCLU/.test(N(m.status)) ? "#2FA37A" : st === "cur" ? (late ? "var(--red)" : "#4F7CF7") : late ? "var(--red)" : "#C9CCD6";
+      var anc = p.x < 90 ? "start" : p.x > 550 ? "end" : "middle", dx = p.x < 90 ? -8 : p.x > 550 ? 8 : 0;
+      var dt = /CONCLU/.test(N(m.status)) ? "concluído" : late ? "atrasado " + dif(hoje, fim) + " d" : st === "cur" ? "até " + br(fim) : br(fim), cl = /CONCLU/.test(N(m.status)) ? "ok" : late ? "at" : "";
+      g += '<g class="mk">' + (st === "cur" ? '<circle class="pulso" cx="' + p.x + '" cy="' + p.y + '" r="16" style="stroke:' + cor + '"/>' : "") +
+        '<circle class="c" cx="' + p.x + '" cy="' + p.y + '" r="' + (st === "cur" ? 13 : 10) + '" fill="' + cor + '"/>' +
+        (cl === "ok" ? '<path d="M' + (p.x - 4.5) + ',' + p.y + ' l3,3 l6,-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : "") +
+        '<text class="nm" x="' + (p.x + dx) + '" y="' + (p.y - 22) + '" text-anchor="' + anc + '">' + esc(nomeM(m.label)) + '</text>' +
+        '<text class="dt ' + cl + '" x="' + (p.x + dx) + '" y="' + (p.y + 32) + '" text-anchor="' + anc + '">' + dt + '</text></g>';
+    });
+    $("r44mks").innerHTML = g;
+    if (!calmo()) document.querySelectorAll("#r44mks .mk").forEach(function (el, i) { if (el.animate) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 120 * i, fill: "backwards" }); });
+  }
+
+  function filaHtml(sigla) {
+    var T = { L: ["Lançamento", "#8B5CF6", "LAN"], IO: ["Início de obra", "#2FA37A", "IO"], FO: ["Fim de obra", "#E8833A", "FO"] }, ev = D.ext.slice(0, 7);
+    $("fila").innerHTML = '<h3>Próximos marcos externos</h3><p>Lançamento · início de obra · fim de obra — por data</p>' + (ev.length ? ev.map(function (e) {
+      var t = T[e.tipo], atr = e.em < 0;
+      return '<div class="fl' + (e.o.sigla === sigla ? " on" : "") + '"><span style="background:' + t[1] + '">' + t[2] + '</span><div><b>' + esc(e.o.nome) + '</b><small>' + t[0] + " · " + br(e.d) + '</small></div>' +
+        '<em class="r44-q' + (atr ? " at" : "") + '">' + (atr ? "+" + (-e.em) : e.em) + '<small>' + (atr ? "d atraso" : e.em === 1 ? "dia" : "dias") + '</small></em></div>';
+    }).join("") : '<div class="vazio">Sem lançamentos ou inícios de obra previstos.</div>');
+  }
+
   function giraCard() {
-    clearTimeout(tCard);
+    clearTimeout(tCard); tModo.forEach(clearTimeout); tModo = [];
     var el = $("roda");
-    if (!D.cards.length) { el.innerHTML = '<div class="cab"><h2>Nenhum empreendimento com atraso, entrega próxima ou risco aberto</h2></div>'; return; }
-    var c = D.cards[iCard % D.cards.length], o = c.o, MAX = 5;
-    var ehG = /gadens/i.test(o.bu || "");
+    if (!D.cards.length) { el.innerHTML = '<div class="cab"><h2>Nenhum empreendimento com atividade crítica, atraso, entrega próxima ou risco aberto</h2></div>'; filaHtml(""); return; }
+    var c = D.cards[iCard % D.cards.length], o = c.o, ehG = /gadens/i.test(o.bu || "");
     el.classList.remove("entra"); void el.offsetWidth; el.classList.add("entra");
     el.innerHTML =
       '<div class="cab"><span class="pos">' + (iCard % D.cards.length + 1) + "/" + D.cards.length + '</span><h2>' + esc(o.nome) + '</h2><span class="sig">' + esc(o.sigla) + '</span>' +
       '<span class="bu ' + (ehG ? "g" : "m") + '">' + (ehG ? "Gadens" : "Make It") + '</span>' +
       '<div class="fase"><b>' + esc(c.fase ? c.fase.fase : "—") + '</b><span>' + (c.fase && c.fase.end ? "fase até " + br(c.fase.end) : "fase atual") + " · " + Math.round(o.pct || 0) + '% complementares</span><div class="pct"><i style="width:' + Math.max(0, Math.min(100, o.pct || 0)) + '%"></i></div></div></div>' +
-      fasesHtml(o) + '<div class="cols">' +
-        '<div class="col"><h3><i style="background:var(--blue)"></i>Próximas entregas · 14 dias<em>' + c.ent.length + '</em></h3>' +
-          lista(c.ent, MAX, function (x) { return '<div class="it"><span class="tag b">' + (x.em === 0 ? "hoje" : x.em === 1 ? "amanhã" : br(x.t.d)) + '</span><p>' + esc(nomeT(x.t.n)) + (x.rep > 1 ? " ×" + x.rep : "") + '<small>' + esc(String(x.t.status || "").toLowerCase()) + '</small></p></div>'; }, "Sem entregas nos próximos 14 dias") + '</div>' +
-        '<div class="col"><h3><i style="background:var(--red)"></i>Prazos atrasados<em>' + c.atr.length + '</em></h3>' +
-          lista(c.atr, MAX, function (x) { return '<div class="it"><span class="tag ' + (x.st === "atr" ? "r" : "a") + '">+' + x.dias + ' d</span><p>' + esc(nomeT(x.t.n)) + (x.rep > 1 ? " ×" + x.rep : "") + '<small>prazo ' + br(x.t.d) + " · " + esc(String(x.t.status || "").toLowerCase()) + '</small></p></div>'; }, "Nenhum prazo atrasado") + '</div>' +
-        '<div class="col"><h3><i style="background:var(--amb)"></i>Riscos de engenharia abertos<em>' + c.rs.length + '</em></h3>' +
-          lista(c.rs, MAX, function (x) { var s = x.s; return '<div class="it"><span class="tag ' + (s == null ? "b" : s > 12 ? "r" : s >= 6 ? "a" : "b") + '">' + (s == null ? "s/ nota" : "I×P " + s) + '</span><p>' + esc(x.r.tarefa) + '<small>' + esc([x.r.disciplina, x.r.dimensao, String(x.r.status || "").toLowerCase()].filter(Boolean).join(" · ")) + '</small></p></div>'; }, "Nenhum risco aberto") + '</div>' +
+      '<div class="r44-corpo">' +
+        '<div class="r44-p"><h3><i style="background:var(--red)"></i>Atividades críticas<em>' + c.crit.length + '</em>' + (c.crit.length ? '<span class="r44-dir"><span id="r44ml">Painel</span><span class="r44-modo"><i class="on"></i><i></i></span></span>' : "") + '</h3>' + critHtml(c) + '</div>' +
+        '<div class="r44-p"><h3><i style="background:#2FA37A"></i>Caminho do projeto · marcos axiais<span class="r44-dir r44-cl"><span><i style="background:#2FA37A"></i>concluído</span><span><i style="background:#4F7CF7"></i>atual</span><span><i style="background:#C9CCD6"></i>a fazer</span></span></h3>' +
+          '<div class="r44-cam"><svg viewBox="0 0 640 330" preserveAspectRatio="xMidYMid meet" id="r44cam"></svg></div></div>' +
       '</div><div class="barra" id="barra"></div>';
     var b = $("barra"); b.style.transition = "none"; b.style.width = "0"; void b.offsetWidth; b.style.transition = "width " + GIRO + "ms linear"; b.style.width = "100%";
-    filaHtml(iCard % D.cards.length);
+    desenhaCaminho(o); filaHtml(o.sigla);
+    if (D.temCrit) { modoCrit(0); if (c.crit.length) [1, 0, 1].forEach(function (m, k) { tModo.push(setTimeout(function () { modoCrit(m); }, GIRO / 4 * (k + 1))); }); }
     iCard++; tCard = setTimeout(giraCard, GIRO);
   }
 
   function giraGantt() {
     clearTimeout(tGantt);
     var L = D.linhas, pags = Math.max(1, Math.ceil(L.length / LIN_PAG)), pg = iPag % pags, rows = L.slice(pg * LIN_PAG, pg * LIN_PAG + LIN_PAG);
-    var menor = rows.map(function (r) { return r.d; }).filter(Boolean).sort()[0] || D.hoje;
-    var ini = [dia(menor, -10), dia(D.hoje, -21)].sort()[0]; if (ini < dia(D.hoje, -180)) ini = dia(D.hoje, -180);
-    var fim = dia(D.dom, 5), tot = dif(fim, ini), passo = tot > 120 ? 28 : tot > 60 ? 14 : 7;
+    var ini = dia(D.hoje, -21), fim = dia(D.hoje, 30), tot = dif(fim, ini), passo = 7;
     var X = function (iso) { var v = dif(iso, ini) / tot * 100; return Math.max(0, Math.min(100, v)); };
     var ticks = "", vg = ""; for (var t = 0; t <= tot; t += passo) { var iso = dia(ini, t); vg += '<div class="vgrid" style="left:' + X(iso) + '%"></div>';
-      if (Math.abs(dif(iso, D.hoje)) > passo / 3) ticks += '<b style="left:' + X(iso) + '%">' + br(iso) + '</b>'; }
-    var h = 100 / LIN_PAG;
+      if (Math.abs(dif(iso, D.hoje)) > 2) ticks += '<b style="left:' + X(iso) + '%">' + br(iso) + '</b>'; }
+    var h = 100 / LIN_PAG, cor = { atr: "var(--red)", prog: "var(--amb)", ini: "var(--blue)" };
     var linhas = rows.map(function (r, i) {
-      var s = r.s && r.s < r.d ? r.s : r.d ? dia(r.d, -7) : dia(D.hoje, -7), dd = r.d || D.hoje;
-      var bar;
-      if (s < ini) s = ini;
-      if (r.tipo === "prog") bar = '<div class="bar prog" style="left:' + X(s) + '%;width:' + (X(dd) - X(s)) + '%"></div><span class="rot" style="left:' + X(dd) + '%;color:var(--amb)">entrega ' + br(dd) + '</span>';
-      else bar = '<div class="bar atr" style="left:' + X(s) + '%;width:' + (X(dd) - X(s)) + '%"></div><div class="bar ext" style="left:' + X(dd) + '%;width:' + (X(D.hoje) - X(dd)) + '%"></div><span class="rot" style="left:' + X(D.hoje) + '%;color:var(--red)">+' + r.dias + ' d</span>';
-      return '<div class="lin" style="top:' + (i * h) + '%;height:' + h + '%"><div class="nm"><b>' + esc(r.sigla) + '</b>' + esc(r.n) + '</div><div class="trilho">' + bar + '</div></div>';
+      var cls = r.tipo === "atr" ? "r44atr" : r.tipo === "prog" ? "prog" : "ab", txt = r.tipo === "atr" ? "+" + r.dias + " d" : br(r.d);
+      return '<div class="lin" style="top:' + (i * h) + '%;height:' + h + '%"><div class="nm"><b>' + esc(r.sigla) + '</b>' + esc(r.n) + '</div><div class="trilho">' +
+        '<div class="bar ' + cls + '" style="left:' + X(r.s) + '%;width:' + Math.max(.4, X(r.d) - X(r.s)) + '%"></div><span class="rot" style="left:' + X(r.d) + '%;color:' + cor[r.tipo] + '">' + txt + '</span></div></div>';
     }).join("");
-    var nA = L.filter(function (r) { return r.tipo !== "prog"; }).length, nP = L.length - nA;
-    $("gantt").innerHTML = '<div class="gcab"><h3>Atrasadas e em andamento com entrega na semana</h3><span>' + nA + ' em atraso no ClickUp · ' + nP + ' em andamento com entrega de ' + br(D.seg) + ' a ' + br(D.dom) + '</span>' +
-      '<div class="leg"><span><i style="background:rgba(255,71,71,.55)"></i>prazo original</span><span><i style="background:var(--red)"></i>atraso até hoje</span><span><i style="background:var(--amb)"></i>em andamento</span></div>' +
+    var n = { atr: 0, prog: 0, ini: 0 }; L.forEach(function (r) { n[r.tipo]++; });
+    $("gantt").innerHTML = '<div class="gcab"><h3>Tarefas macro · Projetos Complementares</h3><span>próximas a acontecer · ' + n.atr + ' atrasadas · ' + n.prog + ' em andamento · ' + n.ini + ' a iniciar em 30 dias</span>' +
+      '<div class="leg"><span><i style="background:var(--blue)"></i>a iniciar</span><span><i style="background:var(--amb)"></i>em andamento</span><span><i style="background:var(--red)"></i>atrasada</span></div>' +
       '<span class="gpag">' + (pags > 1 ? "pág. " + (pg + 1) + "/" + pags : "") + '</span></div>' +
       '<div class="grade"><div class="eixo">' + ticks + '</div><div class="linhas">' +
-      '<div class="trilho" style="pointer-events:none">' + vg + '<div class="fim-sem" style="left:' + X(D.seg) + '%;width:' + (X(dia(D.dom, 1)) - X(D.seg)) + '%"></div><div class="hoje" style="left:' + X(D.hoje) + '%"></div></div>' +
-      (rows.length ? linhas : '<div class="vazio" style="padding:1vw">Nenhuma tarefa atrasada ou com entrega nesta semana.</div>') + '</div></div>';
+      '<div class="trilho" style="pointer-events:none">' + vg + '<div class="fim-sem" style="left:' + X(D.hoje) + '%;width:' + (X(dia(D.hoje, 7)) - X(D.hoje)) + '%"></div><div class="hoje" style="left:' + X(D.hoje) + '%"></div></div>' +
+      (rows.length ? linhas : '<div class="vazio" style="padding:1vw">Nenhuma tarefa macro de complementares entre ' + br(ini) + ' e ' + br(fim) + '.</div>') + '</div></div>';
     iPag++; tGantt = setTimeout(giraGantt, GIRO_GANTT);
   }
 
@@ -354,11 +464,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
   relogio(); setInterval(relogio, 15000);
   // impede a tela de apagar em navegadores que suportam
   try { if (navigator.wakeLock) { var pede = function () { navigator.wakeLock.request("screen").catch(function () {}); }; pede(); document.addEventListener("visibilitychange", function () { if (!document.hidden) pede(); }); } } catch (e) {}
-  // voltar: fecha a aba aberta pelo dashboard; se não der, abre o dashboard aqui
+  // voltar (R43b): fecha a aba da TV quando foi aberta pelo dashboard; se o navegador não deixar, abre o dashboard nesta aba
   $("voltar").addEventListener("click", function () {
-    try { if (window.opener && !window.opener.closed) { window.close(); return; } } catch (e) {}
-    if (document.referrer) { history.back(); return; }
-    location.href = /\/project\//.test(location.pathname) ? "Dashboard%20Gadens.dc.html" : "index.html";
+    var destino = function () {
+      var ref = ""; try { var r = new URL(document.referrer); if (r.origin === location.origin && !/tv\.html$/i.test(r.pathname)) ref = document.referrer; } catch (e) {}
+      location.href = ref || (/\.dc\.html$/i.test(decodeURIComponent(location.pathname)) || /\/project\//.test(location.pathname) ? "Dashboard%20Gadens.dc.html" : "index.html");
+    };
+    try { if (window.opener && !window.opener.closed) { try { window.opener.focus(); } catch (e) {} window.close(); setTimeout(destino, 300); return; } } catch (e) {}
+    destino();
   });
   iniciar();
 })();
