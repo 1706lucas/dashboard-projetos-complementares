@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Painel TV · Projetos Complementares</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -156,6 +159,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 .bar.r44atr{background:var(--red)}
 .gcab h3,.gcab span,.leg span{white-space:nowrap}
 
+/* R46: tela cheia */
+.cheia-aviso{position:fixed;left:50%;bottom:2vw;transform:translateX(-50%);background:#1C1E22;color:#F2F3F5;border-radius:14px;padding:12px 16px;font-size:14px;max-width:min(520px,92vw);line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:50;display:none}
+body.sem-cursor,body.sem-cursor *{cursor:none!important}
 /* login */
 #login{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--bg)}
 #login form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(380px,92vw);display:flex;flex-direction:column;gap:12px}
@@ -171,7 +177,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 <div id="app" style="display:none">
   <header class="top">
     <div class="av">GG</div>
-    <div><h1>Projetos Complementares</h1><div class="sub">Atividades críticas, caminho axial e marcos externos · empreendimentos mais urgentes</div><button type="button" class="voltar" id="voltar">← Voltar ao dashboard</button></div>
+    <div><h1>Projetos Complementares</h1><div class="sub">Atividades críticas, caminho axial e marcos externos · empreendimentos mais urgentes</div><button type="button" class="voltar" id="voltar">← Voltar ao dashboard</button> <button type="button" class="voltar" id="cheia" title="Tela cheia (tecla F)">⛶ Tela cheia</button></div>
     <div class="kpis" id="kpis"></div>
     <div class="relogio"><b id="hora">--:--</b><span id="data"></span><br><span class="leitura" id="leitura"></span></div>
   </header>
@@ -464,6 +470,32 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
   relogio(); setInterval(relogio, 15000);
   // impede a tela de apagar em navegadores que suportam
   try { if (navigator.wakeLock) { var pede = function () { navigator.wakeLock.request("screen").catch(function () {}); }; pede(); document.addEventListener("visibilitychange", function () { if (!document.hidden) pede(); }); } } catch (e) {}
+  // R46: tela cheia — PC (Chrome, Edge, Firefox, Safari) e tablet (Android e iPad); no iPhone, usar "Adicionar à Tela de Início"
+  (function () {
+    var b = $("cheia"), doc = document, el = document.documentElement;
+    var ativo = function () { return !!(doc.fullscreenElement || doc.webkitFullscreenElement || doc.msFullscreenElement); };
+    var pode = !!(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
+    var standalone = (window.navigator.standalone === true) || (window.matchMedia && matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches);
+    var aviso = function (txt) { var a = doc.querySelector(".cheia-aviso"); if (!a) { a = doc.createElement("div"); a.className = "cheia-aviso"; doc.body.appendChild(a); }
+      a.textContent = txt; a.style.display = "block"; clearTimeout(a._t); a._t = setTimeout(function () { a.style.display = "none"; }, 7000); };
+    var rotulo = function () { b.textContent = ativo() ? "✕ Sair da tela cheia" : "⛶ Tela cheia"; };
+    var entra = function () {
+      var p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: "hide" }) : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : el.msRequestFullscreen ? el.msRequestFullscreen() : null;
+      if (p && p.catch) p.catch(function () { aviso("O navegador não liberou a tela cheia. No PC, use a tecla F11."); });
+      try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {}
+    };
+    var sai = function () { if (doc.exitFullscreen) doc.exitFullscreen(); else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen(); else if (doc.msExitFullscreen) doc.msExitFullscreen(); };
+    var alterna = function () {
+      if (!pode) { aviso(standalone ? "Já está em tela cheia." : "Este aparelho não permite tela cheia pelo navegador. No iPhone/iPad: Compartilhar → Adicionar à Tela de Início e abra pelo ícone criado. No PC: tecla F11."); return; }
+      if (ativo()) sai(); else entra();
+    };
+    if (standalone) b.style.display = "none";
+    b.addEventListener("click", alterna);
+    doc.addEventListener("fullscreenchange", rotulo); doc.addEventListener("webkitfullscreenchange", rotulo);
+    doc.addEventListener("keydown", function (e) { if ((e.key === "f" || e.key === "F") && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || "")) alterna(); });
+    // esconde o cursor parado na TV
+    var tc = null; doc.addEventListener("mousemove", function () { doc.body.classList.remove("sem-cursor"); clearTimeout(tc); tc = setTimeout(function () { doc.body.classList.add("sem-cursor"); }, 3000); });
+  })();
   // voltar (R43b): fecha a aba da TV quando foi aberta pelo dashboard; se o navegador não deixar, abre o dashboard nesta aba
   $("voltar").addEventListener("click", function () {
     var destino = function () {
