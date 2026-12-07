@@ -1406,15 +1406,17 @@ button:active{transform:scale(.98)}
             <p style="margin:4px 0 14px;font-size:12px;color:var(--slate-400)">{{ usuResumo }}</p>
             <div style="overflow-x:auto">
               <table class="table">
-                <thead><tr><th>Login</th><th>Nome</th><th>Perfil</th><th>Situação</th><th></th></tr></thead>
+                <thead><tr><th>Login</th><th>Nome</th><th>Perfil</th><th>Pode ver</th><th>Situação</th><th></th></tr></thead>
                 <tbody>
                   <sc-for list="{{ usuLista }}" as="u" hint-placeholder-count="3">
                     <tr>
                       <td class="mono" style="font-weight:700">{{ u.login }}</td>
                       <td>{{ u.nome }}</td>
                       <td><span style="{{ u.perfilStyle }}">{{ u.perfil }}</span></td>
+                      <td><span style="{{ u.acessoStyle }}">{{ u.acesso }}</span></td>
                       <td style="font-size:12px;color:var(--slate-500)">{{ u.situacao }}</td>
                       <td style="text-align:right;white-space:nowrap">
+                        <button onClick="{{ u.abrirAcesso }}" style="{{ u.btnAcStyle }}">Acesso</button>
                         <button onClick="{{ u.reset }}" style="{{ u.btnStyle }}">Nova senha</button>
                         <button onClick="{{ u.remover }}" style="{{ u.btnRemStyle }}">Remover</button>
                       </td>
@@ -1423,6 +1425,18 @@ button:active{transform:scale(.98)}
                 </tbody>
               </table>
             </div>
+            <sc-if value="{{ acAberto }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:14px;border:1px solid var(--slate-200);border-radius:14px;padding:16px 18px;background:var(--slate-50)">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+                  <b style="font-size:13.5px">O que {{ acNome }} pode ver</b><span style="font-size:12px;color:var(--slate-500)">{{ acResumo }} · clique para mostrar/ocultar</span>
+                  <button onClick="{{ acTudo }}" class="btn" style="margin-left:auto;height:32px">Liberar tudo</button><button onClick="{{ acFechar }}" class="btn" style="height:32px">Fechar</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ acAbas }}" as="a" hint-placeholder-count="8"><button onClick="{{ a.go }}" style="{{ a.style }}">{{ a.label }}</button></sc-for>
+                </div>
+                <p style="margin:12px 0 0;font-size:11.5px;color:var(--slate-500);line-height:1.5">Esconde as abas do menu para esse usuário. Não é um bloqueio de segurança: os dados do painel continuam sendo os mesmos para todos os logins.</p>
+              </div>
+            </sc-if>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:18px;align-items:end">
               <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">Login</span><input value="{{ nuLogin }}" onChange="{{ setNuLogin }}" placeholder="nome.sobrenome" style="height:38px;border:1px solid var(--slate-200);border-radius:11px;padding:0 11px;font-size:13px;font-family:var(--font-body)"></label>
               <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">Nome</span><input value="{{ nuNome }}" onChange="{{ setNuNome }}" style="height:38px;border:1px solid var(--slate-200);border-radius:11px;padding:0 11px;font-size:13px;font-family:var(--font-body)"></label>
@@ -1888,10 +1902,18 @@ button:active{transform:scale(.98)}
       <!-- ══════════ GESTÃO DE ANALISTAS ══════════ -->
       <sc-if value="{{ isAnalistas }}" hint-placeholder-val="{{ false }}">
         <section style="display:flex;flex-direction:column;gap:18px">
-          <div style="display:flex;gap:4px;background:var(--slate-100);border-radius:12px;padding:4px;align-self:flex-start">
-            <sc-for list="{{ anTabs }}" as="t" hint-placeholder-count="2">
-              <button onClick="{{ t.go }}" style="{{ t.style }}">{{ t.label }} <span style="{{ t.countStyle }}">{{ t.count }}</span></button>
-            </sc-for>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">Unidade</span>
+              <select value="{{ anBuSel }}" onChange="{{ setAnBu }}" style="height:38px;min-width:170px;font-size:13px;font-family:var(--font-body);font-weight:600;border:1px solid var(--slate-200);background:var(--card);padding:0 10px;border-radius:12px;color:var(--color-text)">
+                <sc-for list="{{ anTabs }}" as="t" hint-placeholder-count="2"><option value="{{ t.key }}">{{ t.optLabel }}</option></sc-for>
+              </select></label>
+            <sc-if value="{{ anShow }}" hint-placeholder-val="{{ false }}">
+              <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;color:var(--slate-400)">Analista</span>
+                <select value="{{ anISel }}" onChange="{{ setAnI }}" style="height:38px;min-width:260px;font-size:13px;font-family:var(--font-body);font-weight:600;border:1px solid var(--slate-200);background:var(--card);padding:0 10px;border-radius:12px;color:var(--color-text)">
+                  <sc-for list="{{ anAnalistas }}" as="a" hint-placeholder-count="3"><option value="{{ a.idx }}">{{ a.optLabel }}</option></sc-for>
+                </select></label>
+              <input type="text" value="{{ anQ }}" onChange="{{ setAnQ }}" placeholder="Buscar tarefa ou obra..." style="margin-left:auto;height:38px;min-width:240px;border:1px solid var(--slate-200);border-radius:12px;padding:0 12px;font-family:var(--font-body);font-size:13px;background:var(--card);color:var(--color-text)">
+            </sc-if>
           </div>
 
           <sc-if value="{{ anEmpty }}" hint-placeholder-val="{{ false }}">
@@ -1903,12 +1925,6 @@ button:active{transform:scale(.98)}
 
           <sc-if value="{{ anShow }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:18px">
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <sc-for list="{{ anAnalistas }}" as="a" hint-placeholder-count="3">
-                  <button onClick="{{ a.go }}" style="{{ a.style }}">{{ a.name }} <span style="{{ a.badgeStyle }}">{{ a.crit }}</span></button>
-                </sc-for>
-              </div>
-
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
                 <sc-for list="{{ anStats }}" as="s" hint-placeholder-count="5">
                   <button onClick="{{ s.go }}" style="{{ s.style }}">
@@ -1919,50 +1935,25 @@ button:active{transform:scale(.98)}
                 </sc-for>
               </div>
 
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-                <sc-for list="{{ anChips }}" as="c" hint-placeholder-count="4">
-                  <button onClick="{{ c.go }}" style="{{ c.style }}"><span style="{{ c.dotStyle }}"></span>{{ c.label }}</button>
-                </sc-for>
-                <input type="text" value="{{ anQ }}" onChange="{{ setAnQ }}" placeholder="Buscar tarefa ou obra..." style="margin-left:auto;height:36px;min-width:240px;border:1px solid var(--slate-200);border-radius:12px;padding:0 12px;font-family:var(--font-body);font-size:13px;color:var(--color-text);background:var(--card)">
-              </div>
-
-              <div style="display:flex;flex-direction:column;gap:10px">
-                <sc-for list="{{ anObras }}" as="o" hint-placeholder-count="4">
-                  <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:14px;box-shadow:var(--card-shadow);overflow:hidden">
-                    <button onClick="{{ o.go }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--font-body)">
-                      <span style="{{ o.chevStyle }}">▸</span>
-                      <span class="mono" style="font-size:11px;font-weight:700;color:var(--blue-600)">{{ o.sigla }}</span>
-                      <span style="font-size:13.5px;font-weight:700">{{ o.obra }}</span>
-                      <span style="display:flex;gap:6px;margin-left:auto">
-                        <sc-for list="{{ o.pills }}" as="p" hint-placeholder-count="2">
-                          <span style="{{ p.style }}">{{ p.label }}</span>
-                        </sc-for>
-                      </span>
-                    </button>
-                    <sc-if value="{{ o.aberto }}" hint-placeholder-val="{{ false }}">
-                      <div style="border-top:1px solid var(--slate-100);overflow-x:auto">
-                        <table class="table">
-                          <thead><tr><th style="width:44%">Tarefa</th><th>Status</th><th>Início</th><th>Prazo</th><th>Prioridade</th></tr></thead>
-                          <tbody>
-                            <sc-for list="{{ o.tasks }}" as="t" hint-placeholder-count="5">
-                              <tr>
-                                <td><a href="{{ t.url }}" target="_blank" rel="noopener" style="font-weight:600">{{ t.n }}</a></td>
-                                <td><span style="{{ t.catStyle }}">{{ t.cat }}</span></td>
-                                <td class="mono" style="white-space:nowrap;color:var(--slate-500)">{{ t.s }}</td>
-                                <td class="mono" style="white-space:nowrap;color:var(--slate-500)">{{ t.d }}</td>
-                                <td style="color:var(--slate-500)">{{ t.pri }}</td>
-                              </tr>
-                            </sc-for>
-                          </tbody>
-                        </table>
-                      </div>
-                    </sc-if>
+              <!-- R45: kanban do analista (colunas por situação) -->
+              <div style="{{ anKbStyle }}">
+                <sc-for list="{{ anKb }}" as="c" hint-placeholder-count="5">
+                  <div style="{{ c.colStyle }}">
+                    <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;padding:2px 4px 8px"><span style="{{ c.dotStyle }}"></span>{{ c.label }}<span style="{{ c.countStyle }}">{{ c.count }}</span></div>
+                    <div style="display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:560px;padding:2px">
+                      <sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="3">
+                        <a href="{{ k.url }}" target="_blank" rel="noopener" style="{{ k.style }}">
+                          <span style="display:flex;gap:6px;align-items:center;justify-content:space-between"><span class="mono" style="font-size:10.5px;font-weight:800;color:var(--blue-600)">{{ k.sigla }}</span><span style="{{ k.tagStyle }}">{{ k.tag }}</span></span>
+                          <span style="font-size:12.5px;font-weight:600;line-height:1.35;color:var(--color-text)">{{ k.n }}</span>
+                          <span class="mono" style="font-size:10.5px;color:var(--slate-500)">{{ k.datas }}</span>
+                        </a>
+                      </sc-for>
+                      <sc-if value="{{ c.mais }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:var(--slate-400);padding:4px">{{ c.maisTxt }}</span></sc-if>
+                      <sc-if value="{{ c.vazio }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--slate-400);padding:10px 4px">Nenhuma atividade</span></sc-if>
+                    </div>
                   </div>
                 </sc-for>
               </div>
-              <sc-if value="{{ anSemResultado }}" hint-placeholder-val="{{ false }}">
-                <p style="font-size:13px;color:var(--slate-400);margin:0">Nenhuma atividade encontrada para este filtro.</p>
-              </sc-if>
 
               <div style="background:var(--card);border:1px solid var(--slate-100);border-radius:16px;padding:20px 22px;box-shadow:var(--card-shadow)">
                 <h3 style="font-size:15px">Cronograma macro — {{ anNome }}</h3>
@@ -2553,7 +2544,10 @@ class Component extends DCLogic {
       this.setState({ fdata: d, fstate: fs0 }, () => { if (this.state.fin) this.finAplicar(this.state.fin); });
     }).catch(falha);
     const ss = this.state.sessao;
-    if (C && ss && ss.perfil === "admin") C.listaUsuarios().then(u => this.setState({ usuarios: u }));
+    if (C && ss) C.listaUsuarios().then(u => { // R45: abas que este usuário pode ver (cadastro em Usuários e publicação)
+      const me = u.find(x => x.login === ss.login);
+      this.setState(Object.assign({ minhasOcultas: me && me.perfil !== "admin" ? (me.ocultas || []) : [] }, ss.perfil === "admin" ? { usuarios: u } : {}));
+    });
     if (C) C.carregar("data/config.json").then(c => { this.setState({ cfg: Object.assign({ url: "", anon: "", chave: "", fontes: null }, c) }); this.orgCarregar(c); this.finCarregar(c); this.obrasCarregar(c); }).catch(() => { this.finCarregar(null); this.obrasCarregar(null); });
     else { this.finCarregar(null); this.obrasCarregar(null); }
   }
@@ -2591,11 +2585,23 @@ class Component extends DCLogic {
     try {
       const C = await this.cofre();
       const atual = (this.state.usuarios || []).find(u => u.login === login);
-      const ent = await C.novoUsuario(login, atual.nome, atual.perfil, senha);
+      const ent = await C.novoUsuario(login, atual.nome, atual.perfil, senha); if (atual.ocultas) ent.ocultas = atual.ocultas.slice();
       const novos = Object.assign({}, this.state.usuNovos); novos[login] = "senha";
       this.setState({ usuarios: this.state.usuarios.map(u => u.login === login ? ent : u), usuNovos: novos,
         admMsg: "Senha de " + login + " alterada para: " + senha + " — anote antes de sair. Vale após publicar.", admErro: false });
     } catch (err) { this.setState({ admMsg: err.message, admErro: true }); }
+  }
+  // R45: o que cada usuário pode ver (abas ocultas por usuário; administrador vê tudo)
+  get ABAS() { return [["Geral", "Geral"], ["Cadastro de Obras", "Cadastro de Obras"], ["Prazos", "Prazos"], ["Financeiro", "Financeiro"], ["Indicadores", "Indicadores"],
+    ["Riscos de Engenharia", "Riscos de Engenharia"], ["Gestão de Fornecedores", "Gestão de Fornecedores"], ["Organograma do Setor", "Equipe › Organograma"],
+    ["Gestão de Analistas", "Equipe › Atividades por analista"], ["Processos", "Processos"], ["Base de dados", "Dados › Base de dados"], ["Exportação de dados", "Dados › Exportação"],
+    ["Termos de Abertura de Projeto (TAP)", "TAP (link no menu)"], ["Modo TV", "Modo TV (link no menu)"], ["Lançamento Financeiro", "Lançamento Financeiro"]]; }
+  acessoAlterna(login, aba) {
+    const us = (this.state.usuarios || []).map(u => { if (u.login !== login) return u;
+      const oc = (u.ocultas || []).slice(), i = oc.indexOf(aba); if (aba === "*") return Object.assign({}, u, { ocultas: [] });
+      if (i >= 0) oc.splice(i, 1); else oc.push(aba); return Object.assign({}, u, { ocultas: oc }); });
+    const novos = Object.assign({}, this.state.usuNovos); if (novos[login] !== "novo") novos[login] = "acesso";
+    this.setState({ usuarios: us, usuNovos: novos, admMsg: "Acesso de " + login + " alterado. Vale após gerar o pacote e publicar.", admErro: false });
   }
   removerUsuario(login) {
     const s = this.state.sessao;
@@ -2632,7 +2638,7 @@ class Component extends DCLogic {
   authVals() {
     const st = this.state, s = st.sessao;
     const btn = (cor) => "cursor:pointer;border-radius:9px;padding:5px 10px;font-size:11.5px;font-weight:700;margin-left:6px;border:1px solid var(--slate-200);background:var(--card);color:" + cor;
-    const sit = { novo: "novo · publicar", senha: "senha alterada · publicar" };
+    const sit = { novo: "novo · publicar", senha: "senha alterada · publicar", acesso: "acesso alterado · publicar" };
     const nomeIni = s ? String(s.nome || s.login).split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("") : "";
     const cfg = st.cfg || {};
     return {
@@ -2654,7 +2660,16 @@ class Component extends DCLogic {
         situacao: sit[(st.usuNovos || {})[u.login]] || ("desde " + String(u.criado || "").split("-").reverse().join("/")),
         perfilStyle: "font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;" + (u.perfil === "admin" ? "background:var(--blue-50);color:var(--blue-700)" : "background:var(--slate-100);color:var(--slate-600)"),
         reset: () => this.resetUsuario(u.login), remover: () => this.removerUsuario(u.login),
+        acesso: u.perfil === "admin" ? "tudo (administrador)" : (u.ocultas || []).length ? "oculta " + u.ocultas.length + " aba(s)" : "tudo",
+        acessoStyle: "font-size:12px;color:" + ((u.ocultas || []).length && u.perfil !== "admin" ? "#B45309;font-weight:700" : "var(--slate-500)"),
+        abrirAcesso: () => this.setState({ acLogin: st.acLogin === u.login ? null : u.login }), btnAcStyle: u.perfil === "admin" ? "display:none" : btn(st.acLogin === u.login ? "var(--blue-700)" : "var(--slate-600)"),
         btnStyle: btn("var(--slate-600)"), btnRemStyle: s && s.login === u.login ? "display:none" : btn("#B91C1C") })),
+      ...(() => { const u = (st.usuarios || []).find(x => x.login === st.acLogin); const oc = u ? (u.ocultas || []) : [];
+        return { acAberto: !!u, acNome: u ? (u.nome || u.login) : "", acFechar: () => this.setState({ acLogin: null }), acTudo: () => u && this.acessoAlterna(u.login, "*"),
+          acResumo: u ? (oc.length ? "Vê " + (this.ABAS.length - oc.length) + " de " + this.ABAS.length + " abas" : "Vê todas as abas") : "",
+          acAbas: this.ABAS.map(a => { const on = oc.indexOf(a[0]) < 0; return { label: (on ? "✓ " : "✕ ") + a[1], go: () => this.acessoAlterna(u.login, a[0]),
+            style: "cursor:pointer;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:700;font-family:var(--font-body);border:1px solid " + (on ? "#86EFAC" : "var(--slate-200)") +
+              ";background:" + (on ? "#F0FDF4" : "var(--slate-50)") + ";color:" + (on ? "#166534" : "var(--slate-400)") + (on ? "" : ";text-decoration:line-through") }; }) }; })(),
       nuLogin: st.nuLogin, nuNome: st.nuNome, nuPerfil: st.nuPerfil, nuSenha: st.nuSenha,
       setNuLogin: e => this.setState({ nuLogin: e.target.value }), setNuNome: e => this.setState({ nuNome: e.target.value }),
       setNuPerfil: e => this.setState({ nuPerfil: e.target.value }), setNuSenha: e => this.setState({ nuSenha: e.target.value }),
@@ -5379,24 +5394,25 @@ class Component extends DCLogic {
     }));
     if (!A) return { anTabs: [], anAnalistas: [], anStats: [], anChips: [], anObras: [], catLegend,
       anMacro: { rows: [], ticks: [], minStyle: "", vazio: false, ref: () => {} }, anVi: { rows: [], ticks: [], minStyle: "", vazio: false, ref: () => {} },
-      anEmpty: false, anShow: false, anNome: "", anQ: "", anSemResultado: false, setAnQ: () => {} };
+      anEmpty: false, anShow: false, anNome: "", anQ: "", anSemResultado: false, setAnQ: () => {}, anKb: [], anKbStyle: "display:none", anBuSel: "makeit", setAnBu: () => {}, anISel: "0", setAnI: () => {} };
 
     const conta = bu => { const b = this.anBase(bu); return b ? b.analistas.reduce((s, a) => s + a.total, 0) : 0; };
     const anTabs = [["makeit", "Make It", conta("Make It") || (this.state.adata ? this.state.adata.analistas.reduce((s, a) => s + a.total, 0) : 0)], ["gadens", "Gadens Inc", conta("Gadens Inc")]].map(t => ({
-      label: t[1], count: t[2], go: () => this.setAn({ tab: t[0], i: 0, filter: "all", q: "" }),
+      key: t[0], optLabel: t[1] + " · " + t[2] + " atividades", label: t[1], count: t[2], go: () => this.setAn({ tab: t[0], i: 0, filter: "all", q: "" }),
       style: "padding:7px 15px;border:0;border-radius:9px;cursor:pointer;font-family:var(--font-body);font-weight:700;font-size:12.5px;background:" +
         (an.tab === t[0] ? "var(--card)" : "transparent") + ";color:" + (an.tab === t[0] ? "var(--slate-700)" : "var(--slate-500)") +
         (an.tab === t[0] ? ";box-shadow:0 1px 2px rgba(15,23,42,.08)" : ""),
       countStyle: "font-family:var(--font-mono);font-size:11px;opacity:.7;margin-left:4px"
     }));
+    const setAnBu = e => this.setAn({ tab: e.target.value, i: 0, filter: "all", q: "" });
     if (!A.analistas.length) return { anTabs, anEmpty: true, anShow: false, catLegend, anAnalistas: [], anStats: [],
       anChips: [], anObras: [], anMacro: { rows: [], ticks: [], minStyle: "", vazio: false, ref: () => {} }, anVi: { rows: [], ticks: [], minStyle: "", vazio: false, ref: () => {} },
-      anNome: "", anQ: "", anSemResultado: false, setAnQ: () => {} };
+      anNome: "", anQ: "", anSemResultado: false, setAnQ: () => {}, anKb: [], anKbStyle: "display:none", anBuSel: an.tab, setAnBu, anISel: "0", setAnI: () => {} };
 
     const a = A.analistas[an.i] || A.analistas[0];
     const anAnalistas = A.analistas.map((x, i) => {
       const crit = x.atrasada + x.semInicioVencido;
-      return { name: x.name, crit, go: () => this.setAn({ i, filter: "all", q: "" }),
+      return { name: x.name, crit, idx: String(i), optLabel: x.name + " · " + x.total + " ativ." + (crit ? " · " + crit + " críticas" : ""), go: () => this.setAn({ i, filter: "all", q: "" }),
         style: "display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:12px;cursor:pointer;font-family:var(--font-body);font-size:13px;font-weight:" +
           (an.i === i ? "800" : "600") + ";border:1px solid " + (an.i === i ? "var(--blue-600)" : "var(--slate-200)") +
           ";background:" + (an.i === i ? "var(--blue-600)" : "var(--card)") + ";color:" + (an.i === i ? "#fff" : "var(--slate-600)"),
@@ -5460,8 +5476,32 @@ class Component extends DCLogic {
       });
     });
 
+    // R45: kanban do analista — colunas por situação, cartões com link para o ClickUp
+    const COLS = [["sem_inicio", "A iniciar", ["sem_inicio"]], ["sem_inicio_vencido", "Sem início (vencido)", ["sem_inicio_vencido"]],
+      ["andamento", "Em andamento", ["andamento", "andamento_atraso"]], ["atrasada", "Em atraso", ["atrasada"]], ["concluido", "Concluído", ["concluido", "concluido_atraso"]]];
+    const todas = []; a.obras.forEach(o => o.tasks.forEach(t => { if (match(t)) todas.push(Object.assign({ _sig: o.sigla || "—", _obra: o.obra }, t)); }));
+    const LIM = 40;
+    const anKb = COLS.map(c => {
+      let ts = todas.filter(t => c[2].indexOf(t.cat) >= 0);
+      ts.sort((x, y) => c[0] === "concluido" ? String(y.d || "").localeCompare(String(x.d || "")) : String(x.d || "9").localeCompare(String(y.d || "9")));
+      const cor = this.catColor(c[0]), tot = ts.length; ts = ts.slice(0, LIM);
+      return { label: c[1], count: tot, vazio: tot === 0, mais: tot > LIM, maisTxt: "+ " + (tot - LIM) + " atividades (use a busca)",
+        dotStyle: "width:9px;height:9px;border-radius:99px;flex:none;background:" + cor,
+        countStyle: "margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--card);color:var(--slate-500)",
+        colStyle: "background:var(--slate-50);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;min-width:0;border-top:3px solid " + cor,
+        cards: ts.map(t => {
+          const fora = t.cat === "andamento_atraso" || t.cat === "concluido_atraso";
+          const atr = t.d && (t.cat === "atrasada" || t.cat === "andamento_atraso") ? Math.max(0, Math.round((Date.parse(A.hoje || this.fuHoje()) - Date.parse(t.d)) / 864e5)) : 0;
+          return { url: t.url || "#", sigla: t._sig, n: t.n, datas: (t.s ? this.br(t.s) : "—") + " → " + (t.d ? this.br(t.d) : "—") + (t.pri ? " · " + t.pri : ""),
+            tag: atr ? "+" + atr + " d" : fora ? "fora do prazo" : "",
+            tagStyle: atr || fora ? "font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:99px;background:#FEE2E2;color:#991B1B;white-space:nowrap" : "display:none",
+            style: "display:flex;flex-direction:column;gap:5px;text-decoration:none;background:var(--card);border-radius:12px;padding:10px 11px;box-shadow:0 1px 2px rgba(15,23,42,.06);border-left:3px solid " + cor };
+        }) };
+    });
     const colorOf = i => this.catColor(i.cat);
     return {
+      anKb, anKbStyle: "display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;align-items:start",
+      anBuSel: an.tab || "makeit", setAnBu, anISel: String(Math.min(an.i || 0, A.analistas.length - 1)), setAnI: e => this.setAn({ i: +e.target.value, filter: "all" }),
       anTabs, anEmpty: false, anShow: true, anAnalistas, anStats, anChips, anObras, catLegend,
       anNome: a.name, anQ: an.q, setAnQ: e => this.setAn({ q: e.target.value }),
       anSemResultado: anObras.length === 0,
@@ -5621,9 +5661,14 @@ class Component extends DCLogic {
     const isAdm = !!(this.state.sessao && this.state.sessao.perfil === "admin");
     const GRUPOS = { "Equipe": [["Organograma do Setor", "Organograma do Setor"], ["Gestão de Analistas", "Atividades por analista"]],
       "Dados e publicação": [["Base de dados", "Base de dados"], ["Exportação de dados", "Exportação"]].concat(isAdm ? [["Usuários e publicação", "Usuários e publicação"]] : []) };
+    // R45: abas ocultas para o usuário logado (administrador vê tudo)
+    const oc = isAdm ? [] : (this.state.minhasOcultas || []), pode = p => oc.indexOf(p) < 0;
+    Object.keys(GRUPOS).forEach(g => { GRUPOS[g] = GRUPOS[g].filter(s => pode(s[0])); if (!GRUPOS[g].length) delete GRUPOS[g]; });
     const grupoDe = p => Object.keys(GRUPOS).find(g => GRUPOS[g].some(s => s[0] === p));
-    const pages = [["Geral", ""], ["Cadastro de Obras", this.state.obrasCad ? String(this.state.obrasCad.filter(o => o.ativa !== false).length) : ""], ["Prazos", ""], ["Financeiro", ""], ["Indicadores", ""], ["Riscos de Engenharia", ""],
+    const pages0 = [["Geral", ""], ["Cadastro de Obras", this.state.obrasCad ? String(this.state.obrasCad.filter(o => o.ativa !== false).length) : ""], ["Prazos", ""], ["Financeiro", ""], ["Indicadores", ""], ["Riscos de Engenharia", ""],
       ["Gestão de Fornecedores", fnMark], ["Equipe", anMark], ["Processos", ""], ["Dados e publicação", upMark], ["Termos de Abertura de Projeto (TAP)", "↗"], ["Modo TV", "↗"], ["Lançamento Financeiro", this.state.finMark || ""]];
+    const pages = pages0.filter(p => ["Equipe", "Dados e publicação"].indexOf(p[0]) >= 0 ? !!GRUPOS[p[0]] : pode(p[0]));
+    if (!pode(page) || (["Usuários e publicação"].indexOf(page) >= 0 && !isAdm)) { const p1 = pages[0]; page = p1 ? (GRUPOS[p1[0]] ? GRUPOS[p1[0]][0][0] : p1[0]) : "Geral"; }
     const gAtual = grupoDe(page);
     const subTabs = gAtual ? GRUPOS[gAtual].map(s => ({ label: s[1], on: s[0] === page ? "1" : "0", go: this.go(s[0], true), style: "" })) : [];
     const nav = pages.map(p => ({ p0: GRUPOS[p[0]] ? GRUPOS[p[0]][0][0] : p[0], ativo: p[0] === page || p[0] === gAtual, p })).map(({ p0, ativo, p }) => ({
@@ -5663,7 +5708,7 @@ class Component extends DCLogic {
         return { baseVelha: velha, baseVelhaAdm: velha && !!(this.state.sessao && this.state.sessao.perfil === "admin"),
           baseVelhaTxt: ci.falha ? "O robô rodou, mas NÃO conseguiu ler o cronograma do ClickUp (" + ci.falha + "). Status e prazos são da leitura de " + (quando || "data desconhecida") + "."
             : "Dados do ClickUp desatualizados: última leitura do cronograma em " + (quando || "data desconhecida") + (h != null ? " (" + Math.floor(h / 24) + " dia(s))" : "") + ". Status e prazos podem não refletir o ClickUp." }; })(),
-      versao: "v4.4 · R44",
+      versao: "v4.5 · R45",
       logo: React.createElement("img", { src: "data/logo-gadens.png", alt: "Grupo Gadens",
         style: { width: "40px", height: "auto", flexShrink: 0, display: "block" } }),
       isGeral: page === "Geral", isPrazos: page === "Prazos", isIndicadores: page === "Indicadores",
@@ -5688,7 +5733,7 @@ class Component extends DCLogic {
       qualRadar: { grid: [], axes: [], textos: null, series: [], vazio: false }, curvaTextosY: null, curvaTextosX: null,
       qualCrit: [], qualLimpar: () => {}, qualLimparStyle: "display:none", qualRanking: [], qualSemRanking: false, qualRadarSub: "",
       modalChartsStyle: "display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px", fasesLinha: [], semFases: false, vidaResumo: "—", modalPill: "Indicador", benchCharts: [],
-      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.4 · R44",
+      nAxial: 0, semAxial: false, ganttRange: "—", matrizNota: "", nRiscos: 0, finEscopo: "—", versao: "v4.5 · R45",
       prazosAviso: "", prazosAvisoStyle: "display:none", prazosCons: false, prazosObra: true, prazosSemObra: false, prazosGantt: true, buAtual: "Todos",
       semFasesStatus: false, prazosNulo: "", prazosNuloStyle: "display:none",
       atrasos: [], atrasoResumo: "—", atrasoTabelaStyle: "display:none", atrasoVazio: "", atrasoVazioStyle: "display:none",
